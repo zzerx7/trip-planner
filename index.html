@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip planner</title>
+<meta name="description" content="An interactive trip itinerary: day-by-day stops on a map, transport suggestions, cost estimates and a budget tracker.">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 id="title">Trip planner</h1>
+    <p id="subtitle" class="muted">Loading your trip…</p>
+  </div>
+  <button id="sos-open" class="sos" type="button" aria-haspopup="dialog">Emergency</button>
+</header>
+
+<main class="layout">
+  <section class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+  </section>
+  <section class="side">
+    <nav id="tabs" class="tabs scroll" aria-label="Days"></nav>
+    <div id="panel" class="panel" aria-live="polite"></div>
+  </section>
+</main>
+
+<dialog id="sos" aria-labelledby="sos-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="sos-title">Emergency</h2>
+      <button id="sos-close" class="ghost" type="button">Close</button>
+    </div>
+    <div id="sos-body"></div>
+  </div>
+</dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
