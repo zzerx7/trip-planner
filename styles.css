@@ -122,7 +122,9 @@ button,input{font:inherit;color:inherit}
 .mode.Walk{background:var(--ok);color:#fff}
 .mode.Taxi{background:#b8860b;color:#fff}
 .alts{color:var(--muted);font-size:13px}
-.leg .btn{min-height:40px;font-size:14px;justify-self:start}
+.leg .btn{min-height:40px;font-size:14px}
+.from{font-size:13px;color:var(--muted)}
+.from b{color:var(--ink);font-weight:600}
 
 /* map */
 .pin{background:none;border:0}

@@ -50,6 +50,17 @@ const fmtDay = s => parseDate(s).toLocaleDateString('en-GB', { weekday: 'short',
 const hotelPoint = () => ({ name: T.hotel.name, lat: T.hotel.lat, lng: T.hotel.lng });
 const point = s => (s.hotel ? { ...hotelPoint(), ...s, lat: T.hotel.lat, lng: T.hotel.lng } : s);
 
+// The place you set off from to reach stop j: the previous stop, or the hotel for a
+// day that starts there. null means "from wherever you are" (e.g. landing at the airport).
+function prevOf(day, j) {
+  if (j > 0) return day.stops[j - 1].hotel ? hotelPoint() : point(day.stops[j - 1]);
+  return day.from ? hotelPoint() : null;
+}
+const fromLine = from => `<span class="from">${from ? `Directions from <b>${esc(from.name)}</b>` : 'Directions from where you are'}</span>`;
+function navButtons(to, from, mode) {
+  return `<a class="btn cm" href="${esc(citymapper(to, from))}" target="_blank" rel="noopener">Citymapper</a><a class="btn" href="${esc(gmaps(to, from, mode))}" target="_blank" rel="noopener">Google Maps</a>`;
+}
+
 function legsOf(day) {
   const legs = [];
   if (day.from) legs.push(day.from);
@@ -74,8 +85,9 @@ function citymapper(to, from) {
   if (from) { p.set('startcoord', `${from.lat},${from.lng}`); p.set('startname', from.name); }
   return `https://citymapper.com/directions?${p}`;
 }
-function gmaps(to, from) {
-  const p = new URLSearchParams({ api: '1', destination: `${to.lat},${to.lng}`, travelmode: 'transit' });
+const GMODE = { Walk: 'walking', Taxi: 'driving' };
+function gmaps(to, from, mode) {
+  const p = new URLSearchParams({ api: '1', destination: `${to.lat},${to.lng}`, travelmode: GMODE[mode] || 'transit' });
   if (from) p.set('origin', `${from.lat},${from.lng}`);
   return `https://www.google.com/maps/dir/?${p}`;
 }
@@ -177,12 +189,14 @@ function pinIcon(label, colour, hotel) {
 
 function popupHtml(s, colour, n, dayIndex) {
   const p = point(s);
+  const from = prevOf(T.days[dayIndex], n - 1);
   return `<div class="pop">${picture(s, colour, null)}<div class="in">
     <span class="when">Day ${dayIndex + 1} · ${esc(s.time || '')}</span>
     <b>${n}. ${esc(p.name)}</b>
     <span class="muted">${esc(s.hours || '')}</span>
     <span class="cost">${esc(money(s.cost))}</span>
-    <div class="row"><a class="btn cm" href="${esc(citymapper(p))}" target="_blank" rel="noopener">Citymapper</a><a class="btn" href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps</a></div>
+    ${fromLine(from)}
+    <div class="row">${navButtons(p, from, (n > 1 ? T.days[dayIndex].stops[n - 2].next : T.days[dayIndex].from || {}).mode)}</div>
   </div></div>`;
 }
 
@@ -193,7 +207,7 @@ function drawMap(view) {
   const days = view === 'overview' ? T.days.map((d, i) => [d, i]) : [[T.days[view], view]];
   const h = hotelPoint();
   L.marker([h.lat, h.lng], { icon: pinIcon('H', HOTEL_COLOUR, true), title: h.name, zIndexOffset: -100 })
-    .bindPopup(`<div class="pop"><div class="in"><b>${esc(h.name)}</b><span class="muted">${esc(T.hotel.address)}</span><div class="row"><a class="btn cm" href="${esc(citymapper(h))}" target="_blank" rel="noopener">Citymapper</a><a class="btn" href="${esc(gmaps(h))}" target="_blank" rel="noopener">Google Maps</a></div></div></div>`)
+    .bindPopup(`<div class="pop"><div class="in"><b>${esc(h.name)}</b><span class="muted">${esc(T.hotel.address)}</span>${fromLine(null)}<div class="row">${navButtons(h)}</div></div></div>`)
     .addTo(layer);
   days.forEach(([d, i]) => {
     const colour = DAY_COLOURS[i % DAY_COLOURS.length];
@@ -266,7 +280,7 @@ function overview() {
     </div>
     <h3>Where you're staying</h3>
     <div class="booking"><b>${esc(T.hotel.name)}</b><span class="muted">${esc(T.hotel.address)}</span>
-      <div class="row"><a class="btn cm" href="${esc(citymapper(hotelPoint()))}" target="_blank" rel="noopener">Citymapper</a><a class="btn" href="${esc(gmaps(hotelPoint()))}" target="_blank" rel="noopener">Google Maps</a></div></div>`;
+      ${fromLine(null)}<div class="row">${navButtons(hotelPoint())}</div></div>`;
 }
 
 function legHtml(l, from, to) {
@@ -275,7 +289,7 @@ function legHtml(l, from, to) {
   return `<div class="leg"><div class="leg-line"></div><div class="leg-body">
     <div><span class="mode ${esc(l.mode)}">${esc(l.mode)}</span><b>${esc(l.mins)} min</b> · ${l.cost ? esc(money(l.cost)) : 'free'}${l.line ? ` · <span class="muted">${esc(l.line)}</span>` : ''}${l.to === 'hotel' ? ' · <b>back to the hotel</b>' : ''}</div>
     ${alts ? `<div class="alts">Or: ${alts}</div>` : ''}
-    ${dest ? `<a class="btn" href="${esc(citymapper(dest, from))}" target="_blank" rel="noopener">Directions in Citymapper</a>` : ''}
+    ${dest ? `<div class="row">${navButtons(dest, from, l.mode)}</div>` : ''}
   </div></div>`;
 }
 
@@ -306,9 +320,9 @@ function dayView(i) {
         </div>
         <div class="row">
           ${s.hotel ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}
-          <a class="btn cm" href="${esc(citymapper(p))}" target="_blank" rel="noopener">Citymapper</a>
-          <a class="btn" href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps</a>
+          ${navButtons(p, prevOf(d, j), (j ? d.stops[j - 1].next : d.from || {}).mode)}
         </div>
+        ${fromLine(prevOf(d, j))}
         <div class="track">
           <label class="check"><input type="checkbox" id="v-${esc(s.id)}" data-visit="${esc(s.id)}" ${S.visited[s.id] ? 'checked' : ''}>Visited</label>
           <label class="spent">Spent ${esc(T.trip.symbol)}<input id="s-${esc(s.id)}" data-spent="${esc(s.id)}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.spent[s.id] ?? '')}" placeholder="0"></label>
@@ -339,7 +353,7 @@ function sosHtml() {
   const e = T.emergency;
   return e.numbers.map(n => `<div class="call"><a href="tel:${esc(n.number)}">${esc(n.number)}</a><b>${esc(n.label)}</b><small>${esc(n.note || '')}</small></div>`).join('')
     + e.places.map(p => `<div class="place"><b>${esc(p.label)}</b><span>${esc(p.address)}</span>${p.note ? `<span class="muted">${esc(p.note)}</span>` : ''}
-      <div class="row"><a class="btn cm" href="${esc(citymapper({ lat: p.lat, lng: p.lng, name: p.label }))}" target="_blank" rel="noopener">Citymapper</a><a class="btn" href="${esc(gmaps({ lat: p.lat, lng: p.lng }))}" target="_blank" rel="noopener">Google Maps</a></div></div>`).join('')
+      ${fromLine(null)}<div class="row">${navButtons({ lat: p.lat, lng: p.lng, name: p.label })}</div></div>`).join('')
     + (e.tips || []).map(t => `<p class="muted">${esc(t)}</p>`).join('');
 }
 

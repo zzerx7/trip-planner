@@ -1,7 +1,6 @@
-// Offline support: the app shell is cached on install; trip.json and the page
-// are fetched fresh when online (falling back to the cache offline); map tiles,
-// fonts and Wikipedia photos are kept once seen.
-const VERSION = 'v1';
+// Offline support: the app's own files are fetched fresh when online and served
+// from the cache when offline; map tiles, fonts and Wikipedia photos are kept once seen.
+const VERSION = 'v2';
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = 'runtime-v1';
 const TILES = 'tiles-v1';
@@ -53,8 +52,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    const fresh = req.mode === 'navigate' || url.pathname.endsWith('/trip.json') || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
-    e.respondWith(fresh ? networkFirst(req, SHELL) : cacheFirst(req, SHELL));
+    // The app's own files are small: always try the network so updates show up,
+    // and fall back to the cache when offline.
+    e.respondWith(networkFirst(req, SHELL));
   } else if (url.hostname === 'tile.openstreetmap.org') {
     e.respondWith(cacheFirst(req, TILES, MAX_TILES));
   } else if (url.hostname === 'upload.wikimedia.org' || url.hostname.endsWith('fonts.gstatic.com') || url.hostname === 'fonts.googleapis.com') {
