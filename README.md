@@ -24,6 +24,10 @@ Everything about the trip lives in `trip.json`: trip settings, hotel, bookings, 
 
 Set `"sample": false` once it holds a real trip.
 
+## The London sample
+
+The original sample trip is kept in `examples/london-sample.json` for reference. Open it at `?trip=london-sample` (for example https://zzerx7.github.io/trip-planner/?trip=london-sample). Its ticks, spending and bookings are saved separately from the real trip's. Any other file in `examples/` opens the same way, by its name without `.json`.
+
 ## Running locally
 
 ```bash

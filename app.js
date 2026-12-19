@@ -5,7 +5,11 @@ const $ = s => document.querySelector(s);
 const wide = () => window.matchMedia('(min-width: 900px)').matches;
 const DAY_COLOURS = ['#c8102e', '#0f62fe', '#00875a', '#8a3ffc', '#d97706', '#0e7490', '#be185d'];
 const HOTEL_COLOUR = '#14202b';
-const STORE = 'trip-planner:v1';
+// ?trip=london-sample opens examples/london-sample.json instead of trip.json,
+// with its own ticks and spending so they don't mix with the real trip.
+const EXAMPLE = (/^[a-z0-9-]+$/.exec(new URLSearchParams(location.search).get('trip') || '') || [])[0];
+const TRIP_FILE = EXAMPLE ? `examples/${EXAMPLE}.json` : 'trip.json';
+const STORE = EXAMPLE ? `trip-planner:v1:${EXAMPLE}` : 'trip-planner:v1';
 const PHOTO_STORE = 'trip-planner:photos:v1';
 const ROUTE_STORE = 'trip-planner:routes:v1';
 
@@ -808,10 +812,11 @@ async function start() {
   if (!S.ui || !SECTIONS.includes(S.ui.sec)) S.ui = { open: wide(), sec: 'plan' };
   applyPanel();
   try {
-    const r = await fetch('trip.json', { cache: 'no-cache' });
+    const r = await fetch(TRIP_FILE, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
     T = await r.json();
   } catch (e) {
-    $('#subtitle').textContent = 'Could not load trip.json. Open this page through a web server, not as a file.';
+    $('#subtitle').textContent = `Could not load ${TRIP_FILE}. Open this page through a web server, not as a file.`;
     return;
   }
   document.title = T.trip.title;

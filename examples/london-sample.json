@@ -1,0 +1,137 @@
+{
+  "trip": {
+    "title": "London in 4 nights",
+    "sample": true,
+    "city": "London, UK",
+    "start": "2027-04-08",
+    "nights": 4,
+    "travellers": 1,
+    "currency": "GBP",
+    "symbol": "£",
+    "home": "MYR",
+    "homeSymbol": "RM",
+    "rate": 5.70,
+    "rateNote": "Fixed sample rate: £1 = RM 5.70. Update \"rate\" in trip.json before you go.",
+    "fareCap": 8.90,
+    "fareCapNote": "Tube and bus fares paid by contactless are capped at about £8.90 a day in zones 1–2. Legs marked as capped count toward it.",
+    "costNote": "All costs are estimates for one adult, as of the time of writing. Check prices before booking."
+  },
+  "hotel": {
+    "name": "Hotel near King's Cross St Pancras",
+    "address": "Replace with your hotel's address",
+    "lat": 51.5305,
+    "lng": -0.1226
+  },
+  "bookings": [
+    { "id": "flight-in", "type": "Flight", "title": "Arrive at Heathrow", "when": "Thu 8 Apr 2027, 13:00", "detail": "Sample arrival time. Tick Booked to add your flight number." },
+    { "id": "hotel", "type": "Hotel", "title": "4 nights near King's Cross", "when": "Thu 8 – Mon 12 Apr 2027", "detail": "Check-in from 15:00, check-out by 11:00 (typical)." },
+    { "id": "flight-out", "type": "Flight", "title": "Depart from Heathrow", "when": "Mon 12 Apr 2027, 14:00", "detail": "Sample departure time. Be at the airport by 11:00." }
+  ],
+  "emergency": {
+    "numbers": [
+      { "label": "Police, fire, ambulance", "number": "999", "note": "112 also works from any phone." },
+      { "label": "NHS medical advice (not an emergency)", "number": "111", "note": "Open 24 hours." },
+      { "label": "Police (not an emergency)", "number": "101", "note": "To report a theft or loss." }
+    ],
+    "places": [
+      { "label": "High Commission of Malaysia", "address": "45 Belgrave Square, London SW1X 8QT", "note": "Assumed from your MYR budget. Check the phone number on the High Commission's official website before you travel.", "lat": 51.4993, "lng": -0.1535 },
+      { "label": "A&E near the hotel: University College Hospital", "address": "235 Euston Road, London NW1 2BU", "note": "Open 24 hours.", "lat": 51.5246, "lng": -0.1357 },
+      { "label": "A&E near Westminster: St Thomas' Hospital", "address": "Westminster Bridge Road, London SE1 7EH", "note": "Open 24 hours.", "lat": 51.4980, "lng": -0.1180 }
+    ],
+    "tips": [
+      "Lost card: freeze it in your bank's app first, then call the bank.",
+      "Lost passport: report it to the police (101), then contact the High Commission."
+    ]
+  },
+  "days": [
+    {
+      "title": "Arrive & Covent Garden",
+      "date": "2027-04-08",
+      "summary": "Land, check in, and an easy first evening in Covent Garden.",
+      "stops": [
+        { "id": "d1-lhr", "time": "13:00", "name": "Heathrow Airport", "cat": "transport", "lat": 51.4700, "lng": -0.4543, "cost": 0, "hours": "Arrivals, all day", "tip": "No ticket needed for the Tube: tap in and out with a contactless card or phone.",
+          "next": { "mode": "Tube", "line": "Piccadilly line, direct", "mins": 55, "cost": 5.60, "capped": false, "alts": [ { "mode": "Train", "line": "Elizabeth line + change", "mins": 45, "cost": 13.30 }, { "mode": "Taxi", "mins": 70, "cost": 90 } ] } },
+        { "id": "d1-hotel", "time": "15:00", "name": "Check in at the hotel", "cat": "hotel", "hotel": true, "cost": 0, "hours": "Check-in from 15:00 (typical)", "tip": "Drop the bags and pick up a coffee for the evening.",
+          "next": { "mode": "Tube", "line": "Piccadilly line", "mins": 12, "cost": 2.90, "capped": true, "alts": [ { "mode": "Walk", "mins": 30, "cost": 0 }, { "mode": "Taxi", "mins": 15, "cost": 15 } ] } },
+        { "id": "d1-cg", "time": "17:00", "flexible": "Late afternoon", "name": "Covent Garden", "cat": "sight", "wiki": "Covent Garden", "lat": 51.5117, "lng": -0.1240, "cost": 0, "hours": "Shops about 10:00–20:00; the piazza is always open", "tip": "Street performers in the West Piazza, stalls in the Apple Market.",
+          "next": { "mode": "Walk", "mins": 6, "cost": 0 } },
+        { "id": "d1-dinner", "time": "18:30", "name": "Dinner around Seven Dials", "cat": "food", "wiki": "Seven Dials, London", "lat": 51.5141, "lng": -0.1268, "cost": 25, "costNote": "main course and a drink", "hours": "Most restaurants until about 22:00", "tip": "Neal's Yard, just off Seven Dials, is a good place to start looking.",
+          "next": { "mode": "Tube", "line": "Piccadilly line", "mins": 15, "cost": 2.90, "capped": true, "to": "hotel", "alts": [ { "mode": "Walk", "mins": 30, "cost": 0 }, { "mode": "Taxi", "mins": 15, "cost": 15 } ] } }
+      ]
+    },
+    {
+      "title": "Westminster & the South Bank",
+      "date": "2027-04-09",
+      "summary": "The Abbey, Big Ben and the London Eye, then along the river to St Paul's and Tate Modern.",
+      "from": { "mode": "Tube", "line": "Victoria + District lines", "mins": 22, "cost": 2.90, "capped": true, "alts": [ { "mode": "Bus", "mins": 35, "cost": 1.75 }, { "mode": "Taxi", "mins": 25, "cost": 22 } ] },
+      "stops": [
+        { "id": "d2-abbey", "time": "09:30", "name": "Westminster Abbey", "cat": "sight", "wiki": "Westminster Abbey", "lat": 51.4993, "lng": -0.1273, "cost": 30, "book": { "need": "recommended", "note": "Timed entry. Booking online skips the ticket queue.", "link": "https://www.westminster-abbey.org" }, "hours": "Mon–Sat about 09:30–15:30; no sightseeing on Sundays", "tip": "Book online to skip the ticket queue. Allow 1.5 to 2 hours.",
+          "next": { "mode": "Walk", "mins": 4, "cost": 0 } },
+        { "id": "d2-bigben", "time": "11:10", "name": "Big Ben & Parliament Square", "cat": "view", "wiki": "Big Ben", "lat": 51.5007, "lng": -0.1246, "cost": 0, "hours": "Seen from outside, any time", "tip": "The best photo is from the south end of Westminster Bridge.",
+          "next": { "mode": "Walk", "mins": 8, "cost": 0, "line": "over Westminster Bridge" } },
+        { "id": "d2-eye", "time": "11:45", "name": "London Eye", "cat": "view", "wiki": "London Eye", "lat": 51.5033, "lng": -0.1196, "cost": 33, "book": { "need": "recommended", "note": "Timed slot. Cheaper online than at the door.", "link": "https://www.londoneye.com" }, "costNote": "standard ticket booked online", "hours": "About 10:00–18:00, later in summer", "tip": "One turn takes 30 minutes. Book a timed slot.",
+          "next": { "mode": "Walk", "mins": 5, "cost": 0 } },
+        { "id": "d2-lunch", "time": "12:45", "name": "Lunch at the Southbank Centre food market", "cat": "food", "wiki": "Southbank Centre", "lat": 51.5056, "lng": -0.1165, "cost": 14, "hours": "Food market Fri–Sun, about 12:00–20:00", "tip": "Street food stalls behind the Royal Festival Hall.",
+          "next": { "mode": "Bus", "mins": 15, "cost": 1.75, "capped": true, "line": "check Citymapper for the route", "alts": [ { "mode": "Walk", "mins": 30, "cost": 0, "line": "along the river" }, { "mode": "Taxi", "mins": 12, "cost": 14 } ] } },
+        { "id": "d2-stpauls", "time": "14:00", "name": "St Paul's Cathedral", "cat": "sight", "wiki": "St Paul's Cathedral", "lat": 51.5138, "lng": -0.0984, "cost": 26, "book": { "need": "recommended", "note": "Cheaper online than at the door.", "link": "https://www.stpauls.co.uk" }, "hours": "Mon–Sat 08:30–16:00 last entry; services only on Sundays", "tip": "Climb to the Golden Gallery (528 steps) for the view.",
+          "next": { "mode": "Walk", "mins": 8, "cost": 0, "line": "over the Millennium Bridge" } },
+        { "id": "d2-globe", "time": "15:30", "name": "Shakespeare's Globe tour", "cat": "sight", "wiki": "Shakespeare's Globe", "lat": 51.5081, "lng": -0.0972, "cost": 25, "costNote": "guided tour; seeing it from outside is free", "optional": true, "hours": "Tours run most days; check times when booking", "tip": "A reconstruction of Shakespeare's open-air theatre, right next to Tate Modern.", "book": { "need": "recommended", "note": "Tours run at set times.", "link": "https://www.shakespearesglobe.com" },
+          "next": { "mode": "Walk", "mins": 3, "cost": 0 },
+          "skip": { "mode": "Walk", "mins": 7, "cost": 0, "line": "over the Millennium Bridge" } },
+        { "id": "d2-tate", "time": "16:00", "flexible": "Late afternoon", "name": "Tate Modern", "cat": "museum", "wiki": "Tate Modern", "lat": 51.5076, "lng": -0.0994, "cost": 0, "hours": "Daily 10:00–18:00", "tip": "The viewing level on floor 10 of the Blavatnik Building is free.",
+          "next": { "mode": "Walk", "mins": 8, "cost": 0 } },
+        { "id": "d2-dinner", "time": "18:30", "name": "Dinner on Bankside", "cat": "food", "lat": 51.5077, "lng": -0.0937, "cost": 28, "costNote": "riverside pub or restaurant", "hours": "Most places until about 23:00", "tip": "Pubs along the river near Southwark Bridge.",
+          "next": { "mode": "Tube", "line": "Northern line from London Bridge", "mins": 20, "cost": 2.90, "capped": true, "to": "hotel", "alts": [ { "mode": "Bus", "mins": 30, "cost": 1.75 }, { "mode": "Taxi", "mins": 20, "cost": 20 } ] } }
+      ]
+    },
+    {
+      "title": "The Tower, markets & skyline",
+      "date": "2027-04-10",
+      "summary": "The Tower of London and Tower Bridge, lunch at Borough Market, sunset at the Sky Garden, curry on Brick Lane.",
+      "from": { "mode": "Tube", "line": "Circle line to Tower Hill", "mins": 25, "cost": 2.90, "capped": true, "alts": [ { "mode": "Bus", "mins": 40, "cost": 1.75 }, { "mode": "Taxi", "mins": 25, "cost": 22 } ] },
+      "stops": [
+        { "id": "d3-tower", "time": "09:00", "name": "Tower of London", "cat": "sight", "wiki": "Tower of London", "lat": 51.5081, "lng": -0.0759, "cost": 35, "book": { "need": "recommended", "note": "Book a date online. Includes the Crown Jewels.", "link": "https://www.hrp.org.uk/tower-of-london/" }, "hours": "Tue–Sat 09:00–17:30, Sun–Mon 10:00–17:30", "tip": "Go straight to the Crown Jewels to beat the queue. Yeoman Warder tours are included.",
+          "next": { "mode": "Walk", "mins": 5, "cost": 0 } },
+        { "id": "d3-bridge", "time": "12:00", "name": "Tower Bridge", "cat": "view", "wiki": "Tower Bridge", "lat": 51.5055, "lng": -0.0754, "cost": 0, "costNote": "free to cross; the high walkways cost about £13", "hours": "Bridge always open; walkways about 09:30–18:00", "tip": "Walk across to the south side for the classic view back.",
+          "next": { "mode": "Walk", "mins": 15, "cost": 0, "line": "along the Queen's Walk" } },
+        { "id": "d3-borough", "time": "12:45", "flexible": "Lunchtime", "name": "Lunch at Borough Market", "cat": "food", "wiki": "Borough Market", "lat": 51.5055, "lng": -0.0910, "cost": 15, "hours": "Full market Wed–Sat; check times on the day", "tip": "Graze rather than sit down: try a few stalls.",
+          "next": { "mode": "Walk", "mins": 15, "cost": 0, "line": "over London Bridge" } },
+        { "id": "d3-sky", "time": "15:30", "name": "Sky Garden", "cat": "view", "wiki": "20 Fenchurch Street", "lat": 51.5112, "lng": -0.0835, "cost": 0, "book": { "need": "required", "note": "Free, but you need a booked slot. Slots open about 3 weeks ahead and go fast.", "link": "https://skygarden.london" }, "hours": "Usually 10:00–18:00, later at weekends; check when booking", "tip": "Free, but you must book a slot. Bring photo ID.",
+          "next": { "mode": "Walk", "mins": 3, "cost": 0 } },
+        { "id": "d3-leadenhall", "time": "17:30", "name": "Leadenhall Market", "cat": "shop", "wiki": "Leadenhall Market", "lat": 51.5129, "lng": -0.0835, "cost": 0, "optional": true, "hours": "Covered market always open; shops mainly on weekdays", "tip": "An ornate Victorian covered market. Quieter at weekends, which is better for photos.",
+          "next": { "mode": "Walk", "mins": 17, "cost": 0 },
+          "skip": { "mode": "Bus", "mins": 20, "cost": 1.75, "capped": true, "line": "check Citymapper for the route", "alts": [ { "mode": "Walk", "mins": 30, "cost": 0 }, { "mode": "Taxi", "mins": 15, "cost": 14 } ] } },
+        { "id": "d3-dinner", "time": "18:30", "name": "Dinner on Brick Lane", "cat": "food", "wiki": "Brick Lane", "lat": 51.5216, "lng": -0.0717, "cost": 18, "costNote": "curry, or bagels for less", "hours": "Most places until late", "tip": "Look at a few menus before you pick: prices vary a lot.",
+          "next": { "mode": "Tube", "line": "from Liverpool Street", "mins": 25, "cost": 2.90, "capped": true, "to": "hotel", "alts": [ { "mode": "Bus", "mins": 35, "cost": 1.75 }, { "mode": "Taxi", "mins": 20, "cost": 20 } ] } }
+      ]
+    },
+    {
+      "title": "Museums, Camden & the canal",
+      "date": "2027-04-11",
+      "summary": "The British Museum, lunch in Camden, then a walk back along Regent's Canal to King's Cross.",
+      "from": { "mode": "Walk", "mins": 20, "cost": 0, "alts": [ { "mode": "Bus", "mins": 12, "cost": 1.75 }, { "mode": "Tube", "mins": 12, "cost": 2.90 } ] },
+      "stops": [
+        { "id": "d4-bm", "time": "10:00", "name": "British Museum", "cat": "museum", "wiki": "British Museum", "lat": 51.5194, "lng": -0.1270, "cost": 0, "costNote": "free; a £5 donation is suggested", "hours": "Daily 10:00–17:00, Fridays to 20:30", "tip": "See the Rosetta Stone (Room 4) and the Parthenon sculptures (Room 18) before the crowds.",
+          "next": { "mode": "Tube", "line": "Northern line to Camden Town", "mins": 15, "cost": 2.90, "capped": true, "alts": [ { "mode": "Bus", "mins": 25, "cost": 1.75 }, { "mode": "Walk", "mins": 40, "cost": 0 } ] } },
+        { "id": "d4-camden", "time": "13:00", "name": "Lunch at Camden Market", "cat": "food", "wiki": "Camden Market", "lat": 51.5415, "lng": -0.1460, "cost": 14, "hours": "Daily about 10:00–18:00", "tip": "Food stalls are in the Stables and Camden Lock areas.",
+          "next": { "mode": "Walk", "mins": 35, "cost": 0, "line": "along Regent's Canal (worth it)", "alts": [ { "mode": "Tube", "mins": 12, "cost": 2.90 } ] } },
+        { "id": "d4-cdy", "time": "15:30", "flexible": "Afternoon", "name": "Coal Drops Yard & Granary Square", "cat": "shop", "wiki": "Coal Drops Yard", "lat": 51.5355, "lng": -0.1258, "cost": 0, "hours": "Shops about 10:00–19:00", "tip": "Sit on the canal steps at Granary Square.",
+          "next": { "mode": "Walk", "mins": 6, "cost": 0 } },
+        { "id": "d4-934", "time": "17:00", "name": "Platform 9¾ at King's Cross", "cat": "sight", "wiki": "King's Cross railway station", "lat": 51.5320, "lng": -0.1240, "cost": 0, "costNote": "free photo spot; the shop is optional", "hours": "About 08:00–22:00", "tip": "Queues are shortest early or late in the day.",
+          "next": { "mode": "Walk", "mins": 5, "cost": 0 } },
+        { "id": "d4-dinner", "time": "19:00", "name": "Dinner around King's Cross", "cat": "food", "lat": 51.5340, "lng": -0.1250, "cost": 25, "hours": "Most places until about 22:30", "tip": "Plenty of choice around Granary Square and Coal Drops Yard.",
+          "next": { "mode": "Walk", "mins": 8, "cost": 0, "to": "hotel" } }
+      ]
+    },
+    {
+      "title": "Check out & fly home",
+      "date": "2027-04-12",
+      "summary": "Breakfast, check out and head to Heathrow.",
+      "stops": [
+        { "id": "d5-hotel", "time": "09:00", "name": "Check out of the hotel", "cat": "hotel", "hotel": true, "cost": 10, "costNote": "breakfast", "hours": "Check-out by 11:00 (typical)", "tip": "Leave 2 hours for the trip and the airport.",
+          "next": { "mode": "Tube", "line": "Piccadilly line, direct", "mins": 55, "cost": 5.60, "capped": false, "alts": [ { "mode": "Train", "line": "Elizabeth line + change", "mins": 45, "cost": 13.30 }, { "mode": "Taxi", "mins": 70, "cost": 90 } ] } },
+        { "id": "d5-lhr", "time": "11:00", "name": "Heathrow Airport", "cat": "transport", "lat": 51.4700, "lng": -0.4543, "cost": 0, "hours": "Flight at 14:00 (sample)", "tip": "Check your terminal before you set off." }
+      ]
+    }
+  ]
+}
