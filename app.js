@@ -34,6 +34,7 @@ let T = null;                       // trip data
 let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
 S.routeMode = S.routeMode || 'full';
 S.poi = S.poi || [];
+S.booked = S.booked || {};
 let P = readStore(PHOTO_STORE, {});  // wiki title -> photo info, or null if none
 let R = readStore(ROUTE_STORE, {});  // cached routes from the routing service
 let map, layer, lineLayer, poiLayer, meMarker, highlight;
@@ -290,7 +291,7 @@ let poiCache = readStore(POI_STORE, {});
 let poiLast = null;   // { center, cats, els, saved }
 
 // The main Overpass server first, then a public mirror if it's busy or refuses.
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 async function overpass(data) {
   let last;
   for (const url of OVERPASS) {
@@ -303,6 +304,15 @@ async function overpass(data) {
     } catch (e) { last = e; }
   }
   throw last;
+}
+
+// Google Maps searches near the middle of the map: Google's listings are far more complete.
+const GSEARCH = { mosque: 'mosques', toilets: 'public toilets', halal: 'halal restaurants' };
+function updateGoogleLinks() {
+  const c = map.getCenter();
+  document.querySelectorAll('[data-g]').forEach(a => {
+    a.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${GSEARCH[a.dataset.g]} near ${c.lat.toFixed(5)},${c.lng.toFixed(5)}`)}`;
+  });
 }
 
 function haversine(a, b) {
@@ -332,7 +342,7 @@ async function searchPoi(center, where) {
     keys.slice(0, Math.max(0, keys.length - 25)).forEach(k => delete poiCache[k]);
     writeStore(POI_STORE, poiCache);
   } catch (e) {
-    if (!poiCache[key]) { poiStatus('Couldn\'t search right now. Check your connection and try again.'); return; }
+    if (!poiCache[key]) { poiStatus(`OpenStreetMap's search servers aren't responding right now (${esc(e.message || 'no connection')}). Use the Google Maps links below instead.`); return; }
     els = poiCache[key].els; saved = true;
   }
   poiLast = { center, cats, els, saved, where };
@@ -441,6 +451,7 @@ function setupMap() {
   lineLayer = L.layerGroup().addTo(map);
   poiLayer = L.layerGroup().addTo(map);
   map.on('moveend', () => {
+    updateGoogleLinks();
     if (!S.poi.length || !poiLast) return;
     const c = map.getCenter();
     if (haversine(poiLast.center, { lat: c.lat, lng: c.lng }) > 400) $('#search-area').hidden = false;
@@ -510,6 +521,32 @@ function drawMap(view) {
   applyRouteMode(view, true);
 }
 
+/* ---------- bookings ---------- */
+// Everything that needs booking: flights and hotel, plus attractions marked with "book".
+function bookingItems() {
+  const base = T.bookings.map(b => ({ id: b.id, type: b.type, title: b.title, when: b.when, detail: b.detail, need: 'required', link: b.link }));
+  const tickets = T.days.flatMap((d, i) => d.stops.filter(s => s.book).map(s => ({
+    id: s.id, type: 'Ticket', title: s.name, when: `${fmtDay(d.date)}, ${s.time}`, detail: s.book.note,
+    need: s.book.need, link: s.book.link, cost: s.cost, day: i
+  })));
+  return base.concat(tickets);
+}
+const needBadge = need => need === 'required' ? '<span class="need req">Must book</span>' : '<span class="need rec">Booking recommended</span>';
+
+function bookingHtml(b) {
+  const done = !!S.booked[b.id];
+  return `<div class="booking${done ? ' isbooked' : ''}">
+    <div class="row"><span class="type">${esc(b.type)}</span>${done ? '<span class="need ok">Booked</span>' : needBadge(b.need)}</div>
+    <b>${esc(b.title)}</b><span>${esc(b.when)}${b.cost ? ` · ${esc(money(b.cost))}` : ''}</span><span class="muted">${esc(b.detail || '')}</span>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="bk-${esc(b.id)}" data-booked="${esc(b.id)}" ${done ? 'checked' : ''}>Booked</label>
+      ${b.link ? `<a class="btn" href="${esc(b.link)}" target="_blank" rel="noopener">Book online</a>` : ''}
+      ${b.day != null ? `<a class="btn" href="#day-${b.day + 1}">Day ${b.day + 1}</a>` : ''}
+    </div>
+    ${done ? `<label class="field">Reference (saved on this phone only)<input id="ref-${esc(b.id)}" data-ref="${esc(b.id)}" value="${esc(S.refs[b.id] || '')}" autocomplete="off" placeholder="e.g. confirmation code"></label>` : ''}
+  </div>`;
+}
+
 /* ---------- views ---------- */
 function renderTabs(view) {
   const tabs = [{ id: 'overview', b: 'Overview', s: `${T.days.length} days` }]
@@ -538,6 +575,7 @@ function overview() {
     <div class="stats">
       <div class="stat"><small>Estimated spend</small><b>${esc(local(estTotal.toFixed(0)))}</b><em>${esc(home(estTotal))}</em></div>
       <div class="stat"><small>Spent so far</small><b>${esc(local(actTotal.toFixed(0)))}</b><em>${esc(home(actTotal))}</em></div>
+      <div class="stat"><small>Bookings made</small><b>${bookingItems().filter(b => S.booked[b.id]).length} / ${bookingItems().length}</b><em><a href="#overview" data-jump="bookings">see the list</a></em></div>
       <div class="stat"><small>Stops visited</small><b>${visited} / ${total}</b><em>tick them off as you go</em></div>
     </div>
     <h3>Budget by day</h3>
@@ -550,11 +588,17 @@ function overview() {
     <p class="note">Estimates exclude the hotel and flights. ${esc(t.fareCapNote || '')}</p>
     <p class="note">${esc(t.rateNote)} ${esc(t.costNote)}</p>
 
-    <h3>Bookings</h3>
-    <div class="list">${T.bookings.map(b => `
-      <div class="booking"><span class="type">${esc(b.type)}</span><b>${esc(b.title)}</b><span>${esc(b.when)}</span><span class="muted">${esc(b.detail)}</span>
-        <label class="field">Reference (saved on this phone only)<input id="ref-${esc(b.id)}" data-ref="${esc(b.id)}" value="${esc(S.refs[b.id] || '')}" autocomplete="off" placeholder="e.g. confirmation code"></label></div>`).join('')}
-    </div>
+    <h3 id="bookings">Bookings</h3>
+    ${(() => {
+      const items = bookingItems();
+      const todo = items.filter(b => !S.booked[b.id]).sort((a, b) => (a.need === 'required' ? 0 : 1) - (b.need === 'required' ? 0 : 1));
+      const done = items.filter(b => S.booked[b.id]);
+      return `<div class="bar-row"><div class="bar-label"><span><b>${done.length} of ${items.length}</b> booked</span><span>${todo.filter(b => b.need === 'required').length} must-book left</span></div>
+        <div class="bar"><i style="width:${(done.length / Math.max(1, items.length) * 100).toFixed(1)}%;background:var(--ok)"></i></div></div>
+        <h4 class="sub">Still to book (${todo.length})</h4>
+        <div class="list">${todo.map(bookingHtml).join('') || '<p class="muted">Everything is booked.</p>'}</div>
+        ${done.length ? `<h4 class="sub">Booked (${done.length})</h4><div class="list">${done.map(bookingHtml).join('')}</div>` : ''}`;
+    })()}
     <h3>Where you're staying</h3>
     <div class="booking"><b>${esc(T.hotel.name)}</b><span class="muted">${esc(T.hotel.address)}</span>
       ${fromLine(null)}<div class="row">${navButtons(hotelPoint())}</div></div>`;
@@ -598,6 +642,7 @@ function dayView(i) {
           ${s.hours ? `<div><span>Hours</span><span>${esc(s.hours)}</span></div>` : ''}
           <div><span>Cost</span><span class="cost">${esc(money(s.cost))}${s.costNote ? ` <span class="muted">(${esc(s.costNote)})</span>` : ''}</span></div>
           ${s.tip ? `<div><span>Tip</span><span>${esc(s.tip)}</span></div>` : ''}
+          ${s.book ? `<div><span>Booking</span><span>${S.booked[s.id] ? '<span class="need ok">Booked</span>' : needBadge(s.book.need)} ${esc(s.book.note || '')}${s.book.link && !S.booked[s.id] ? ` <a href="${esc(s.book.link)}" target="_blank" rel="noopener">Book online</a>` : ''}</span></div>` : ''}
         </div>
         <div class="row">
           ${s.hotel ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}
@@ -606,6 +651,7 @@ function dayView(i) {
         </div>
         ${fromLine(prevOf(d, j))}
         <div class="track">
+          ${s.book ? `<label class="check"><input type="checkbox" id="bkc-${esc(s.id)}" data-booked="${esc(s.id)}" ${S.booked[s.id] ? 'checked' : ''}>Booked</label>` : ''}
           <label class="check"><input type="checkbox" id="v-${esc(s.id)}" data-visit="${esc(s.id)}" ${S.visited[s.id] ? 'checked' : ''}>Visited</label>
           <label class="spent">Spent ${esc(T.trip.symbol)}<input id="s-${esc(s.id)}" data-spent="${esc(s.id)}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.spent[s.id] ?? '')}" placeholder="0"></label>
         </div>
@@ -660,6 +706,13 @@ function bind() {
       const v = parseFloat(el.value);
       if (v >= 0) S.other[el.dataset.other] = v; else delete S.other[el.dataset.other];
       refreshStats();
+    } else if (el.dataset.booked) {
+      if (el.checked) S.booked[el.dataset.booked] = true; else delete S.booked[el.dataset.booked];
+      writeStore(STORE, S);
+      const y = $('.side').scrollTop, wy = window.scrollY;
+      render();   // move it between "Still to book" and "Booked", update badges
+      $('.side').scrollTop = y; window.scrollTo({ top: wy });
+      return;
     } else if (el.dataset.ref) {
       S.refs[el.dataset.ref] = el.value.trim();
     }
@@ -668,6 +721,8 @@ function bind() {
   $('#panel').addEventListener('click', e => {
     const r = e.target.closest('[data-route]');
     if (r) { showRoute(r.dataset.route, r.dataset.prof); return; }
+    const j = e.target.closest('[data-jump]');
+    if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth' }); return; }
     const n = e.target.closest('[data-near]');
     if (n) { nearStop(n.dataset.near); return; }
     const b = e.target.closest('[data-show]');
