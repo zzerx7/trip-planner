@@ -26,7 +26,27 @@
 
 <main class="layout">
   <section class="mapwrap" aria-label="Map">
-    <div id="map"></div>
+    <div class="mapbar">
+      <div class="seg" role="group" aria-label="Routes on the map">
+        <span>Routes</span>
+        <button type="button" data-rmode="full" aria-pressed="true">Full route</button>
+        <button type="button" data-rmode="leg" aria-pressed="false">One leg</button>
+        <button type="button" data-rmode="off" aria-pressed="false">Hide routes</button>
+      </div>
+      <div id="legbar" class="legbar" hidden></div>
+      <div class="seg" role="group" aria-label="Nearby places">
+        <span>Nearby</span>
+        <button type="button" data-poi="mosque" aria-pressed="false">Mosques</button>
+        <button type="button" data-poi="toilets" aria-pressed="false">Toilets</button>
+        <button type="button" data-poi="halal" aria-pressed="false">Halal food</button>
+        <button type="button" id="near-me" class="me">Near me</button>
+      </div>
+      <p id="poi-status" class="poistatus" hidden></p>
+    </div>
+    <div class="mapbox">
+      <div id="map"></div>
+      <button type="button" id="search-area" class="float" hidden>Search this area</button>
+    </div>
   </section>
   <section class="side">
     <nav id="tabs" class="tabs scroll" aria-label="Days"></nav>

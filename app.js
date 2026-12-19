@@ -32,9 +32,12 @@ function writeStore(key, value) {
 
 let T = null;                       // trip data
 let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
+S.routeMode = S.routeMode || 'full';
+S.poi = S.poi || [];
 let P = readStore(PHOTO_STORE, {});  // wiki title -> photo info, or null if none
 let R = readStore(ROUTE_STORE, {});  // cached routes from the routing service
-let map, layer, highlight;
+let map, layer, lineLayer, poiLayer, meMarker, highlight;
+let legIdx = 0, lastView = null;
 const markers = {};
 const legLines = {};
 
@@ -210,10 +213,13 @@ function setRouteNote(key, html) {
   if (el) el.innerHTML = html;
 }
 
-// Draw the real walking or driving route for each walk or taxi leg of the day.
-async function routeDay(i) {
+// All legs shown in a view: one day, or every day in the overview.
+const viewPairs = view => (view === 'overview' ? T.days.flatMap((d, i) => legPairs(i)) : legPairs(view));
+
+// Swap straight lines for real walking or driving routes, and fill in each leg's route note.
+async function routeView(view) {
   let added = false;
-  for (const p of legPairs(i)) {
+  for (const p of viewPairs(view)) {
     const prof = PROFILE_OF_MODE[p.leg.mode];
     if (!prof) {
       setRouteNote(p.key, `<span class="muted">The map shows a straight line here: OpenStreetMap routing doesn't cover public transport. Use Citymapper for the live route.</span>`);
@@ -221,15 +227,187 @@ async function routeDay(i) {
     }
     try {
       const v = await getRoute(prof, p.from, p.to);
-      if (currentView() !== i) return;
+      if (currentView() !== view) return;
       const line = legLines[p.key];
       if (line) line.setLatLngs(v.c).setStyle({ dashArray: null, weight: 4, opacity: .85 });
+      p.route = v;
       setRouteNote(p.key, routeText(prof, v));
       if (!added) { map.attributionControl.addAttribution(ROUTE_ATTRIBUTION); added = true; }
+      if (S.routeMode === 'leg') updateLegBar(view);
     } catch (e) {
       setRouteNote(p.key, `<span class="muted">Route unavailable right now (offline?). The map shows a straight line.</span>`);
     }
   }
+}
+
+/* ---------- route toggle: full route / one leg / off ---------- */
+function applyRouteMode(view, fit) {
+  lineLayer.clearLayers();
+  const pairs = viewPairs(view);
+  document.querySelectorAll('[data-rmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rmode === S.routeMode));
+  if (S.routeMode === 'full') pairs.forEach(p => legLines[p.key] && lineLayer.addLayer(legLines[p.key]));
+  if (S.routeMode === 'leg' && pairs.length) {
+    legIdx = Math.min(Math.max(legIdx, 0), pairs.length - 1);
+    const line = legLines[pairs[legIdx].key];
+    if (line) {
+      lineLayer.addLayer(line);
+      if (fit) map.fitBounds(L.latLngBounds([pairs[legIdx].from, pairs[legIdx].to].map(x => [x.lat, x.lng])).extend(line.getBounds()), { padding: [48, 48], maxZoom: 17, animate: false });
+    }
+  }
+  updateLegBar(view);
+}
+
+function updateLegBar(view) {
+  const bar = $('#legbar');
+  const pairs = viewPairs(view);
+  if (S.routeMode !== 'leg' || !pairs.length) { bar.hidden = true; return; }
+  const p = pairs[legIdx];
+  const day = Number(p.key.split('-')[0]);
+  const cached = PROFILE_OF_MODE[p.leg.mode] && R[`${PROFILE_OF_MODE[p.leg.mode]}:${p.from.lat.toFixed(5)},${p.from.lng.toFixed(5)};${p.to.lat.toFixed(5)},${p.to.lng.toFixed(5)}`];
+  const time = cached ? `${mins(cached.t)} · ${dist(cached.d)} by the route` : `${p.leg.mins} min (planned)`;
+  bar.innerHTML = `<button type="button" data-leg="-1" aria-label="Previous leg" ${legIdx ? '' : 'disabled'}>&#9664;</button>
+    <div class="legtxt"><small>${view === 'overview' ? `Day ${day + 1} · ` : ''}Leg ${legIdx + 1} of ${pairs.length}</small>
+      <b>${esc(p.from.name)} → ${esc(p.to.name)}</b>
+      <span><span class="mode ${esc(p.leg.mode)}">${esc(p.leg.mode)}</span>${esc(time)}</span></div>
+    <button type="button" data-leg="1" aria-label="Next leg" ${legIdx < pairs.length - 1 ? '' : 'disabled'}>&#9654;</button>`;
+  bar.hidden = false;
+}
+
+/* ---------- nearby: mosques, toilets, halal food (OpenStreetMap via Overpass) ---------- */
+const POI_STORE = 'trip-planner:poi:v1';
+const POI_RADIUS = 1000;
+const CRESCENT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 3a9 9 0 1 0 6.3 15.4A7.5 7.5 0 1 1 14.5 3z"/></svg>';
+const POI = {
+  mosque: { one: 'mosque', many: 'mosques', colour: '#0e7490', glyph: CRESCENT,
+    q: a => `nwr["amenity"="place_of_worship"]["religion"="muslim"](${a});` },
+  toilets: { one: 'toilet', many: 'toilets', colour: '#475569', glyph: 'WC',
+    q: a => `nwr["amenity"="toilets"](${a});` },
+  halal: { one: 'halal place', many: 'halal places', colour: '#b45309', glyph: icon('food'),
+    q: a => `nwr["diet:halal"~"^(yes|only)$"]["amenity"~"^(restaurant|fast_food|cafe|food_court)$"](${a});` }
+};
+const catOf = t => (t.amenity === 'toilets' ? 'toilets' : t.religion === 'muslim' ? 'mosque' : 'halal');
+let poiCache = readStore(POI_STORE, {});
+let poiLast = null;   // { center, cats, els, saved }
+
+// The main Overpass server first, then a public mirror if it's busy or refuses.
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+async function overpass(data) {
+  let last;
+  for (const url of OVERPASS) {
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(url, { method: 'POST', body: new URLSearchParams({ data }), signal: ctl.signal });
+      clearTimeout(timer);
+      if (r.ok) return await r.json();
+      last = new Error(`overpass ${r.status}`);
+    } catch (e) { last = e; }
+  }
+  throw last;
+}
+
+function haversine(a, b) {
+  const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2), y = Math.sin((b.lng - a.lng) * r / 2);
+  return 12742000 * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(b.lat * r) * y * y));
+}
+
+function poiStatus(html) { const el = $('#poi-status'); el.innerHTML = html || ''; el.hidden = !html; }
+
+function syncPoiButtons() {
+  document.querySelectorAll('[data-poi]').forEach(b => b.setAttribute('aria-pressed', S.poi.includes(b.dataset.poi)));
+}
+
+async function searchPoi(center, where) {
+  const cats = [...S.poi].sort();
+  if (!cats.length) { poiLayer.clearLayers(); poiStatus(''); poiLast = null; return; }
+  const area = `around:${POI_RADIUS},${center.lat.toFixed(5)},${center.lng.toFixed(5)}`;
+  const key = `${cats.join(',')}@${center.lat.toFixed(3)},${center.lng.toFixed(3)}`;
+  poiStatus('Searching OpenStreetMap…');
+  $('#search-area').hidden = true;
+  let els, saved = false;
+  try {
+    const data = `[out:json][timeout:25];(${cats.map(c => POI[c].q(area)).join('')});out center tags 300;`;
+    els = ((await overpass(data)).elements || []).map(e => ({ lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon, tags: e.tags || {} })).filter(e => e.lat != null);
+    poiCache[key] = { t: Date.now(), els };
+    const keys = Object.keys(poiCache).sort((a, b) => poiCache[a].t - poiCache[b].t);
+    keys.slice(0, Math.max(0, keys.length - 25)).forEach(k => delete poiCache[k]);
+    writeStore(POI_STORE, poiCache);
+  } catch (e) {
+    if (!poiCache[key]) { poiStatus('Couldn\'t search right now. Check your connection and try again.'); return; }
+    els = poiCache[key].els; saved = true;
+  }
+  poiLast = { center, cats, els, saved, where };
+  drawPoi();
+}
+
+function poiPopup(e, cat) {
+  const t = e.tags, c = POI[cat];
+  const name = t.name || t['name:en'] || (cat === 'mosque' ? 'Mosque or prayer room' : cat === 'toilets' ? 'Public toilet' : 'Halal food');
+  const facts = [];
+  if (cat === 'halal') facts.push(`<b>${t['diet:halal'] === 'only' ? 'Halal (listed)' : 'Halal options'}</b>`);
+  if (cat === 'halal' && t.cuisine) facts.push(esc(t.cuisine.replace(/_/g, ' ').replace(/;/g, ', ')));
+  if (cat === 'toilets') {
+    if (t.fee === 'no') facts.push('Free');
+    else if (t.fee && t.fee !== 'no') facts.push(`Fee${t.charge ? `: ${esc(t.charge)}` : ''}`);
+    if (t.wheelchair === 'yes') facts.push('Wheelchair accessible');
+    if (t.changing_table === 'yes') facts.push('Baby changing');
+    if (t.access === 'customers') facts.push('Customers only');
+  }
+  if (t.opening_hours) facts.push(`Hours: ${esc(t.opening_hours)}`);
+  const addr = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
+  const to = { lat: e.lat, lng: e.lng, name };
+  return `<div class="pop"><div class="in">
+    <span class="when" style="color:${c.colour}">${esc(c.one[0].toUpperCase() + c.one.slice(1))} · ${esc(dist(haversine(poiLast.center, e)))} away</span>
+    <b>${esc(name)}</b>
+    ${addr ? `<span class="muted">${esc(addr)}</span>` : ''}
+    ${facts.length ? `<span>${facts.join(' · ')}</span>` : ''}
+    ${cat === 'halal' ? '<span class="muted">From OpenStreetMap and not verified: check with the restaurant.</span>' : ''}
+    ${fromLine(null)}
+    <div class="row">${navButtons(to, null, 'Walk')}</div>
+  </div></div>`;
+}
+
+function drawPoi() {
+  poiLayer.clearLayers();
+  if (!poiLast) return;
+  const shown = poiLast.els.filter(e => S.poi.includes(catOf(e.tags)));
+  L.circle([poiLast.center.lat, poiLast.center.lng], { radius: POI_RADIUS, color: '#14202b', weight: 1, dashArray: '4 6', fill: false, interactive: false }).addTo(poiLayer);
+  shown.forEach(e => {
+    const cat = catOf(e.tags), c = POI[cat];
+    L.marker([e.lat, e.lng], {
+      icon: L.divIcon({ className: 'poi', html: `<span class="dot" style="background:${c.colour}">${c.glyph}</span>`, iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13] }),
+      title: e.tags.name || c.one, zIndexOffset: -200
+    }).bindPopup(() => poiPopup(e, cat), { maxWidth: 260, minWidth: 220 }).addTo(poiLayer);
+  });
+  const counts = S.poi.map(cat => { const n = shown.filter(e => catOf(e.tags) === cat).length; return `${n} ${n === 1 ? POI[cat].one : POI[cat].many}`; });
+  const missing = S.poi.filter(c => !poiLast.cats.includes(c));
+  poiStatus(`Within 1 km of ${esc(poiLast.where)}: ${counts.join(' · ')}${poiLast.saved ? ' (saved results, offline)' : ''}.`
+    + (S.poi.includes('halal') ? ' Halal listings are from OpenStreetMap, are not verified and miss many places.' : '')
+    + (missing.length ? ' Tap "Search this area" to add the new type.' : ''));
+  if (missing.length) $('#search-area').hidden = false;
+}
+
+function nearMe() {
+  if (!navigator.geolocation) { poiStatus('This browser can\'t share your location.'); return; }
+  if (!S.poi.length) { S.poi = Object.keys(POI); syncPoiButtons(); writeStore(STORE, S); }
+  poiStatus('Finding your location…');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    if (meMarker) meMarker.remove();
+    meMarker = L.circleMarker([me.lat, me.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#0f62fe', fillOpacity: 1 }).addTo(map).bindPopup('You are here');
+    if (!wide()) window.scrollTo({ top: 0 });
+    map.setView([me.lat, me.lng], 15, { animate: false });
+    searchPoi(me, 'you');
+  }, err => poiStatus(err.code === 1 ? 'Location is turned off for this site. Allow it in your browser settings, or use "Search this area".' : 'Couldn\'t get your location. Try again, or use "Search this area".'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+function nearStop(id) {
+  const s = T.days.flatMap(d => d.stops).find(x => x.id === id);
+  if (!s) return;
+  const p = s.hotel ? hotelPoint() : point(s);
+  if (!S.poi.length) { S.poi = Object.keys(POI); syncPoiButtons(); writeStore(STORE, S); }
+  if (!wide()) window.scrollTo({ top: 0 });
+  map.setView([p.lat, p.lng], 15, { animate: false });
+  searchPoi(p, p.name);
 }
 
 // A leg's "Walking route" / "Driving route" button: draw that route on top and show its time.
@@ -260,6 +438,13 @@ function setupMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   layer = L.layerGroup().addTo(map);
+  lineLayer = L.layerGroup().addTo(map);
+  poiLayer = L.layerGroup().addTo(map);
+  map.on('moveend', () => {
+    if (!S.poi.length || !poiLast) return;
+    const c = map.getCenter();
+    if (haversine(poiLast.center, { lat: c.lat, lng: c.lng }) > 400) $('#search-area').hidden = false;
+  });
   map.on('popupopen', e => {
     const id = e.popup.options.stopId;
     const card = id && document.getElementById('card-' + id);
@@ -293,6 +478,7 @@ function drawMap(view) {
   if (highlight) { highlight.remove(); highlight = null; }
   Object.keys(markers).forEach(k => delete markers[k]);
   Object.keys(legLines).forEach(k => delete legLines[k]);
+  lineLayer.clearLayers();
   const bounds = [];
   const days = view === 'overview' ? T.days.map((d, i) => [d, i]) : [[T.days[view], view]];
   const h = hotelPoint();
@@ -301,12 +487,8 @@ function drawMap(view) {
     .addTo(layer);
   days.forEach(([d, i]) => {
     const colour = DAY_COLOURS[i % DAY_COLOURS.length];
-    const line = [];
-    if (d.from) line.push([h.lat, h.lng]);
     d.stops.forEach((s, j) => {
       const p = point(s);
-      line.push([p.lat, p.lng]);
-      if (s.next && s.next.to === 'hotel') line.push([h.lat, h.lng]);
       if (s.hotel) return; // the hotel has its own pin
       bounds.push([p.lat, p.lng]);
       const m = L.marker([p.lat, p.lng], { icon: pinIcon(j + 1, colour), title: p.name })
@@ -314,20 +496,18 @@ function drawMap(view) {
         .addTo(layer);
       markers[s.id] = m;
     });
-    if (view === 'overview') {
-      L.polyline(line, { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 }).addTo(layer);
-    } else {
-      // One line per leg, straight to begin with; routeDay() swaps in real routes.
-      legPairs(i).forEach(p => {
-        legLines[p.key] = L.polyline([[p.from.lat, p.from.lng], [p.to.lat, p.to.lng]], { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 }).addTo(layer);
-      });
-    }
+    // One line per leg, straight to begin with; routeView() swaps in real routes,
+    // and applyRouteMode() decides which are on the map.
+    legPairs(i).forEach(p => {
+      legLines[p.key] = L.polyline([[p.from.lat, p.from.lng], [p.to.lat, p.to.lng]], { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 });
+    });
   });
   // In the overview, leave the airport out of the framing so central London fills the map.
   const central = view === 'overview' ? bounds.filter(([la, ln]) => ln > -0.3) : bounds;
   const fit = central.length ? central : bounds;
   if (view !== 'overview' || fit.length) fit.push([h.lat, h.lng]);
-  if (fit.length) map.fitBounds(fit, { padding: [28, 28], maxZoom: 16 });
+  if (fit.length && S.routeMode !== 'leg') map.fitBounds(fit, { padding: [28, 28], maxZoom: 16 });
+  applyRouteMode(view, true);
 }
 
 /* ---------- views ---------- */
@@ -421,6 +601,7 @@ function dayView(i) {
         </div>
         <div class="row">
           ${s.hotel ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}
+          <button class="ghost" type="button" data-near="${esc(s.id)}">What's nearby</button>
           ${navButtons(p, prevOf(d, j), (j ? d.stops[j - 1].next : d.from || {}).mode)}
         </div>
         ${fromLine(prevOf(d, j))}
@@ -447,8 +628,9 @@ function render() {
   const view = currentView();
   renderTabs(view);
   $('#panel').innerHTML = view === 'overview' ? overview() : dayView(view);
+  if (view !== lastView) { legIdx = 0; lastView = view; }
   drawMap(view);
-  if (view !== 'overview') routeDay(view);
+  routeView(view);
 }
 
 function sosHtml() {
@@ -486,6 +668,8 @@ function bind() {
   $('#panel').addEventListener('click', e => {
     const r = e.target.closest('[data-route]');
     if (r) { showRoute(r.dataset.route, r.dataset.prof); return; }
+    const n = e.target.closest('[data-near]');
+    if (n) { nearStop(n.dataset.near); return; }
     const b = e.target.closest('[data-show]');
     if (!b) return;
     const m = markers[b.dataset.show];
@@ -494,6 +678,29 @@ function bind() {
     map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: false });
     m.openPopup();
   });
+  document.querySelectorAll('[data-rmode]').forEach(b => b.addEventListener('click', () => {
+    S.routeMode = b.dataset.rmode; writeStore(STORE, S);
+    if (highlight) { highlight.remove(); highlight = null; }
+    applyRouteMode(currentView(), S.routeMode === 'leg');
+  }));
+  $('#legbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-leg]');
+    if (!b || b.disabled) return;
+    legIdx += Number(b.dataset.leg);
+    applyRouteMode(currentView(), true);
+  });
+  document.querySelectorAll('[data-poi]').forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.poi;
+    S.poi = S.poi.includes(c) ? S.poi.filter(x => x !== c) : S.poi.concat(c);
+    writeStore(STORE, S); syncPoiButtons();
+    if (!S.poi.length) { poiLayer.clearLayers(); poiStatus(''); $('#search-area').hidden = true; return; }
+    if (poiLast && S.poi.every(x => poiLast.cats.includes(x))) { drawPoi(); return; }
+    const m = map.getCenter();
+    searchPoi(poiLast ? poiLast.center : { lat: m.lat, lng: m.lng }, poiLast ? poiLast.where : 'the map centre');
+  }));
+  $('#search-area').addEventListener('click', () => { const m = map.getCenter(); searchPoi({ lat: m.lat, lng: m.lng }, 'the map centre'); });
+  $('#near-me').addEventListener('click', nearMe);
+  syncPoiButtons();
   const dlg = $('#sos');
   $('#sos-open').addEventListener('click', () => { $('#sos-body').innerHTML = sosHtml(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); });
   $('#sos-close').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
