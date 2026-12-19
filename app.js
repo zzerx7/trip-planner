@@ -77,6 +77,8 @@ function stayPoint(id) {
 }
 // The day starts at its "start" stay, or else where you slept the night before.
 const startStay = i => T.days[i].start || (i > 0 && T.days[i - 1].stay) || T.days[i].stay;
+// A stop with no position (e.g. a meal on the plane) is listed but gets no pin or number.
+const mapped = s => !!s.stay || s.lat != null;
 const point = s => (s.stay ? { ...stayPoint(s.stay), ...s, lat: stayById(s.stay).lat, lng: stayById(s.stay).lng } : s);
 
 // The place you set off from to reach stop j of day i: the previous stop, or the hotel for a
@@ -85,7 +87,7 @@ function prevOf(i, j) {
   const day = T.days[i];
   for (let k = j - 1; k >= 0; k--) {
     const s = day.stops[k];
-    if (inPlan(s)) return s.stay ? stayPoint(s.stay) : point(s);
+    if (inPlan(s) && mapped(s)) return s.stay ? stayPoint(s.stay) : point(s);
   }
   return day.from ? stayPoint(startStay(i)) : null;
 }
@@ -95,7 +97,7 @@ const inPlan = s => !s.optional || !!S.include[s.id];
 function numbers(day) {
   const out = {};
   let n = 0;
-  day.stops.forEach(s => { if (inPlan(s)) out[s.id] = ++n; });
+  day.stops.forEach(s => { if (inPlan(s) && mapped(s) && !s.stay) out[s.id] = ++n; }); // hotel visits show "H"
   return out;
 }
 const fromLine = from => `<span class="from">${from ? `Directions from <b>${esc(from.name)}</b>` : 'Directions from where you are'}</span>`;
@@ -220,8 +222,9 @@ const ROUTE_ATTRIBUTION = 'Routes: <a href="https://routing.openstreetmap.de/abo
 function legPairs(i) {
   const d = T.days[i], out = [];
   const start = stayPoint(startStay(i)), night = d.stay ? stayPoint(d.stay) : null;
-  const pt = s => (s.stay ? stayPoint(s.stay) : point(s));
-  const add = (leg, from, to, fromId, toId) => out.push({ key: `${i}-${out.length}`, leg, from, to, fromId, toId });
+  const pt = s => (s.stay ? stayPoint(s.stay) : mapped(s) ? point(s) : null);
+  // "off" legs touch a stop with no position: listed in the plan, not drawn on the map.
+  const add = (leg, from, to, fromId, toId) => out.push({ key: `${i}-${out.length}`, leg, from, to, fromId, toId, off: !from || !to });
   const act = d.stops.map((s, j) => [s, j]).filter(([s]) => inPlan(s));
   if (!act.length) return out;
   if (d.from && start) add(d.from, start, pt(act[0][0]), 'start', act[0][0].id);
@@ -268,7 +271,7 @@ function setRouteNote(key, html) {
 }
 
 // All legs shown in a view: one day, or every day in the overview.
-const viewPairs = view => (view === 'overview' ? T.days.flatMap((d, i) => legPairs(i)) : legPairs(view));
+const viewPairs = view => (view === 'overview' ? T.days.flatMap((d, i) => legPairs(i)) : legPairs(view)).filter(p => !p.off);
 
 // Swap straight lines for real walking or driving routes, and fill in each leg's route note.
 async function routeView(view) {
@@ -434,7 +437,7 @@ function drawMap(view) {
     const colour = DAY_COLOURS[i % DAY_COLOURS.length];
     const nums = numbers(d);
     d.stops.forEach((s, j) => {
-      if (s.stay) return; // hotels have their own pins
+      if (s.stay || !mapped(s)) return; // hotels have their own pins
       const p = point(s);
       bounds.push([p.lat, p.lng]);
       const on = inPlan(s);
@@ -445,7 +448,7 @@ function drawMap(view) {
     });
     // One line per leg, straight to begin with; routeView() swaps in real routes,
     // and applyRouteMode() decides which are on the map.
-    legPairs(i).forEach(p => {
+    legPairs(i).filter(p => !p.off).forEach(p => {
       legLines[p.key] = L.polyline([[p.from.lat, p.from.lng], [p.to.lat, p.to.lng]], { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 });
     });
   });
@@ -513,7 +516,7 @@ const tripTotals = () => {
 };
 const curList = byCur => Object.entries(byCur).map(([c, n]) => local(Math.round(n), c)).join(' + ');
 const stat = (label, big, small, id) => `<div class="stat"${id ? ` id="${id}"` : ''}><small>${label}</small><b>${esc(big)}</b><em>${small}</em></div>`;
-const placeStops = d => d.stops.filter(s => inPlan(s) && !s.stay);
+const placeStops = d => d.stops.filter(s => inPlan(s) && !s.stay && mapped(s));
 
 // Plan, all days: the trip at a glance, one card per day.
 function planAll() {
@@ -536,6 +539,14 @@ function planAll() {
       <small><span style="color:var(--ink);font-weight:600">${esc(d.title)}</span> · ${placeStops(d).map(s => esc(s.name)).join(' · ')}</small></a>`).join('')}</div>`;
 }
 
+const dur = m => (m >= 120 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m} min`);
+// "pay": "paid" (prepaid or booked) or "day" (pay on the day). Without it, just the cost.
+function payHtml(l, c) {
+  if (l.pay === 'paid') return '<span class="pay paid">Paid</span>';
+  const amt = l.cost ? esc(local(l.cost, c)) : 'free';
+  return l.pay === 'day' && l.cost ? `<span>· ${amt}</span><span class="pay day">Pay on the day</span>` : `<span>· ${amt}</span>`;
+}
+
 function legHtml(pr) {
   const l = pr.leg, key = pr.key, i = Number(key.split('-')[0]), c = curOf(l, i);
   const alts = (l.alts || []).map(a => `${esc(a.mode)}${a.line ? ` (${esc(a.line)})` : ''} ${esc(a.mins)} min · ${a.cost ? esc(local(a.cost, c)) : 'free'}`).join(' · ');
@@ -543,14 +554,14 @@ function legHtml(pr) {
   const id = 'leg-' + key;
   return `<details class="leg" id="${esc(id)}" data-open-key="${esc(id)}" ${OPEN.has(id) ? 'open' : ''}><summary>
       ${pr.fromId === 'start' ? `<span class="muted">From ${esc(pr.from.name)}:</span>` : ''}
-      <span class="mode ${esc(l.mode)}">${esc(l.mode)}</span><b>${esc(l.mins)} min</b><span>· ${l.cost ? esc(local(l.cost, c)) : 'free'}</span>${l.to === 'hotel' ? `<b>· to ${esc(pr.to.name)}</b>` : ''}
+      <span class="mode ${esc(l.mode)}">${esc(l.mode)}</span><b>${esc(dur(l.mins))}</b>${payHtml(l, c)}${l.to === 'hotel' ? `<b>· to ${esc(pr.to.name)}</b>` : ''}
     </summary><div class="leg-body">
     ${l.line ? `<div class="muted">${esc(l.line)}${l.cost ? ` · ${esc(money(l.cost, c))}` : ''}</div>` : ''}
     ${alts ? `<div class="alts">Or: ${alts}</div>` : ''}
-    <div class="rt" id="rt-${esc(key)}"></div>
+    ${pr.off ? '' : `<div class="rt" id="rt-${esc(key)}"></div>
     ${fromLine(pr.from)}
-    <div class="row">${navButtons(dest, pr.from, l.mode)}</div>
-    ${PROFILE_OF_MODE[l.mode] || l.mode === 'Walk' ? `<div class="row"><button class="ghost" type="button" data-route="${esc(key)}" data-prof="foot">Walking route</button><button class="ghost" type="button" data-route="${esc(key)}" data-prof="car">Driving route</button></div>` : ''}
+    <div class="row">${navButtons(dest, pr.from, l.mode)}</div>`}
+    ${!pr.off && (PROFILE_OF_MODE[l.mode] || l.mode === 'Walk') ? `<div class="row"><button class="ghost" type="button" data-route="${esc(key)}" data-prof="foot">Walking route</button><button class="ghost" type="button" data-route="${esc(key)}" data-prof="car">Driving route</button></div>` : ''}
   </div></details>`;
 }
 
@@ -558,10 +569,11 @@ function stopHtml(d, i, s, j, nums, pairs) {
   const c = DAY_COLOURS[i % DAY_COLOURS.length], cur = curOf(s, i);
   const on = inPlan(s), p = point(s), from = prevOf(i, j);
   const arr = on && pairs.find(x => x.toId === s.id);
-  const label = s.stay ? 'H' : on ? nums[s.id] : '+';
+  const label = s.stay ? 'H' : !mapped(s) ? '✈' : on ? nums[s.id] : '+';
   const numCls = s.stay ? 'num h' : on ? 'num' : 'num out';
+  const prays = ((d.prayer && d.prayer.plan) || []).filter(x => x.stop === s.id);
   const numStyle = s.stay ? `background:${HOTEL_COLOUR}` : on ? `background:${c}` : '';
-  const tags = (s.optional ? `<span class="tag opt">${on ? 'Optional · in' : 'Optional'}</span>` : '') + (s.flexible ? '<span class="tag flex">Flexible</span>' : '');
+  const tags = (s.optional ? `<span class="tag opt">${on ? 'Optional · in' : 'Optional'}</span>` : '') + (s.flexible ? '<span class="tag flex">Flexible</span>' : '') + (s.meal ? '<span class="tag meal">Meal</span>' : '') + (prays.length ? '<span class="tag pray">Solat</span>' : '');
   const id = 'card-' + s.id;
   const stay = s.stay && stayById(s.stay);
   return `<details class="stop${S.visited[s.id] ? ' done' : ''}${on ? '' : ' optout'}" id="${esc(id)}" data-open-key="${esc(id)}" ${OPEN.has(id) ? 'open' : ''}>
@@ -572,19 +584,72 @@ function stopHtml(d, i, s, j, nums, pairs) {
       ${s.optional ? `<label class="check incl"><input type="checkbox" id="inc-${esc(s.id)}" data-include="${esc(s.id)}" ${on ? 'checked' : ''}>Include in the plan</label>` : ''}
       <div class="facts">
         ${stay ? `<div><span>Hotel</span><span>${esc(stay.name)}${stay.address ? `, ${esc(stay.address)}` : ''}</span></div>` : ''}
+        ${s.checkout && stay ? `<div><span>Check-out</span><span>By ${esc(stay.checkout || '?')}${s.time ? ` · you leave ${esc(s.time)}` : ''}</span></div>` : ''}
+        ${s.meal ? `<div><span>Meal</span><span>${esc(s.meal)}</span></div>` : ''}
+        ${prays.map(x => `<div><span>Solat</span><span><b>${esc(x.pray)}</b> · ${esc(x.time)}${x.where ? ` · ${esc(x.where)}` : ''}</span></div>`).join('')}
         ${s.hours ? `<div><span>Hours</span><span>${esc(s.hours)}</span></div>` : ''}
-        ${s.cost || !s.stay ? `<div><span>Cost</span><span class="cost">${on ? '' : '+'}${esc(money(s.cost, cur))}${s.costNote ? ` <span class="muted">(${esc(s.costNote)})</span>` : ''}${on ? '' : ' <span class="muted">if included</span>'}</span></div>` : ''}
+        ${s.cost || (!s.stay && !s.checkout) ? `<div><span>Cost</span><span class="cost">${on ? '' : '+'}${esc(money(s.cost, cur))}${s.costNote ? ` <span class="muted">(${esc(s.costNote)})</span>` : ''}${on ? '' : ' <span class="muted">if included</span>'}</span></div>` : ''}
         ${s.tip ? `<div><span>Tip</span><span>${esc(s.tip)}</span></div>` : ''}
         ${s.book && on ? `<div><span>Booking</span><span>${S.booked[s.id] ? '<span class="need ok">Booked</span>' : needBadge(s.book.need)} ${esc(s.book.note || '')}${s.book.link && !S.booked[s.id] ? ` <a href="${esc(s.book.link)}" target="_blank" rel="noopener">Book online</a>` : ''}</span></div>` : ''}
         ${s.book && !on ? `<div><span>Booking</span><span class="muted">${esc(s.book.note || '')} It joins your bookings list if you include it.</span></div>` : ''}
       </div>
-      ${fromLine(from)}
-      <div class="row">${navButtons(p, from, arr ? arr.leg.mode : undefined)}${s.stay ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}</div>
-      ${on && !s.stay ? `<div class="track">
+      ${mapped(s) ? `${fromLine(from)}
+      <div class="row">${navButtons(p, from, arr ? arr.leg.mode : undefined)}${s.stay ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}</div>` : ''}
+      ${on && !s.stay && mapped(s) ? `<div class="track">
         <label class="check"><input type="checkbox" id="v-${esc(s.id)}" data-visit="${esc(s.id)}" ${S.visited[s.id] ? 'checked' : ''}>Visited</label>
         ${s.book ? `<label class="check"><input type="checkbox" id="bkc-${esc(s.id)}" data-booked="${esc(s.id)}" ${S.booked[s.id] ? 'checked' : ''}>Booked</label>` : ''}
       </div>` : ''}
     </div></div></details>`;
+}
+
+/* ---------- prayer times (MWL: Fajr 18°, Isha 17°, Asr one shadow length) ---------- */
+// Worked out on the device from the date and place, so it works offline. Returns UTC Dates.
+function prayerTimes(date, lat, lng) {
+  const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+  const fix = (a, b) => ((a % b) + b) % b;
+  const [y, m, dd] = date.split('-').map(Number);
+  const Y = m <= 2 ? y - 1 : y, M = m <= 2 ? m + 12 : m, A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+  const jd = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + dd + B - 1524.5 - lng / 360;
+  const sun = t => {
+    const D = jd + t - 2451545, g = rad(fix(357.529 + 0.98560028 * D, 360)), q = fix(280.459 + 0.98564736 * D, 360);
+    const L = rad(fix(q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g), 360)), e = rad(23.439 - 0.00000036 * D);
+    const ra = deg(Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L))) / 15;
+    return { decl: Math.asin(Math.sin(e) * Math.sin(L)), eqt: q / 15 - fix(ra, 24) };
+  };
+  const noon = t => fix(12 - sun(t).eqt, 24);
+  const angleTime = (angle, t, before) => {
+    const { decl } = sun(t), la = rad(lat);
+    const h = deg(Math.acos((-Math.sin(rad(angle)) - Math.sin(decl) * Math.sin(la)) / (Math.cos(decl) * Math.cos(la)))) / 15;
+    return noon(t) + (before ? -h : h);
+  };
+  const asr = t => { const { decl } = sun(t); return angleTime(-deg(Math.atan(1 / (1 + Math.tan(Math.abs(rad(lat) - decl))))), t); };
+  let h = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, maghrib: 18, isha: 18 };
+  for (let k = 0; k < 2; k++) {
+    const t = x => x / 24;
+    h = { fajr: angleTime(18, t(h.fajr), true), sunrise: angleTime(0.833, t(h.sunrise), true), dhuhr: noon(t(h.dhuhr)),
+      asr: asr(t(h.asr)), maghrib: angleTime(0.833, t(h.maghrib)), isha: angleTime(17, t(h.isha)) };
+  }
+  const base = Date.UTC(y, m - 1, dd);
+  const out = {};
+  Object.entries(h).forEach(([k, v]) => { out[k] = isNaN(v) ? null : new Date(base + (v - lng / 15) * 3600e3 + (k === 'dhuhr' ? 60e3 : 0)); });
+  return out;
+}
+const PRAYERS = [['fajr', 'Subuh'], ['sunrise', 'Syuruk'], ['dhuhr', 'Zohor'], ['asr', 'Asar'], ['maghrib', 'Maghrib'], ['isha', 'Isyak']];
+const clock = (dt, tz) => dt ? dt.toLocaleTimeString('en-GB', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '').toLowerCase() : '–';
+
+// The day's prayer box: times for the place, then where and when to pray, linked to the stops.
+function prayerHtml(d, i, nums) {
+  const pr = d.prayer, start = stayById(startStay(i)) || {};
+  const lat = pr.lat ?? start.lat, lng = pr.lng ?? start.lng, tz = pr.tz || d.tz || T.trip.tz || 'Europe/London';
+  const t = prayerTimes(d.date, lat, lng);
+  const stopName = id => { const s = d.stops.find(x => x.id === id); return s ? `${s.stay ? 'H' : !mapped(s) ? '✈' : nums[s.id] || ''} ${s.name}` : ''; };
+  return `<section class="prayer">
+    <h3>Solat · ${esc(pr.place || start.city || '')}</h3>
+    <div class="ptimes">${PRAYERS.map(([k, n]) => `<div${k === 'sunrise' ? ' class="sr"' : ''}><span>${n}</span><b>${esc(clock(t[k], tz))}</b></div>`).join('')}</div>
+    ${(pr.plan || []).length ? `<h4>Where to pray</h4><ol class="pplan">${pr.plan.map(x => `<li><b>${esc(x.pray)}</b> <span class="muted">${esc(x.time)}</span>
+      <span>${esc(x.where || '')}</span>${x.stop ? ` <button type="button" class="linkbtn" data-goday="${i}" data-goto="${esc(x.stop)}">${esc(stopName(x.stop))}</button>` : ''}</li>`).join('')}</ol>` : ''}
+    <p class="muted">Times worked out for ${esc(pr.place || 'this place')} with the MWL method (Fajr 18°, Isha 17°). Check them in your prayer app.${pr.note ? ` ${esc(pr.note)}` : ''}</p>
+  </section>`;
 }
 
 function planDay(i) {
@@ -598,7 +663,8 @@ function planDay(i) {
     <h2>${esc(d.title)}</h2><p class="lede">${esc(d.summary)}</p>
     ${night ? `<p class="note" style="margin:0 0 6px">Tonight: <b>${esc(night.name)}</b></p>` : ''}
     <p class="note" style="margin:0 0 12px">About <b>${esc(local(e.total.toFixed(0), cur))}</b> (${esc(home(e.total, cur))}) today${e.opt ? `, +${esc(local(e.opt.toFixed(0), cur))} for optional extras` : ''}. Spent so far: <b>${esc(local(actual(d, i).toFixed(0), cur))}</b>. <button type="button" class="linkbtn" data-sec-go="expenses">Log spending</button></p>
-    ${d.solat ? `<details class="daynote" data-open-key="solat-${i}" ${OPEN.has('solat-' + i) ? 'open' : ''}><summary>Solat times</summary><p>${esc(d.solat)}</p></details>` : ''}
+    ${d.prayer ? prayerHtml(d, i, nums) : ''}
+    ${d.solat && !d.prayer ? `<details class="daynote" data-open-key="solat-${i}" ${OPEN.has('solat-' + i) ? 'open' : ''}><summary>Solat times</summary><p>${esc(d.solat)}</p></details>` : ''}
     ${checks.length ? `<details class="daynote" data-open-key="checks-${i}" ${OPEN.has('checks-' + i) ? 'open' : ''}><summary>Before the day: ${left ? `${left} of ${checks.length} to check` : 'all checked'}</summary><div class="checks">${checks.map(checkHtml).join('')}</div></details>` : ''}
     <div class="timeline">`;
   d.stops.forEach((s, j) => {

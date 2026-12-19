@@ -113,7 +113,8 @@
    "lng": 2.517,
    "city": "Roissy-en-France",
    "nights": "4–5 Jan (1 night)",
-   "note": "€268.39 for the room: pay at the hotel unless prepaid. No airport shuttle."
+   "note": "€268.39 for the room: pay at the hotel unless prepaid. No airport shuttle.",
+   "checkout": "12:00pm"
   }
  ],
  "bookings": [
@@ -238,7 +239,7 @@
    "type": "Flight",
    "title": "MH021 Paris CDG T2A → KLIA",
    "when": "Tue 5 Jan, 11:10am → 6:50am (+1)",
-   "detail": "Child meals booked.",
+   "detail": "Online check-in opens 11:10am on 4 Jan.",
    "booked": true
   }
  ],
@@ -442,21 +443,6 @@
    "id": "ck-15-3",
    "day": 15,
    "text": "Book a taxi for 7:45am Tue 5 Jan to CDG T2A (no hotel shuttle)."
-  },
-  {
-   "id": "ck-16-1",
-   "day": 16,
-   "text": "MH021 online check-in from 11:10am on 4 Jan: seats together and both child meals."
-  },
-  {
-   "id": "ck-16-2",
-   "day": 16,
-   "text": "Plan the ride home from KLIA on Wed 6 Jan ~8:00am."
-  },
-  {
-   "id": "ck-16-3",
-   "day": 16,
-   "text": "Baggage allowances differ per person (see the e-ticket). Power banks in cabin bags only, max 2 each."
   }
  ],
  "emergency": {
@@ -2800,28 +2786,136 @@
    "cur": "EUR",
    "fareCap": false,
    "start": "cdg",
-   "summary": "Breakfast and Subuh at the hotel, taxi van to CDG Terminal 2A at 7:45am, then MH021 at 11:10am. Lands at KLIA T1 at 6:50am on Wed 6 Jan.",
-   "solat": "Subuh ~6:54am at the hotel. Zohor + Asar and Maghrib + Isyak jamak + qasar on board (use your prayer app offline). KL Subuh 6 Jan ~6:05am.",
-   "end": "MH021 departs 11:10am (A350, 12h40m). Kids sleep from ~2:30pm Paris (9:30pm KL). Land KLIA T1 6:50am Wed 6 Jan; ride home not planned yet.",
+   "summary": "Hotel breakfast, Subuh and check-out, a taxi van to CDG Terminal 2A at 7:45am, then MH021 at 11:10am. Two halal meals on board. Lands at KLIA T1 at 6:50am on Wed 6 Jan.",
+   "end": "Ride home from KLIA isn't planned yet.",
    "stops": [
+    {
+     "id": "d16-breakfast",
+     "time": "6:30am",
+     "name": "Breakfast: Residence Inn (hotel)",
+     "cat": "hotel",
+     "stay": "cdg",
+     "meal": "Free hot breakfast at the hotel (start time assumed: confirm on 4 Jan)",
+     "tip": "Eggs, pastries, fruit, cereal, yoghurt; skip ham/bacon and ask about the sausages. Pack a few rolls and fruit for the airport. Fill water bottles (empty them before security)."
+    },
+    {
+     "id": "d16-checkout",
+     "time": "7:35am",
+     "name": "Check out: Residence Inn Paris CDG",
+     "cat": "hotel",
+     "stay": "cdg",
+     "checkout": true,
+     "tip": "Room sweep first: chargers, safe, fridge, under the beds. Passports and boarding passes in one pouch; power banks in cabin bags. Pay €268.39 if not prepaid (counted on Day 15) and ask for the receipt by email.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 12,
+      "line": "Taxi van, 7:45am, to Terminal 2A departures: about €45 for the van, split 5 ways. Pre-book a G7 van or ask the front desk on 4 Jan. Backup: the free CDGVAL airport train.",
+      "cost": 9,
+      "pay": "day"
+     }
+    },
     {
      "id": "d16-cdg",
      "time": "8:00am",
-     "name": "CDG Terminal 2A: check-in & exit check",
+     "name": "CDG Terminal 2A: check-in & bag drop",
      "cat": "transport",
      "lat": 49.004,
      "lng": 2.57,
-     "cost": 5,
-     "costNote": "airside snacks",
      "wiki": "Paris Charles de Gaulle Airport",
-     "tip": "Bag drop (check each person's allowance), détaxe kiosks before passport control, EU exit check (kids at the staffed desks), security. No certified halal at T2A. Gate closes ~10:50am."
+     "tip": "MH counters open ~3h before and close ~60 mins before (~10:10am). Weigh bags against each person's allowance. Détaxe kiosks before passport control if you have tax-free forms.",
+     "next": {
+      "mode": "Walk",
+      "mins": 50,
+      "line": "EU exit check (passport + face) and security: allow 45–60 mins in the holiday rush. Liquids ≤100 ml in a clear bag.",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d16-snack",
+     "time": "9:50am",
+     "name": "Airside snack, T2A",
+     "cat": "food",
+     "lat": 49.0046,
+     "lng": 2.5712,
+     "cost": 5,
+     "costNote": "about €25 for 5",
+     "meal": "Airside snack: no certified halal at T2A, so vegetarian or fish (bakery pastries, tuna/cheese sandwiches) or the packed rolls",
+     "tip": "Toilets, refresh wudhu, refill bottles. Spend leftover euro coins.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "line": "To the A gates (check the board)",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d16-gate",
+     "time": "10:20am",
+     "name": "Gate: MH021 to Kuala Lumpur",
+     "cat": "transport",
+     "lat": 49.0052,
+     "lng": 2.5722,
+     "tip": "Boarding ~45 mins before; gate closes ~10:50am (confirm on the boarding pass). Departs 11:10am.",
+     "next": {
+      "mode": "Flight",
+      "mins": 760,
+      "line": "MH021 CDG T2A 11:10am → KLIA T1 6:50am (+1), A350, 12h40m. Watches to KL time (+7h) once airborne.",
+      "cost": 0,
+      "pay": "paid"
+     }
+    },
+    {
+     "id": "d16-lunch",
+     "time": "~12:30pm Paris (7:30pm KL)",
+     "name": "Meal on board MH021",
+     "cat": "food",
+     "meal": "Served on the plane: MH meals are halal (included)"
+    },
+    {
+     "id": "d16-breakfast2",
+     "time": "~5:15am KL (10:15pm Paris)",
+     "name": "Breakfast on board MH021",
+     "cat": "food",
+     "meal": "Served on the plane before landing: halal (included)"
+    },
+    {
+     "id": "d16-klia",
+     "time": "6:50am KL, Wed 6 Jan",
+     "name": "Land: KLIA Terminal 1",
+     "cat": "transport",
+     "tip": "Immigration, collect the checked bags and customs: allow ~45–60 mins. KL ~24–32°C."
     }
    ],
-   "from": {
-    "mode": "Taxi",
-    "mins": 12,
-    "line": "Check out ~7:35am; taxi van 7:45am to CDG T2A departures (backup: CDGVAL)",
-    "cost": 9
+   "tz": "Europe/Paris",
+   "prayer": {
+    "place": "Roissy-en-France",
+    "plan": [
+     {
+      "pray": "Subuh",
+      "time": "~6:55am, after breakfast",
+      "where": "In the hotel room, before check-out",
+      "stop": "d16-checkout"
+     },
+     {
+      "pray": "Zohor + Asar, jamak + qasar",
+      "time": "~1:15pm Paris, after the meal service",
+      "where": "On board MH021, seated (wudhu before boarding or in the lavatory)",
+      "stop": "d16-lunch"
+     },
+     {
+      "pray": "Maghrib + Isyak, jamak + qasar",
+      "time": "When your prayer app shows Maghrib at the plane's position (about 2–4h into the flight)",
+      "where": "On board, seated",
+      "stop": "d16-lunch"
+     },
+     {
+      "pray": "Subuh, Wed 6 Jan",
+      "time": "KL Subuh ~6:05am, before descent",
+      "where": "On board after the breakfast service, or the KLIA T1 surau if you're through before sunrise (~7:20am)",
+      "stop": "d16-breakfast2"
+     }
+    ],
+    "note": "Times on board change as you fly east: use your prayer app offline. CDG's prayer rooms are in Terminals 2B and 2F, not 2A."
    }
   }
  ]

@@ -1,6 +1,6 @@
 // Offline support: the app's own files are fetched fresh when online and served
 // from the cache when offline; map tiles, fonts and Wikipedia photos are kept once seen.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = 'runtime-v1';
 const TILES = 'tiles-v1';

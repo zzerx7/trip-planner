@@ -269,3 +269,20 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 .check.chk input{flex:none;margin-top:0}
 .check.chk.isdone span{color:var(--muted);text-decoration:line-through}
 .mode.Car{background:#b8860b;color:#fff}
+.prayer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.prayer h3{margin:0 0 8px;font-size:16px}
+.prayer h4{margin:10px 0 4px;font-size:14px}
+.ptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ptimes div{display:flex;flex-direction:column;background:var(--bg,#f5f3ee);border-radius:8px;padding:6px 8px}
+.ptimes span{font-size:12px;color:var(--muted)}
+.ptimes b{font-size:15px}
+.ptimes .sr b{color:var(--muted);font-weight:500}
+.pplan{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.4}
+.pplan span{display:block}
+.prayer>p.muted{font-size:12px;margin:8px 0 0}
+.pay{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px}
+.pay.paid{background:#e3f4e8;color:#1d6b3a}
+.pay.day{background:#fff1d6;color:#8a5a00}
+.tag.meal{background:#fde8e3;color:#9a3412}
+.tag.pray{background:#e6f0ff;color:#1e4fa3}
+.mode.Flight{background:#4b5563;color:#fff}
