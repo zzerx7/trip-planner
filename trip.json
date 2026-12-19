@@ -32,8 +32,8 @@
    "id": "leman",
    "name": "Leman Locke",
    "address": "15 Leman St, Aldgate, London E1 8EN",
-   "lat": 51.5131,
-   "lng": -0.0709,
+   "lat": 51.514473,
+   "lng": -0.0709695,
    "city": "Aldgate, London",
    "nights": "21–23 Dec (2 nights)"
   },
@@ -334,12 +334,6 @@
    "fareCap": true,
    "stay": "leman",
    "summary": "MH004 leaves KLIA T1 at 9:15am and lands at Heathrow T4 at 3:25pm. Prepaid transfer to the hotel, dinner at Tayyabs and an early night (wake 5am) to beat jet lag.",
-   "extras": [
-    {
-     "label": "Breakfast groceries for 22–23 Dec",
-     "cost": 6
-    }
-   ],
    "stops": [
     {
      "id": "d1-klia",
@@ -412,8 +406,8 @@
      "time": "6:55pm",
      "name": "Dinner: Tayyabs",
      "cat": "food",
-     "lat": 51.5172,
-     "lng": -0.064,
+     "lat": 51.5172755,
+     "lng": -0.0634863,
      "cost": 11,
      "costNote": "about £45–60 for 5",
      "tip": "Lamb chops, karahi, naan. Backups: Halal Restaurant (~3 mins from the hotel) or Tayyabs on Uber Eats.",
@@ -424,12 +418,30 @@
      },
      "next": {
       "mode": "Walk",
-      "mins": 15,
-      "line": "Back via Whitechapel Rd / Commercial Rd: buy breakfast groceries on the way",
-      "cost": 0,
-      "to": "hotel"
+      "mins": 7,
+      "line": "Fieldgate St → Commercial Rd",
+      "cost": 0
      },
      "meal": "Restaurant: Tayyabs (halal Punjabi)"
+    },
+    {
+     "id": "d1-groceries",
+     "time": "8:00pm",
+     "name": "Groceries: breakfast for 22–23 Dec",
+     "cat": "shop",
+     "lat": 51.5148,
+     "lng": -0.067,
+     "cost": 6,
+     "costNote": "about £30 for 5",
+     "area": "Whitechapel, London",
+     "tip": "Buy on Whitechapel Rd or Commercial Rd on the walk back (~15 mins incl. the shop): breakfast for 22 and 23 Dec, snacks and water.",
+     "next": {
+      "mode": "Walk",
+      "mins": 8,
+      "line": "Commercial Rd → Leman St",
+      "cost": 0,
+      "to": "hotel"
+     }
     }
    ],
    "prayer": {
