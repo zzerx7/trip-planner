@@ -35,6 +35,7 @@ let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
 S.routeMode = S.routeMode || 'full';
 S.poi = S.poi || [];
 S.booked = S.booked || {};
+S.include = S.include || {};
 let P = readStore(PHOTO_STORE, {});  // wiki title -> photo info, or null if none
 let R = readStore(ROUTE_STORE, {});  // cached routes from the routing service
 let map, layer, lineLayer, poiLayer, meMarker, highlight;
@@ -60,26 +61,33 @@ const point = s => (s.hotel ? { ...hotelPoint(), ...s, lat: T.hotel.lat, lng: T.
 // The place you set off from to reach stop j: the previous stop, or the hotel for a
 // day that starts there. null means "from wherever you are" (e.g. landing at the airport).
 function prevOf(day, j) {
-  if (j > 0) return day.stops[j - 1].hotel ? hotelPoint() : point(day.stops[j - 1]);
+  for (let k = j - 1; k >= 0; k--) {
+    const s = day.stops[k];
+    if (inPlan(s)) return s.hotel ? hotelPoint() : point(s);
+  }
   return day.from ? hotelPoint() : null;
+}
+// Optional stops are only part of the plan once switched on with "Include".
+const inPlan = s => !s.optional || !!S.include[s.id];
+// Stop numbers in visiting order; optional stops that are left out get none.
+function numbers(day) {
+  const out = {};
+  let n = 0;
+  day.stops.forEach(s => { if (inPlan(s)) out[s.id] = ++n; });
+  return out;
 }
 const fromLine = from => `<span class="from">${from ? `Directions from <b>${esc(from.name)}</b>` : 'Directions from where you are'}</span>`;
 function navButtons(to, from, mode) {
   return `<a class="btn cm" href="${esc(citymapper(to, from))}" target="_blank" rel="noopener">Citymapper</a><a class="btn" href="${esc(gmaps(to, from, mode))}" target="_blank" rel="noopener">Google Maps</a>`;
 }
 
-function legsOf(day) {
-  const legs = [];
-  if (day.from) legs.push(day.from);
-  day.stops.forEach(s => s.next && legs.push(s.next));
-  return legs;
-}
 function estimate(day) {
-  const stops = day.stops.reduce((a, s) => a + (Number(s.cost) || 0), 0);
+  const stops = day.stops.filter(inPlan).reduce((a, s) => a + (Number(s.cost) || 0), 0);
+  const extras = day.stops.filter(s => !inPlan(s)).reduce((a, s) => a + (Number(s.cost) || 0), 0);
   let capped = 0, other = 0;
-  legsOf(day).forEach(l => (l.capped ? (capped += Number(l.cost) || 0) : (other += Number(l.cost) || 0)));
+  legPairs(T.days.indexOf(day)).forEach(({ leg: l }) => (l.capped ? (capped += Number(l.cost) || 0) : (other += Number(l.cost) || 0)));
   const fares = Math.min(capped, T.trip.fareCap || Infinity) + other;
-  return { stops, fares, total: stops + fares };
+  return { stops, fares, extras, total: stops + fares };
 }
 function actual(day, i) {
   const stops = day.stops.reduce((a, s) => a + (Number(S.spent[s.id]) || 0), 0);
@@ -176,14 +184,26 @@ const PROFILE_OF_MODE = { Walk: 'foot', Taxi: 'car' };   // public transport isn
 const ROUTE_ATTRIBUTION = 'Routes: <a href="https://routing.openstreetmap.de/about.html">FOSSGIS OSRM</a>';
 
 // Every leg of a day with where it starts and ends.
+// When an optional stop is left out, the leg around it comes from its "skip" entry.
 function legPairs(i) {
   const d = T.days[i], h = hotelPoint(), out = [];
-  if (d.from) out.push({ key: `${i}-0`, leg: d.from, from: h, to: d.stops[0].hotel ? h : point(d.stops[0]) });
-  d.stops.forEach((s, j) => {
-    if (!s.next) return;
-    const from = s.hotel ? h : point(s);
-    const to = s.next.to === 'hotel' ? h : d.stops[j + 1] ? (d.stops[j + 1].hotel ? h : point(d.stops[j + 1])) : null;
-    if (to) out.push({ key: `${i}-${out.length}`, leg: s.next, from, to });
+  const pt = s => (s.hotel ? h : point(s));
+  const add = (leg, from, to, fromId, toId) => out.push({ key: `${i}-${out.length}`, leg, from, to, fromId, toId });
+  const act = d.stops.map((s, j) => [s, j]).filter(([s]) => inPlan(s));
+  if (!act.length) return out;
+  if (d.from) add(d.from, h, pt(act[0][0]), 'start', act[0][0].id);
+  act.forEach(([s, j], k) => {
+    const nx = act[k + 1];
+    if (nx) {
+      const leg = nx[1] === j + 1 ? s.next : (d.stops[j + 1].skip || s.next);
+      if (leg) add(leg, pt(s), pt(nx[0]), s.id, nx[0].id);
+    } else {
+      const skipped = d.stops[j + 1];
+      const last = d.stops[d.stops.length - 1];
+      const leg = skipped ? (skipped.skip && last.next && last.next.to === 'hotel' ? { ...skipped.skip, to: 'hotel' } : null)
+        : (s.next && s.next.to === 'hotel' ? s.next : null);
+      if (leg) add(leg, pt(s), h, s.id, null);
+    }
   });
   return out;
 }
@@ -463,24 +483,25 @@ function setupMap() {
   });
 }
 
-function pinIcon(label, colour, hotel) {
+function pinIcon(label, colour, hotel, hollow) {
   return L.divIcon({
-    className: 'pin' + (hotel ? ' hotel' : ''),
-    html: `<span class="num" style="background:${colour}">${esc(label)}</span>`,
+    className: 'pin' + (hotel ? ' hotel' : '') + (hollow ? ' hollow' : ''),
+    html: hollow ? `<span class="num" style="color:${colour};border-color:${colour}">${esc(label)}</span>` : `<span class="num" style="background:${colour}">${esc(label)}</span>`,
     iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14]
   });
 }
 
-function popupHtml(s, colour, n, dayIndex) {
+function popupHtml(s, colour, n, dayIndex, j) {
   const p = point(s);
-  const from = prevOf(T.days[dayIndex], n - 1);
+  const from = prevOf(T.days[dayIndex], j);
+  const arr = legPairs(dayIndex).find(x => x.toId === s.id);
   return `<div class="pop">${picture(s, colour, null)}<div class="in">
-    <span class="when">Day ${dayIndex + 1} · ${esc(s.time || '')}</span>
-    <b>${n}. ${esc(p.name)}</b>
+    <span class="when">Day ${dayIndex + 1} · ${esc(s.flexible || s.time || '')}${s.flexible ? ' (flexible)' : ''}${s.optional ? (inPlan(s) ? ' · Optional, included' : ' · Optional') : ''}</span>
+    <b>${n ? `${n}. ` : ''}${esc(p.name)}</b>
     <span class="muted">${esc(s.hours || '')}</span>
     <span class="cost">${esc(money(s.cost))}</span>
     ${fromLine(from)}
-    <div class="row">${navButtons(p, from, (n > 1 ? T.days[dayIndex].stops[n - 2].next : T.days[dayIndex].from || {}).mode)}</div>
+    <div class="row">${navButtons(p, from, arr && arr.leg.mode)}</div>
   </div></div>`;
 }
 
@@ -498,12 +519,14 @@ function drawMap(view) {
     .addTo(layer);
   days.forEach(([d, i]) => {
     const colour = DAY_COLOURS[i % DAY_COLOURS.length];
+    const nums = numbers(d);
     d.stops.forEach((s, j) => {
       const p = point(s);
       if (s.hotel) return; // the hotel has its own pin
       bounds.push([p.lat, p.lng]);
-      const m = L.marker([p.lat, p.lng], { icon: pinIcon(j + 1, colour), title: p.name })
-        .bindPopup(popupHtml(s, colour, j + 1, i), { stopId: s.id, maxWidth: 260, minWidth: 240 })
+      const on = inPlan(s);
+      const m = L.marker([p.lat, p.lng], { icon: pinIcon(on ? nums[s.id] : '+', colour, false, s.optional), title: p.name, zIndexOffset: on ? 0 : -50 })
+        .bindPopup(popupHtml(s, colour, on ? nums[s.id] : 0, i, j), { stopId: s.id, maxWidth: 260, minWidth: 240 })
         .addTo(layer);
       markers[s.id] = m;
     });
@@ -525,7 +548,7 @@ function drawMap(view) {
 // Everything that needs booking: flights and hotel, plus attractions marked with "book".
 function bookingItems() {
   const base = T.bookings.map(b => ({ id: b.id, type: b.type, title: b.title, when: b.when, detail: b.detail, need: 'required', link: b.link }));
-  const tickets = T.days.flatMap((d, i) => d.stops.filter(s => s.book).map(s => ({
+  const tickets = T.days.flatMap((d, i) => d.stops.filter(s => s.book && inPlan(s)).map(s => ({
     id: s.id, type: 'Ticket', title: s.name, when: `${fmtDay(d.date)}, ${s.time}`, detail: s.book.note,
     need: s.book.need, link: s.book.link, cost: s.cost, day: i
   })));
@@ -626,38 +649,48 @@ function dayView(i) {
     <div class="stats">
       <div class="stat"><small>Estimated today</small><b>${esc(local(e.total.toFixed(0)))}</b><em>${esc(home(e.total))}</em></div>
       <div class="stat"><small>Spent today</small><b>${esc(local(actual(d, i).toFixed(0)))}</b><em>${esc(home(actual(d, i)))}</em></div>
+      ${e.extras ? `<div class="stat"><small>Optional extras</small><b>+${esc(local(e.extras.toFixed(0)))}</b><em>not in the estimate unless included</em></div>` : ''}
     </div>
     <div class="timeline">`;
-  const pairs = legPairs(i);
-  const keyOf = l => (pairs.find(x => x.leg === l) || {}).key || '';
-  if (d.from) html += legHtml(d.from, h, point(d.stops[0]), keyOf(d.from)).replace('<div class="leg-body">', '<div class="leg-body"><span class="muted">From the hotel</span>');
+  const pairs = legPairs(i), nums = numbers(d);
+  const legBlock = pr => {
+    const html = legHtml(pr.leg, pr.from, pr.to, pr.key);
+    return pr.fromId === 'start' ? html.replace('<div class="leg-body">', '<div class="leg-body"><span class="muted">From the hotel</span>') : html;
+  };
   d.stops.forEach((s, j) => {
+    const on = inPlan(s);
     const p = point(s);
-    html += `<article class="card${S.visited[s.id] ? ' done' : ''}" id="card-${esc(s.id)}">
-      ${picture(s, c, s.hotel ? 'H' : j + 1)}
+    const arr = on && pairs.find(x => x.toId === s.id);
+    if (arr) html += legBlock(arr);
+    const tags = (s.optional ? `<span class="tag opt">${on ? 'Optional · included' : 'Optional'}</span>` : '') + (s.flexible ? '<span class="tag flex">Flexible time</span>' : '');
+    html += `<article class="card${S.visited[s.id] ? ' done' : ''}${on ? '' : ' optout'}" id="card-${esc(s.id)}">
+      ${picture(s, c, s.hotel ? 'H' : on ? nums[s.id] : '+')}
       <div class="body">
-        <span class="when">${esc(s.time || '')}</span>
+        <div class="row"><span class="when">${esc(s.flexible || s.time || '')}</span>${tags}</div>
         <h4>${esc(s.name)}</h4>
+        ${s.optional ? `<label class="check incl"><input type="checkbox" id="inc-${esc(s.id)}" data-include="${esc(s.id)}" ${on ? 'checked' : ''}>Include in the plan</label>` : ''}
         <div class="facts">
           ${s.hours ? `<div><span>Hours</span><span>${esc(s.hours)}</span></div>` : ''}
-          <div><span>Cost</span><span class="cost">${esc(money(s.cost))}${s.costNote ? ` <span class="muted">(${esc(s.costNote)})</span>` : ''}</span></div>
+          <div><span>Cost</span><span class="cost">${on ? '' : '+'}${esc(money(s.cost))}${s.costNote ? ` <span class="muted">(${esc(s.costNote)})</span>` : ''}${on ? '' : ' <span class="muted">if included</span>'}</span></div>
           ${s.tip ? `<div><span>Tip</span><span>${esc(s.tip)}</span></div>` : ''}
-          ${s.book ? `<div><span>Booking</span><span>${S.booked[s.id] ? '<span class="need ok">Booked</span>' : needBadge(s.book.need)} ${esc(s.book.note || '')}${s.book.link && !S.booked[s.id] ? ` <a href="${esc(s.book.link)}" target="_blank" rel="noopener">Book online</a>` : ''}</span></div>` : ''}
+          ${s.book && on ? `<div><span>Booking</span><span>${S.booked[s.id] ? '<span class="need ok">Booked</span>' : needBadge(s.book.need)} ${esc(s.book.note || '')}${s.book.link && !S.booked[s.id] ? ` <a href="${esc(s.book.link)}" target="_blank" rel="noopener">Book online</a>` : ''}</span></div>` : ''}
+          ${s.book && !on ? `<div><span>Booking</span><span class="muted">${esc(s.book.note || '')} It joins your bookings list if you include it.</span></div>` : ''}
         </div>
         <div class="row">
           ${s.hotel ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}
           <button class="ghost" type="button" data-near="${esc(s.id)}">What's nearby</button>
-          ${navButtons(p, prevOf(d, j), (j ? d.stops[j - 1].next : d.from || {}).mode)}
+          ${navButtons(p, prevOf(d, j), arr ? arr.leg.mode : undefined)}
         </div>
         ${fromLine(prevOf(d, j))}
-        <div class="track">
+        ${on ? `<div class="track">
           ${s.book ? `<label class="check"><input type="checkbox" id="bkc-${esc(s.id)}" data-booked="${esc(s.id)}" ${S.booked[s.id] ? 'checked' : ''}>Booked</label>` : ''}
           <label class="check"><input type="checkbox" id="v-${esc(s.id)}" data-visit="${esc(s.id)}" ${S.visited[s.id] ? 'checked' : ''}>Visited</label>
           <label class="spent">Spent ${esc(T.trip.symbol)}<input id="s-${esc(s.id)}" data-spent="${esc(s.id)}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.spent[s.id] ?? '')}" placeholder="0"></label>
-        </div>
+        </div>` : ''}
       </div></article>`;
-    if (s.next) html += legHtml(s.next, s.hotel ? h : p, d.stops[j + 1] ? (d.stops[j + 1].hotel ? h : point(d.stops[j + 1])) : null, keyOf(s.next));
   });
+  const backLeg = pairs.find(x => x.toId === null);
+  if (backLeg) html += legBlock(backLeg);
   html += `</div>
     <label class="field" style="margin-top:16px">Transport &amp; other spending today (${esc(T.trip.symbol)})<input id="other-${i}" data-other="${i}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.other[i] ?? '')}" placeholder="0"></label>
     <p class="note">Estimated fares today: ${esc(local(e.fares.toFixed(2)))} after the daily cap. ${esc(T.trip.costNote)}</p>`;
@@ -706,6 +739,13 @@ function bind() {
       const v = parseFloat(el.value);
       if (v >= 0) S.other[el.dataset.other] = v; else delete S.other[el.dataset.other];
       refreshStats();
+    } else if (el.dataset.include) {
+      if (el.checked) S.include[el.dataset.include] = true; else delete S.include[el.dataset.include];
+      writeStore(STORE, S);
+      const y = $('.side').scrollTop, wy = window.scrollY;
+      render();   // route, numbers, budget and bookings all change
+      $('.side').scrollTop = y; window.scrollTo({ top: wy });
+      return;
     } else if (el.dataset.booked) {
       if (el.checked) S.booked[el.dataset.booked] = true; else delete S.booked[el.dataset.booked];
       writeStore(STORE, S);

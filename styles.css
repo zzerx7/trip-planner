@@ -187,3 +187,14 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 .place{border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:4px;font-size:14px}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* optional & flexible */
+.tag{display:inline-block;font:700 12px/1 var(--head);padding:4px 8px;border-radius:99px;margin-left:6px}
+.tag.opt{border:1.5px dashed var(--muted);color:var(--muted)}
+.tag.flex{background:var(--soft);color:var(--ink)}
+.card.optout{border-style:dashed;border-width:2px;background:transparent}
+.card.optout .pic{opacity:.6}
+.card.optout h4{color:var(--muted)}
+.check.incl{background:var(--soft);border-radius:12px;padding:0 12px;justify-self:start}
+.pin.hollow .num{background:var(--card);border:2px dashed;box-shadow:none}
+.pic .num:not([style*=background]){background:var(--card);color:var(--muted);border:2px dashed var(--muted)}
