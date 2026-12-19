@@ -259,3 +259,13 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 .place{border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:4px;font-size:14px}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* day notes: solat times and checks */
+.daynote{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px;font-size:14px}
+.daynote>summary{cursor:pointer;padding:10px 12px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.daynote>p,.daynote>.checks{padding:0 12px 10px}
+.checks{display:grid;gap:2px}
+.check.chk{align-items:flex-start;font-weight:500;font-size:14px;line-height:1.35;min-height:0;padding:6px 0}
+.check.chk input{flex:none;margin-top:0}
+.check.chk.isdone span{color:var(--muted);text-decoration:line-through}
+.mode.Car{background:#b8860b;color:#fff}

@@ -1,137 +1,2828 @@
 {
-  "trip": {
-    "title": "London in 4 nights",
-    "sample": true,
-    "city": "London, UK",
-    "start": "2027-04-08",
-    "nights": 4,
-    "travellers": 1,
-    "currency": "GBP",
+ "trip": {
+  "title": "UK & Paris 2026",
+  "city": "UK & Paris",
+  "sample": false,
+  "nights": 15,
+  "travellers": "3 adults and 2 children (one adult travels separately on 23 Dec and 3–4 Jan).",
+  "cur": "GBP",
+  "currencies": {
+   "GBP": {
     "symbol": "£",
-    "home": "MYR",
-    "homeSymbol": "RM",
-    "rate": 5.70,
-    "rateNote": "Fixed sample rate: £1 = RM 5.70. Update \"rate\" in trip.json before you go.",
-    "fareCap": 8.90,
-    "fareCapNote": "Tube and bus fares paid by contactless are capped at about £8.90 a day in zones 1–2. Legs marked as capped count toward it.",
-    "costNote": "All costs are estimates for one adult, as of the time of writing. Check prices before booking."
+    "rate": 6
+   },
+   "EUR": {
+    "symbol": "€",
+    "rate": 5.2
+   }
   },
-  "hotel": {
-    "name": "Hotel near King's Cross St Pancras",
-    "address": "Replace with your hotel's address",
-    "lat": 51.5305,
-    "lng": -0.1226
-  },
-  "bookings": [
-    { "id": "flight-in", "type": "Flight", "title": "Arrive at Heathrow", "when": "Thu 8 Apr 2027, 13:00", "detail": "Sample arrival time. Tick Booked to add your flight number." },
-    { "id": "hotel", "type": "Hotel", "title": "4 nights near King's Cross", "when": "Thu 8 – Mon 12 Apr 2027", "detail": "Check-in from 15:00, check-out by 11:00 (typical)." },
-    { "id": "flight-out", "type": "Flight", "title": "Depart from Heathrow", "when": "Mon 12 Apr 2027, 14:00", "detail": "Sample departure time. Be at the airport by 11:00." }
-  ],
-  "emergency": {
-    "numbers": [
-      { "label": "Police, fire, ambulance", "number": "999", "note": "112 also works from any phone." },
-      { "label": "NHS medical advice (not an emergency)", "number": "111", "note": "Open 24 hours." },
-      { "label": "Police (not an emergency)", "number": "101", "note": "To report a theft or loss." }
-    ],
-    "places": [
-      { "label": "High Commission of Malaysia", "address": "45 Belgrave Square, London SW1X 8QT", "note": "Assumed from your MYR budget. Check the phone number on the High Commission's official website before you travel.", "lat": 51.4993, "lng": -0.1535 },
-      { "label": "A&E near the hotel: University College Hospital", "address": "235 Euston Road, London NW1 2BU", "note": "Open 24 hours.", "lat": 51.5246, "lng": -0.1357 },
-      { "label": "A&E near Westminster: St Thomas' Hospital", "address": "Westminster Bridge Road, London SE1 7EH", "note": "Open 24 hours.", "lat": 51.4980, "lng": -0.1180 }
-    ],
-    "tips": [
-      "Lost card: freeze it in your bank's app first, then call the bank.",
-      "Lost passport: report it to the police (101), then contact the High Commission."
-    ]
-  },
-  "days": [
-    {
-      "title": "Arrive & Covent Garden",
-      "date": "2027-04-08",
-      "summary": "Land, check in, and an easy first evening in Covent Garden.",
-      "stops": [
-        { "id": "d1-lhr", "time": "13:00", "name": "Heathrow Airport", "cat": "transport", "lat": 51.4700, "lng": -0.4543, "cost": 0, "hours": "Arrivals, all day", "tip": "No ticket needed for the Tube: tap in and out with a contactless card or phone.",
-          "next": { "mode": "Tube", "line": "Piccadilly line, direct", "mins": 55, "cost": 5.60, "capped": false, "alts": [ { "mode": "Train", "line": "Elizabeth line + change", "mins": 45, "cost": 13.30 }, { "mode": "Taxi", "mins": 70, "cost": 90 } ] } },
-        { "id": "d1-hotel", "time": "15:00", "name": "Check in at the hotel", "cat": "hotel", "hotel": true, "cost": 0, "hours": "Check-in from 15:00 (typical)", "tip": "Drop the bags and pick up a coffee for the evening.",
-          "next": { "mode": "Tube", "line": "Piccadilly line", "mins": 12, "cost": 2.90, "capped": true, "alts": [ { "mode": "Walk", "mins": 30, "cost": 0 }, { "mode": "Taxi", "mins": 15, "cost": 15 } ] } },
-        { "id": "d1-cg", "time": "17:00", "flexible": "Late afternoon", "name": "Covent Garden", "cat": "sight", "wiki": "Covent Garden", "lat": 51.5117, "lng": -0.1240, "cost": 0, "hours": "Shops about 10:00–20:00; the piazza is always open", "tip": "Street performers in the West Piazza, stalls in the Apple Market.",
-          "next": { "mode": "Walk", "mins": 6, "cost": 0 } },
-        { "id": "d1-dinner", "time": "18:30", "name": "Dinner around Seven Dials", "cat": "food", "wiki": "Seven Dials, London", "lat": 51.5141, "lng": -0.1268, "cost": 25, "costNote": "main course and a drink", "hours": "Most restaurants until about 22:00", "tip": "Neal's Yard, just off Seven Dials, is a good place to start looking.",
-          "next": { "mode": "Tube", "line": "Piccadilly line", "mins": 15, "cost": 2.90, "capped": true, "to": "hotel", "alts": [ { "mode": "Walk", "mins": 30, "cost": 0 }, { "mode": "Taxi", "mins": 15, "cost": 15 } ] } }
-      ]
-    },
-    {
-      "title": "Westminster & the South Bank",
-      "date": "2027-04-09",
-      "summary": "The Abbey, Big Ben and the London Eye, then along the river to St Paul's and Tate Modern.",
-      "from": { "mode": "Tube", "line": "Victoria + District lines", "mins": 22, "cost": 2.90, "capped": true, "alts": [ { "mode": "Bus", "mins": 35, "cost": 1.75 }, { "mode": "Taxi", "mins": 25, "cost": 22 } ] },
-      "stops": [
-        { "id": "d2-abbey", "time": "09:30", "name": "Westminster Abbey", "cat": "sight", "wiki": "Westminster Abbey", "lat": 51.4993, "lng": -0.1273, "cost": 30, "book": { "need": "recommended", "note": "Timed entry. Booking online skips the ticket queue.", "link": "https://www.westminster-abbey.org" }, "hours": "Mon–Sat about 09:30–15:30; no sightseeing on Sundays", "tip": "Book online to skip the ticket queue. Allow 1.5 to 2 hours.",
-          "next": { "mode": "Walk", "mins": 4, "cost": 0 } },
-        { "id": "d2-bigben", "time": "11:10", "name": "Big Ben & Parliament Square", "cat": "view", "wiki": "Big Ben", "lat": 51.5007, "lng": -0.1246, "cost": 0, "hours": "Seen from outside, any time", "tip": "The best photo is from the south end of Westminster Bridge.",
-          "next": { "mode": "Walk", "mins": 8, "cost": 0, "line": "over Westminster Bridge" } },
-        { "id": "d2-eye", "time": "11:45", "name": "London Eye", "cat": "view", "wiki": "London Eye", "lat": 51.5033, "lng": -0.1196, "cost": 33, "book": { "need": "recommended", "note": "Timed slot. Cheaper online than at the door.", "link": "https://www.londoneye.com" }, "costNote": "standard ticket booked online", "hours": "About 10:00–18:00, later in summer", "tip": "One turn takes 30 minutes. Book a timed slot.",
-          "next": { "mode": "Walk", "mins": 5, "cost": 0 } },
-        { "id": "d2-lunch", "time": "12:45", "name": "Lunch at the Southbank Centre food market", "cat": "food", "wiki": "Southbank Centre", "lat": 51.5056, "lng": -0.1165, "cost": 14, "hours": "Food market Fri–Sun, about 12:00–20:00", "tip": "Street food stalls behind the Royal Festival Hall.",
-          "next": { "mode": "Bus", "mins": 15, "cost": 1.75, "capped": true, "line": "check Citymapper for the route", "alts": [ { "mode": "Walk", "mins": 30, "cost": 0, "line": "along the river" }, { "mode": "Taxi", "mins": 12, "cost": 14 } ] } },
-        { "id": "d2-stpauls", "time": "14:00", "name": "St Paul's Cathedral", "cat": "sight", "wiki": "St Paul's Cathedral", "lat": 51.5138, "lng": -0.0984, "cost": 26, "book": { "need": "recommended", "note": "Cheaper online than at the door.", "link": "https://www.stpauls.co.uk" }, "hours": "Mon–Sat 08:30–16:00 last entry; services only on Sundays", "tip": "Climb to the Golden Gallery (528 steps) for the view.",
-          "next": { "mode": "Walk", "mins": 8, "cost": 0, "line": "over the Millennium Bridge" } },
-        { "id": "d2-globe", "time": "15:30", "name": "Shakespeare's Globe tour", "cat": "sight", "wiki": "Shakespeare's Globe", "lat": 51.5081, "lng": -0.0972, "cost": 25, "costNote": "guided tour; seeing it from outside is free", "optional": true, "hours": "Tours run most days; check times when booking", "tip": "A reconstruction of Shakespeare's open-air theatre, right next to Tate Modern.", "book": { "need": "recommended", "note": "Tours run at set times.", "link": "https://www.shakespearesglobe.com" },
-          "next": { "mode": "Walk", "mins": 3, "cost": 0 },
-          "skip": { "mode": "Walk", "mins": 7, "cost": 0, "line": "over the Millennium Bridge" } },
-        { "id": "d2-tate", "time": "16:00", "flexible": "Late afternoon", "name": "Tate Modern", "cat": "museum", "wiki": "Tate Modern", "lat": 51.5076, "lng": -0.0994, "cost": 0, "hours": "Daily 10:00–18:00", "tip": "The viewing level on floor 10 of the Blavatnik Building is free.",
-          "next": { "mode": "Walk", "mins": 8, "cost": 0 } },
-        { "id": "d2-dinner", "time": "18:30", "name": "Dinner on Bankside", "cat": "food", "lat": 51.5077, "lng": -0.0937, "cost": 28, "costNote": "riverside pub or restaurant", "hours": "Most places until about 23:00", "tip": "Pubs along the river near Southwark Bridge.",
-          "next": { "mode": "Tube", "line": "Northern line from London Bridge", "mins": 20, "cost": 2.90, "capped": true, "to": "hotel", "alts": [ { "mode": "Bus", "mins": 30, "cost": 1.75 }, { "mode": "Taxi", "mins": 20, "cost": 20 } ] } }
-      ]
-    },
-    {
-      "title": "The Tower, markets & skyline",
-      "date": "2027-04-10",
-      "summary": "The Tower of London and Tower Bridge, lunch at Borough Market, sunset at the Sky Garden, curry on Brick Lane.",
-      "from": { "mode": "Tube", "line": "Circle line to Tower Hill", "mins": 25, "cost": 2.90, "capped": true, "alts": [ { "mode": "Bus", "mins": 40, "cost": 1.75 }, { "mode": "Taxi", "mins": 25, "cost": 22 } ] },
-      "stops": [
-        { "id": "d3-tower", "time": "09:00", "name": "Tower of London", "cat": "sight", "wiki": "Tower of London", "lat": 51.5081, "lng": -0.0759, "cost": 35, "book": { "need": "recommended", "note": "Book a date online. Includes the Crown Jewels.", "link": "https://www.hrp.org.uk/tower-of-london/" }, "hours": "Tue–Sat 09:00–17:30, Sun–Mon 10:00–17:30", "tip": "Go straight to the Crown Jewels to beat the queue. Yeoman Warder tours are included.",
-          "next": { "mode": "Walk", "mins": 5, "cost": 0 } },
-        { "id": "d3-bridge", "time": "12:00", "name": "Tower Bridge", "cat": "view", "wiki": "Tower Bridge", "lat": 51.5055, "lng": -0.0754, "cost": 0, "costNote": "free to cross; the high walkways cost about £13", "hours": "Bridge always open; walkways about 09:30–18:00", "tip": "Walk across to the south side for the classic view back.",
-          "next": { "mode": "Walk", "mins": 15, "cost": 0, "line": "along the Queen's Walk" } },
-        { "id": "d3-borough", "time": "12:45", "flexible": "Lunchtime", "name": "Lunch at Borough Market", "cat": "food", "wiki": "Borough Market", "lat": 51.5055, "lng": -0.0910, "cost": 15, "hours": "Full market Wed–Sat; check times on the day", "tip": "Graze rather than sit down: try a few stalls.",
-          "next": { "mode": "Walk", "mins": 15, "cost": 0, "line": "over London Bridge" } },
-        { "id": "d3-sky", "time": "15:30", "name": "Sky Garden", "cat": "view", "wiki": "20 Fenchurch Street", "lat": 51.5112, "lng": -0.0835, "cost": 0, "book": { "need": "required", "note": "Free, but you need a booked slot. Slots open about 3 weeks ahead and go fast.", "link": "https://skygarden.london" }, "hours": "Usually 10:00–18:00, later at weekends; check when booking", "tip": "Free, but you must book a slot. Bring photo ID.",
-          "next": { "mode": "Walk", "mins": 3, "cost": 0 } },
-        { "id": "d3-leadenhall", "time": "17:30", "name": "Leadenhall Market", "cat": "shop", "wiki": "Leadenhall Market", "lat": 51.5129, "lng": -0.0835, "cost": 0, "optional": true, "hours": "Covered market always open; shops mainly on weekdays", "tip": "An ornate Victorian covered market. Quieter at weekends, which is better for photos.",
-          "next": { "mode": "Walk", "mins": 17, "cost": 0 },
-          "skip": { "mode": "Bus", "mins": 20, "cost": 1.75, "capped": true, "line": "check Citymapper for the route", "alts": [ { "mode": "Walk", "mins": 30, "cost": 0 }, { "mode": "Taxi", "mins": 15, "cost": 14 } ] } },
-        { "id": "d3-dinner", "time": "18:30", "name": "Dinner on Brick Lane", "cat": "food", "wiki": "Brick Lane", "lat": 51.5216, "lng": -0.0717, "cost": 18, "costNote": "curry, or bagels for less", "hours": "Most places until late", "tip": "Look at a few menus before you pick: prices vary a lot.",
-          "next": { "mode": "Tube", "line": "from Liverpool Street", "mins": 25, "cost": 2.90, "capped": true, "to": "hotel", "alts": [ { "mode": "Bus", "mins": 35, "cost": 1.75 }, { "mode": "Taxi", "mins": 20, "cost": 20 } ] } }
-      ]
-    },
-    {
-      "title": "Museums, Camden & the canal",
-      "date": "2027-04-11",
-      "summary": "The British Museum, lunch in Camden, then a walk back along Regent's Canal to King's Cross.",
-      "from": { "mode": "Walk", "mins": 20, "cost": 0, "alts": [ { "mode": "Bus", "mins": 12, "cost": 1.75 }, { "mode": "Tube", "mins": 12, "cost": 2.90 } ] },
-      "stops": [
-        { "id": "d4-bm", "time": "10:00", "name": "British Museum", "cat": "museum", "wiki": "British Museum", "lat": 51.5194, "lng": -0.1270, "cost": 0, "costNote": "free; a £5 donation is suggested", "hours": "Daily 10:00–17:00, Fridays to 20:30", "tip": "See the Rosetta Stone (Room 4) and the Parthenon sculptures (Room 18) before the crowds.",
-          "next": { "mode": "Tube", "line": "Northern line to Camden Town", "mins": 15, "cost": 2.90, "capped": true, "alts": [ { "mode": "Bus", "mins": 25, "cost": 1.75 }, { "mode": "Walk", "mins": 40, "cost": 0 } ] } },
-        { "id": "d4-camden", "time": "13:00", "name": "Lunch at Camden Market", "cat": "food", "wiki": "Camden Market", "lat": 51.5415, "lng": -0.1460, "cost": 14, "hours": "Daily about 10:00–18:00", "tip": "Food stalls are in the Stables and Camden Lock areas.",
-          "next": { "mode": "Walk", "mins": 35, "cost": 0, "line": "along Regent's Canal (worth it)", "alts": [ { "mode": "Tube", "mins": 12, "cost": 2.90 } ] } },
-        { "id": "d4-cdy", "time": "15:30", "flexible": "Afternoon", "name": "Coal Drops Yard & Granary Square", "cat": "shop", "wiki": "Coal Drops Yard", "lat": 51.5355, "lng": -0.1258, "cost": 0, "hours": "Shops about 10:00–19:00", "tip": "Sit on the canal steps at Granary Square.",
-          "next": { "mode": "Walk", "mins": 6, "cost": 0 } },
-        { "id": "d4-934", "time": "17:00", "name": "Platform 9¾ at King's Cross", "cat": "sight", "wiki": "King's Cross railway station", "lat": 51.5320, "lng": -0.1240, "cost": 0, "costNote": "free photo spot; the shop is optional", "hours": "About 08:00–22:00", "tip": "Queues are shortest early or late in the day.",
-          "next": { "mode": "Walk", "mins": 5, "cost": 0 } },
-        { "id": "d4-dinner", "time": "19:00", "name": "Dinner around King's Cross", "cat": "food", "lat": 51.5340, "lng": -0.1250, "cost": 25, "hours": "Most places until about 22:30", "tip": "Plenty of choice around Granary Square and Coal Drops Yard.",
-          "next": { "mode": "Walk", "mins": 8, "cost": 0, "to": "hotel" } }
-      ]
-    },
-    {
-      "title": "Check out & fly home",
-      "date": "2027-04-12",
-      "summary": "Breakfast, check out and head to Heathrow.",
-      "stops": [
-        { "id": "d5-hotel", "time": "09:00", "name": "Check out of the hotel", "cat": "hotel", "hotel": true, "cost": 10, "costNote": "breakfast", "hours": "Check-out by 11:00 (typical)", "tip": "Leave 2 hours for the trip and the airport.",
-          "next": { "mode": "Tube", "line": "Piccadilly line, direct", "mins": 55, "cost": 5.60, "capped": false, "alts": [ { "mode": "Train", "line": "Elizabeth line + change", "mins": 45, "cost": 13.30 }, { "mode": "Taxi", "mins": 70, "cost": 90 } ] } },
-        { "id": "d5-lhr", "time": "11:00", "name": "Heathrow Airport", "cat": "transport", "lat": 51.4700, "lng": -0.4543, "cost": 0, "hours": "Flight at 14:00 (sample)", "tip": "Check your terminal before you set off." }
-      ]
-    }
+  "homeSymbol": "RM",
+  "rateNote": "Rates as in your plan: £1 = RM 6, €1 = RM 5.20. Update \"currencies\" in trip.json if they change.",
+  "costNote": "Costs are rough estimates for one adult: shared costs (taxis, fuel, parking, groceries) are split between the travellers. Edit them in trip.json.",
+  "fareCap": 8.9,
+  "fareCapNote": "London Tube, bus and DLR fares by contactless are capped at about £8.90 a day in zones 1–2 (more for zones 1–6, e.g. Wembley). Under-11s travel free.",
+  "notes": [
+   "Check solat times in your prayer app each day; the times in the plan are estimates.",
+   "Check opening hours and the weather (Met Office) the evening before. It is dark by about 4pm in the UK and 5pm in Paris.",
+   "No drones at Windsor, Bath, Buckingham Palace, Old Trafford, National Trust land or on New Year's Eve."
   ]
+ },
+ "stays": [
+  {
+   "id": "leman",
+   "name": "Leman Locke",
+   "address": "15 Leman St, Aldgate, London E1 8EN",
+   "lat": 51.5131,
+   "lng": -0.0709,
+   "city": "Aldgate, London",
+   "nights": "21–23 Dec (2 nights)"
+  },
+  {
+   "id": "drayton",
+   "name": "Drayton Manor Hotel",
+   "address": "Drayton Manor Drive, Tamworth B78 3TW",
+   "lat": 52.6147,
+   "lng": -1.7155,
+   "city": "Tamworth",
+   "nights": "23–24 Dec (1 night)",
+   "note": "Thomas & Friends themed family room, Christmas Stay & Play package (prepaid)."
+  },
+  {
+   "id": "bath",
+   "name": "Hampton by Hilton Bath City",
+   "address": "Avon Street, Bath",
+   "lat": 51.3795,
+   "lng": -2.3628,
+   "city": "Bath",
+   "nights": "24–25 Dec (1 night)",
+   "note": "No car park: use Avon Street car park, BA1 1UF."
+  },
+  {
+   "id": "cardiff",
+   "name": "Airbnb, Roath",
+   "address": "Upper Kincraig Street, Roath, Cardiff CF24",
+   "lat": 51.4908,
+   "lng": -3.1672,
+   "city": "Roath, Cardiff",
+   "nights": "25–28 Dec (3 nights)",
+   "note": "Check-in 4:00pm, free parking. House number and door code are in your booking."
+  },
+  {
+   "id": "manchester",
+   "name": "Residence Inn Manchester Piccadilly",
+   "address": "40 Laystall St, Manchester M1 2JZ",
+   "lat": 53.4818,
+   "lng": -2.2273,
+   "city": "Manchester",
+   "nights": "28–30 Dec (2 nights)"
+  },
+  {
+   "id": "victoria",
+   "name": "Park Plaza London Victoria",
+   "address": "239 Vauxhall Bridge Rd, London SW1V 1EQ",
+   "lat": 51.4945,
+   "lng": -0.1408,
+   "city": "Victoria, London",
+   "nights": "30 Dec – 1 Jan (2 nights)"
+  },
+  {
+   "id": "auteuil",
+   "name": "Auteuil Tour Eiffel",
+   "address": "8/10 Rue Félicien David, 75016 Paris",
+   "lat": 48.8484,
+   "lng": 2.273,
+   "city": "Paris 16e",
+   "nights": "1–3 Jan (2 nights)",
+   "note": "Paid at the hotel (incl. city tax); €100 card deposit."
+  },
+  {
+   "id": "cheyenne",
+   "name": "Disney Hotel Cheyenne",
+   "address": "Disneyland Paris, Marne-la-Vallée",
+   "lat": 48.87417,
+   "lng": 2.79222,
+   "city": "Disneyland Paris",
+   "nights": "3–4 Jan (1 night)",
+   "note": "Hotel + 2-day park tickets + breakfast prepaid."
+  },
+  {
+   "id": "cdg",
+   "name": "Residence Inn Paris CDG Central Airport",
+   "address": "10 Rue du Voyageur, Roissy-en-France",
+   "lat": 49.004,
+   "lng": 2.517,
+   "city": "Roissy-en-France",
+   "nights": "4–5 Jan (1 night)",
+   "note": "€268.39 for the room: pay at the hotel unless prepaid. No airport shuttle."
+  }
+ ],
+ "bookings": [
+  {
+   "id": "bk-mh004",
+   "type": "Flight",
+   "title": "MH004 KLIA → London Heathrow T4",
+   "when": "Mon 21 Dec, 9:15am → 3:25pm",
+   "booked": true
+  },
+  {
+   "id": "bk-transfer",
+   "type": "Transfer",
+   "title": "Heathrow → Leman Locke (prepaid)",
+   "when": "Mon 21 Dec, ~5:00pm",
+   "detail": "Upgrade to a 7-seater for 5 people + 10 bags; 2 boosters.",
+   "booked": true
+  },
+  {
+   "id": "bk-leman",
+   "type": "Hotel",
+   "title": "Leman Locke, Aldgate",
+   "when": "21–23 Dec",
+   "booked": true
+  },
+  {
+   "id": "bk-alamo",
+   "type": "Car hire",
+   "title": "Alamo SUV: Heathrow → Manchester Airport",
+   "when": "Wed 23 Dec 9:00am → Mon 28 Dec by 8:00pm",
+   "detail": "Like-for-like fuel. Move the pickup to 9:00am.",
+   "booked": true
+  },
+  {
+   "id": "bk-drayton",
+   "type": "Hotel",
+   "title": "Drayton Manor Hotel: Christmas Stay & Play",
+   "when": "23–24 Dec",
+   "detail": "Prepaid £430.",
+   "booked": true
+  },
+  {
+   "id": "bk-bath",
+   "type": "Hotel",
+   "title": "Hampton by Hilton Bath City",
+   "when": "24–25 Dec",
+   "booked": true
+  },
+  {
+   "id": "bk-airbnb",
+   "type": "Stay",
+   "title": "Airbnb, Roath, Cardiff",
+   "when": "25–28 Dec",
+   "booked": true
+  },
+  {
+   "id": "bk-manchester",
+   "type": "Hotel",
+   "title": "Residence Inn Manchester Piccadilly",
+   "when": "28–30 Dec",
+   "booked": true
+  },
+  {
+   "id": "bk-oldtrafford",
+   "type": "Ticket",
+   "title": "Old Trafford museum, VR and stadium tour",
+   "when": "Tue 29 Dec, 10:30am",
+   "detail": "Prepaid by the lead booker (£147).",
+   "day": 8,
+   "booked": true
+  },
+  {
+   "id": "bk-avanti",
+   "type": "Train",
+   "title": "Avanti 07:14 Manchester Piccadilly → London Euston",
+   "when": "Wed 30 Dec",
+   "detail": "Advance tickets: this train only.",
+   "booked": true
+  },
+  {
+   "id": "bk-parkplaza",
+   "type": "Hotel",
+   "title": "Park Plaza London Victoria",
+   "when": "30 Dec – 1 Jan",
+   "detail": "Non-refundable. The card holder must be at check-in.",
+   "booked": true
+  },
+  {
+   "id": "bk-eurostar",
+   "type": "Train",
+   "title": "Eurostar 9044 London → Paris",
+   "when": "Fri 1 Jan, 17:31 → 20:59",
+   "detail": "Eurostar Plus; order 5 halal meals in the app.",
+   "booked": true
+  },
+  {
+   "id": "bk-auteuil",
+   "type": "Hotel",
+   "title": "Auteuil Tour Eiffel",
+   "when": "1–3 Jan",
+   "detail": "Pay at the hotel; free cancellation ended 29 Dec.",
+   "booked": true
+  },
+  {
+   "id": "bk-disney",
+   "type": "Hotel",
+   "title": "Disney Hotel Cheyenne + 2-day park tickets",
+   "when": "3–4 Jan",
+   "detail": "Prepaid €1,049.06 incl. breakfast on 4 Jan.",
+   "booked": true
+  },
+  {
+   "id": "bk-cdg",
+   "type": "Hotel",
+   "title": "Residence Inn Paris CDG",
+   "when": "4–5 Jan",
+   "detail": "€268.39; free cancellation until 3 Jan 23:59.",
+   "booked": true
+  },
+  {
+   "id": "bk-mh021",
+   "type": "Flight",
+   "title": "MH021 Paris CDG T2A → KLIA",
+   "when": "Tue 5 Jan, 11:10am → 6:50am (+1)",
+   "detail": "Child meals booked.",
+   "booked": true
+  }
+ ],
+ "checks": [
+  {
+   "id": "ck-1-1",
+   "day": 1,
+   "text": "Transfer is for max 4 passengers; you are 5 + 10 bags: upgrade to a 7-seater (free changes until 24h before)."
+  },
+  {
+   "id": "ck-1-2",
+   "day": 1,
+   "text": "Leman Locke booking lists 1 child: add the second child."
+  },
+  {
+   "id": "ck-2-1",
+   "day": 2,
+   "text": "Book a courier (e.g. Send My Bag) for collection at Leman Locke on 22 Dec → Residence Inn Manchester; email both hotels."
+  },
+  {
+   "id": "ck-2-2",
+   "day": 2,
+   "text": "Check tide times at Tower Bridge and the Uber Boat RB1 evening times."
+  },
+  {
+   "id": "ck-3-1",
+   "day": 3,
+   "text": "Call Drayton Manor Hotel: park entry on 23 Dec, grotto + panto slots, early ticket collection and bag drop, lake show time, 24 Dec breakfast 8:30am, a quiet room to pray."
+  },
+  {
+   "id": "ck-3-2",
+   "day": 3,
+   "text": "Order 2 high-back booster seats to Leman Locke by 22 Dec (or hire them from Alamo)."
+  },
+  {
+   "id": "ck-3-3",
+   "day": 3,
+   "text": "Ask Leman Locke to store the London bags until 30 Dec (a fee is likely); backup Stasher/Bounce near Aldgate."
+  },
+  {
+   "id": "ck-3-4",
+   "day": 3,
+   "text": "Alamo: both physical driving licences, voucher, passports, both flight e-tickets, credit card in the driver's name + PIN; IDP if you have one."
+  },
+  {
+   "id": "ck-3-5",
+   "day": 3,
+   "text": "Move the Alamo pickup to 9:00am (check the price; free cancellation up to 48h)."
+  },
+  {
+   "id": "ck-4-1",
+   "day": 4,
+   "text": "Train to Tamworth for the fifth traveller, arriving ~12:30pm (Christmas Eve timetable)."
+  },
+  {
+   "id": "ck-4-2",
+   "day": 4,
+   "text": "Bath hotel booking shows 4 guests: confirm the fifth."
+  },
+  {
+   "id": "ck-4-3",
+   "day": 4,
+   "text": "Check Tesco Extra Tamworth's Christmas Eve hours and Broadway Tower opening."
+  },
+  {
+   "id": "ck-5-1",
+   "day": 5,
+   "text": "Message the Airbnb host: 4:00pm Christmas Day check-in, keys, parking, washer/dryer."
+  },
+  {
+   "id": "ck-5-2",
+   "day": 5,
+   "text": "Check: Hampton breakfast hours on 25 Dec, Cardiff Bay car park open, Dar Ul-Isra open between prayers."
+  },
+  {
+   "id": "ck-6-1",
+   "day": 6,
+   "text": "Groom's family: confirm the group dinner venue, start time, pay-your-own and dress code."
+  },
+  {
+   "id": "ck-6-2",
+   "day": 6,
+   "text": "Check Nando's Boxing Day hours and St David's car park opening."
+  },
+  {
+   "id": "ck-7-1",
+   "day": 7,
+   "text": "Groom's family: lunch after the nikah? Guest parking at Dar Ul-Isra; jamuan dress code; a prayer space at the community centre."
+  },
+  {
+   "id": "ck-7-2",
+   "day": 7,
+   "text": "Check parking around Cathays Terrace on a Sunday evening and at Penarth. Gift envelope ready."
+  },
+  {
+   "id": "ck-8-1",
+   "day": 8,
+   "text": "Manchester hotel is booked for 3 adults + 1 child: update the guest count, confirm where the fifth sleeps, and that they'll hold the couriered bags."
+  },
+  {
+   "id": "ck-8-2",
+   "day": 8,
+   "text": "28 Dec is a bank holiday: confirm Meze Chester is open."
+  },
+  {
+   "id": "ck-8-3",
+   "day": 8,
+   "text": "Photograph the fuel gauge + mileage at the 23 Dec pickup (like-for-like fuel)."
+  },
+  {
+   "id": "ck-8-4",
+   "day": 8,
+   "text": "Decide what to do with the booster seats after the car goes back."
+  },
+  {
+   "id": "ck-9-1",
+   "day": 9,
+   "text": "Old Trafford shows \"Adult × 5 @ £39\" but £147 in total: check all 5 are covered."
+  },
+  {
+   "id": "ck-9-2",
+   "day": 9,
+   "text": "United play at home on 30 Dec: watch for a tour reschedule email."
+  },
+  {
+   "id": "ck-9-3",
+   "day": 9,
+   "text": "Ask the hotel about self-serve laundry and grab-and-go breakfast for 30 Dec."
+  },
+  {
+   "id": "ck-10-1",
+   "day": 10,
+   "text": "Park Plaza is booked for 3 adults + 1 child: update the guest count (an extra bed may cost); ask for a bag drop ~10:15am and an early room."
+  },
+  {
+   "id": "ck-10-2",
+   "day": 10,
+   "text": "Confirm Leman Locke is holding the bags until 30 Dec, the fee, and that another adult can collect them."
+  },
+  {
+   "id": "ck-11-1",
+   "day": 11,
+   "text": "Check London Designer Outlet's New Year's Eve hours."
+  },
+  {
+   "id": "ck-11-2",
+   "day": 11,
+   "text": "Check Parliament Hill isn't closed on New Year's Eve (Primrose Hill is)."
+  },
+  {
+   "id": "ck-11-3",
+   "day": 11,
+   "text": "Midnight kit: thermals, hats, gloves, hand warmers, torch, flask, snacks; kids carry a card with a UK phone number."
+  },
+  {
+   "id": "ck-12-1",
+   "day": 12,
+   "text": "Ask Park Plaza to hold the bags on 1 Jan until ~3pm, whether breakfast is in the rate, and to show 2 children."
+  },
+  {
+   "id": "ck-12-2",
+   "day": 12,
+   "text": "Tell Auteuil Tour Eiffel you arrive ~10pm and add 2 children (booking says 3 adults)."
+  },
+  {
+   "id": "ck-12-3",
+   "day": 12,
+   "text": "Eurostar app: add the booking and order 5 halal meals."
+  },
+  {
+   "id": "ck-13-1",
+   "day": 13,
+   "text": "Set up the G7 app for taxi vans."
+  },
+  {
+   "id": "ck-14-1",
+   "day": 14,
+   "text": "Book a taxi van for 9:00am Sun 3 Jan, Auteuil → Disney Hotel Cheyenne (4 + bags)."
+  },
+  {
+   "id": "ck-14-2",
+   "day": 14,
+   "text": "Disneyland app: add the order, online check-in, tickets offline; copy the parade and show times."
+  },
+  {
+   "id": "ck-14-3",
+   "day": 14,
+   "text": "Ride heights: Indiana Jones 140 cm, Hyperspace Mountain 120 cm."
+  },
+  {
+   "id": "ck-15-1",
+   "day": 15,
+   "text": "Book a taxi van for 2:45pm Mon 4 Jan, Hotel Cheyenne → Residence Inn CDG."
+  },
+  {
+   "id": "ck-15-2",
+   "day": 15,
+   "text": "Residence Inn CDG is booked for 3 adults: add 2 children + a cot (free cancellation until 3 Jan)."
+  },
+  {
+   "id": "ck-15-3",
+   "day": 15,
+   "text": "Book a taxi for 7:45am Tue 5 Jan to CDG T2A (no hotel shuttle)."
+  },
+  {
+   "id": "ck-16-1",
+   "day": 16,
+   "text": "MH021 online check-in from 11:10am on 4 Jan: seats together and both child meals."
+  },
+  {
+   "id": "ck-16-2",
+   "day": 16,
+   "text": "Plan the ride home from KLIA on Wed 6 Jan ~8:00am."
+  },
+  {
+   "id": "ck-16-3",
+   "day": 16,
+   "text": "Baggage allowances differ per person (see the e-ticket). Power banks in cabin bags only, max 2 each."
+  }
+ ],
+ "emergency": {
+  "numbers": [
+   {
+    "number": "999",
+    "label": "UK emergency",
+    "note": "Police, ambulance, fire"
+   },
+   {
+    "number": "111",
+    "label": "NHS 111",
+    "note": "Urgent but not an emergency"
+   },
+   {
+    "number": "112",
+    "label": "France / EU emergency",
+    "note": "Works across Europe"
+   },
+   {
+    "number": "15",
+    "label": "France: SAMU (medical)",
+    "note": "Also 17 police, 18 fire"
+   }
+  ],
+  "places": [
+   {
+    "label": "High Commission of Malaysia, London",
+    "address": "45 Belgrave Square, London SW1X 8QT",
+    "lat": 51.4993,
+    "lng": -0.1535,
+    "note": "Check the phone number on the official website before you travel."
+   },
+   {
+    "label": "Embassy of Malaysia, Paris",
+    "address": "2 bis Rue Bénouville, 75116 Paris",
+    "lat": 48.868,
+    "lng": 2.277,
+    "note": "Check the address and phone number on the official website."
+   },
+   {
+    "label": "A&E: Royal London Hospital (near Leman Locke)",
+    "address": "Whitechapel Rd, London E1 1FR",
+    "lat": 51.5187,
+    "lng": -0.059,
+    "note": "Open 24 hours."
+   },
+   {
+    "label": "A&E: University Hospital of Wales (Cardiff)",
+    "address": "Heath Park, Cardiff CF14 4XW",
+    "lat": 51.5068,
+    "lng": -3.1906,
+    "note": "Open 24 hours."
+   },
+   {
+    "label": "A&E: Manchester Royal Infirmary",
+    "address": "Oxford Rd, Manchester M13 9WL",
+    "lat": 53.4627,
+    "lng": -2.2265,
+    "note": "Open 24 hours."
+   },
+   {
+    "label": "A&E: St Thomas' Hospital (near Victoria)",
+    "address": "Westminster Bridge Rd, London SE1 7EH",
+    "lat": 51.4989,
+    "lng": -0.1188,
+    "note": "Open 24 hours."
+   },
+   {
+    "label": "Children's hospital: Hôpital Necker–Enfants Malades",
+    "address": "149 Rue de Sèvres, 75015 Paris",
+    "lat": 48.8459,
+    "lng": 2.3155,
+    "note": "Paediatric emergency department."
+   }
+  ],
+  "tips": [
+   "Kids carry a card with a parent's UK phone number.",
+   "Keep passports and the booking details offline on your phones."
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-21",
+   "title": "Arrive in London",
+   "city": "London",
+   "cur": "GBP",
+   "fareCap": true,
+   "stay": "leman",
+   "summary": "MH004 leaves KLIA T1 at 9:15am and lands at Heathrow T4 at 3:25pm. Prepaid transfer to the hotel, dinner at Tayyabs and an early night (wake 5am) to beat jet lag.",
+   "solat": "Zohor and Asar on board. London: Maghrib from 3:57pm, Isyak from 5:34pm. T4 multi-faith prayer room is on the Mezzanine (landside).",
+   "extras": [
+    {
+     "label": "Breakfast groceries for 22–23 Dec",
+     "cost": 6
+    }
+   ],
+   "stops": [
+    {
+     "id": "d1-lhr",
+     "time": "3:25pm",
+     "name": "Heathrow Terminal 4",
+     "cat": "transport",
+     "lat": 51.4598,
+     "lng": -0.4466,
+     "cost": 0,
+     "wiki": "Heathrow Airport",
+     "tip": "Immigration and bags 45–75 mins. Pray Maghrib in the T4 prayer room (Mezzanine). Then follow the yellow \"App & Private Hire Pick-Up\" signs to Zone 1 and call the driver.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 67,
+      "line": "Prepaid transfer by people carrier (M4 → A4 → City), already paid; Monday rush may add 15–30 mins",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d1-hotel",
+     "time": "6:10pm",
+     "name": "Check in: Leman Locke",
+     "cat": "hotel",
+     "stay": "leman",
+     "tip": "Photo ID and credit card. Isyak at the hotel.",
+     "next": {
+      "mode": "Walk",
+      "mins": 14,
+      "line": "Leman St → Commercial Rd → Plumbers Row → Fieldgate St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d1-tayyabs",
+     "time": "6:55pm",
+     "name": "Dinner: Tayyabs",
+     "cat": "food",
+     "lat": 51.5172,
+     "lng": -0.064,
+     "cost": 11,
+     "costNote": "about £45–60 for 5",
+     "tip": "Lamb chops, karahi, naan. Backups: Halal Restaurant (~3 mins from the hotel) or Tayyabs on Uber Eats.",
+     "book": {
+      "need": "recommended",
+      "note": "Book 6:55pm if you can: pre-Christmas queues.",
+      "link": "https://www.tayyabs.co.uk/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 15,
+      "line": "Back via Whitechapel Rd / Commercial Rd: buy breakfast groceries on the way",
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "title": "London: City & river day",
+   "city": "London",
+   "cur": "GBP",
+   "fareCap": true,
+   "stay": "leman",
+   "summary": "Tower of London, Leadenhall, Horizon 22, Tower Bridge, Borough Market and the South Bank, the Paddington Bear Experience, then an Uber Boat to an igloo fondue dinner at Canary Wharf.",
+   "solat": "East London Mosque times: Subuh 6:21am · Zohor 12:04pm · Asar 1:39pm · Maghrib 3:57pm · Isyak 5:34pm. Zohor + Asar jamak at the hotel ~12:05pm; Maghrib + Isyak jamak at the hotel ~9:10pm. Masjids nearby: Markazi Masjid (9–11 Christian St), BBC Masjid (16 Toynbee St).",
+   "extras": [
+    {
+     "label": "Courier bag(s) to Manchester (est.)",
+     "cost": 12
+    }
+   ],
+   "stops": [
+    {
+     "id": "d2-tower",
+     "time": "9:00am",
+     "name": "Tower of London",
+     "cat": "sight",
+     "lat": 51.50806,
+     "lng": -0.07611,
+     "cost": 35,
+     "costNote": "£152 for 5",
+     "wiki": "Tower of London",
+     "tip": "Crown Jewels first, Yeoman Warder tour, White Tower, ravens. Water and toilets ~10:30am. Tower Hill Playground after (15 mins, can cut).",
+     "book": {
+      "need": "required",
+      "note": "Timed tickets for 9:00am.",
+      "link": "https://www.hrp.org.uk/tower-of-london/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "line": "Back to the hotel",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-noon",
+     "time": "11:35am",
+     "name": "Back at the hotel: Zohor + Asar",
+     "cat": "hotel",
+     "stay": "leman",
+     "tip": "Toilets, snack, water. Or pray at Markazi Masjid (~6 mins) or BBC Masjid (on the way to Leadenhall).",
+     "next": {
+      "mode": "Walk",
+      "mins": 15,
+      "line": "Leman St → Aldgate → Leadenhall St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-leadenhall",
+     "time": "12:35pm",
+     "name": "Leadenhall Market",
+     "cat": "sight",
+     "lat": 51.5128,
+     "lng": -0.0835,
+     "cost": 0,
+     "flexible": "12:35pm, 15 mins (can cut)",
+     "wiki": "Leadenhall Market",
+     "tip": "Victorian roof and Christmas tree.",
+     "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-horizon",
+     "time": "1:00pm",
+     "name": "Horizon 22 viewing gallery",
+     "cat": "view",
+     "lat": 51.5145,
+     "lng": -0.0829,
+     "cost": 0,
+     "wiki": "22 Bishopsgate",
+     "tip": "~40 mins. City and Tower Bridge views. Free.",
+     "book": {
+      "need": "required",
+      "note": "Free timed ticket for 1:00pm.",
+      "link": "https://horizon22.co.uk/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 22,
+      "line": "Bishopsgate → Fenchurch St → Tower Hill → Tower Bridge",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-bridge",
+     "time": "2:05pm",
+     "name": "Tower Bridge & Shad Thames",
+     "cat": "view",
+     "lat": 51.5056,
+     "lng": -0.0753,
+     "cost": 5,
+     "costNote": "hot chocolate",
+     "wiki": "Tower Bridge",
+     "tip": "Horselydown Old Stairs photo at low tide only (check tide times). Hot chocolate at Chocolate Bar by Bullion, 20 mins (takeaway if late).",
+     "next": {
+      "mode": "Walk",
+      "mins": 20,
+      "line": "Thames Path past Hay's Galleria; London Bridge photo on the way",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-borough",
+     "time": "2:55pm",
+     "name": "Lunch to go: Borough Market",
+     "cat": "food",
+     "lat": 51.50556,
+     "lng": -0.09083,
+     "cost": 15,
+     "costNote": "about £75 for 5",
+     "wiki": "Borough Market",
+     "tip": "Halal stalls, JUMA Kitchen kubba bowl, Turnips chocolate strawberries. Eat while walking the South Bank.",
+     "next": {
+      "mode": "Walk",
+      "mins": 45,
+      "line": "South Bank: Globe → Millennium Bridge (St Paul's photo) → Tate Modern (toilets) → County Hall",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-paddington",
+     "time": "4:30pm",
+     "name": "Paddington Bear Experience",
+     "cat": "museum",
+     "lat": 51.5019,
+     "lng": -0.1189,
+     "cost": 30,
+     "costNote": "about £150 for 5",
+     "wiki": "County Hall, London",
+     "tip": "Be there by 4:00pm (buffer); last entry 4:45pm. About 70 mins.",
+     "book": {
+      "need": "required",
+      "note": "Timed tickets for 4:30pm."
+     },
+     "next": {
+      "mode": "Boat",
+      "mins": 45,
+      "line": "Uber Boat RB1, London Eye Pier → Canary Wharf Pier (first boat after 5:40pm), then walk 10 mins",
+      "cost": 8
+     }
+    },
+    {
+     "id": "d2-skuna",
+     "time": "7:00pm",
+     "name": "Igloo boat fondue dinner: Skuna Boats",
+     "cat": "food",
+     "lat": 51.5076,
+     "lng": -0.023,
+     "cost": 52,
+     "costNote": "about £250–270 for 5",
+     "tip": "Ask for the halal fondue. Drop the boat + igloo first if the kids are too tired. Prayer room: Canary Wharf Interfaith Prayer Room, 2 Churchill Place (check evening access).",
+     "book": {
+      "need": "required",
+      "note": "90-min slot at 7:00pm; ask for halal fondue."
+     },
+     "next": {
+      "mode": "DLR",
+      "mins": 17,
+      "line": "West India Quay → Tower Gateway, then walk 5 mins",
+      "cost": 3,
+      "capped": true,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Walk",
+    "mins": 10,
+    "line": "Leman St → Mansell St → Tower Hill",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Car pickup → Windsor → Drayton Manor",
+   "city": "Tamworth",
+   "cur": "GBP",
+   "fareCap": false,
+   "start": "leman",
+   "stay": "drayton",
+   "summary": "Elizabeth line to Heathrow, pick up the Alamo SUV at 9:00am, photo stops at Windsor Castle and LEGOLAND, then Drayton Manor: Thomas Land, panto, grotto and the lake show. One adult stays in London tonight.",
+   "solat": "Subuh ~6:22am (London). Tamworth: Zohor ~12:00pm · Asar ~1:37pm · Maghrib ~3:53pm · Isyak ~5:37pm. Zohor + Asar jamak taqdim at the hotel; Maghrib + Isyak jamak ta'khir after the park.",
+   "extras": [
+    {
+     "label": "Fuel",
+     "cost": 4
+    },
+    {
+     "label": "Dinner delivered to the hotel (Pepe's Piri Piri / Papa G's)",
+     "cost": 11
+    },
+    {
+     "label": "Booster seats, if bought",
+     "cost": 11
+    }
+   ],
+   "stops": [
+    {
+     "id": "d3-whitechapel",
+     "time": "7:25am",
+     "name": "Whitechapel station: Elizabeth line",
+     "cat": "transport",
+     "lat": 51.5195,
+     "lng": -0.0612,
+     "cost": 0,
+     "wiki": "Whitechapel station",
+     "tip": "Peak time: board with bags by the doors.",
+     "next": {
+      "mode": "Train",
+      "mins": 50,
+      "line": "Elizabeth line to Heathrow T2&3, then walk to T3 bus stops 17/18 and the free Alamo shuttle",
+      "cost": 13
+     }
+    },
+    {
+     "id": "d3-alamo",
+     "time": "8:40am",
+     "name": "Car pickup: Alamo Heathrow",
+     "cat": "transport",
+     "lat": 51.4818,
+     "lng": -0.433,
+     "cost": 0,
+     "tip": "Pickup 9:00am. Photo/video the car and fuel gauge; check ULEZ; fit the boosters; load the Waze stops. Toilets here.",
+     "next": {
+      "mode": "Car",
+      "mins": 25,
+      "line": "M25 → M4 J6 → A332",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-windsor",
+     "time": "9:30am",
+     "name": "Windsor Castle (photo stop)",
+     "cat": "sight",
+     "lat": 51.4839,
+     "lng": -0.6044,
+     "cost": 1,
+     "costNote": "parking",
+     "wiki": "Windsor Castle",
+     "tip": "15 mins from the Long Walk / Castle Hill. Short-stay car park, e.g. Alexandra Gardens.",
+     "next": {
+      "mode": "Car",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-legoland",
+     "time": "9:55am",
+     "name": "LEGOLAND sign (photo stop)",
+     "cat": "sight",
+     "lat": 51.4637,
+     "lng": -0.6497,
+     "cost": 0,
+     "wiki": "Legoland Windsor Resort",
+     "tip": "From outside at the Winkfield Rd entrance only: don't drive into the paid car park.",
+     "next": {
+      "mode": "Car",
+      "mins": 70,
+      "line": "M4 → A404 → M40 (kids nap); getaway traffic may add 20–40 mins",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-warwick",
+     "time": "11:20am",
+     "name": "Warwick Services (M40)",
+     "cat": "transport",
+     "lat": 52.2186,
+     "lng": -1.5029,
+     "cost": 3,
+     "costNote": "snacks",
+     "wiki": "Warwick services",
+     "tip": "Toilets, stretch, water. 15 mins.",
+     "next": {
+      "mode": "Car",
+      "mins": 55,
+      "line": "M40 → M42 → A5 → A4091",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-hotel",
+     "time": "12:25pm",
+     "name": "Arrive: Drayton Manor Hotel",
+     "cat": "hotel",
+     "stay": "drayton",
+     "tip": "Collect park tickets, confirm the grotto/panto slots and 24 Dec breakfast, leave the overnight bag. Zohor + Asar here; packed lunch.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "line": "Hotel → park entrance → Thomas Land",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-park",
+     "time": "1:25pm",
+     "name": "Drayton Manor: Thomas Land, panto & grotto",
+     "cat": "park",
+     "lat": 52.6085,
+     "lng": -1.715,
+     "cost": 0,
+     "costNote": "in the prepaid package",
+     "wiki": "Drayton Manor Resort",
+     "tip": "Thomas Land loop ~80 mins → Aladdin panto ~3:00pm → Grotto ~4:00pm → lit-up rides → Lake Show ~5:40pm (times TBC). Check which rides run on the park app.",
+     "book": {
+      "need": "required",
+      "note": "Ask the hotel for grotto (~4:00pm) and panto (~3:00pm) slots."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 8,
+      "line": "Park exit → hotel",
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Walk",
+    "mins": 12,
+    "line": "Check out 7:00am; Leman St → Whitechapel Rd",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Tamworth → Cotswolds → Bath (Christmas Eve)",
+   "city": "Cotswolds",
+   "cur": "GBP",
+   "fareCap": false,
+   "start": "drayton",
+   "stay": "bath",
+   "summary": "Christmas supplies and the SnowDome in Tamworth, pick up the fifth traveller, then Broadway Tower, Broadway, Stow and Bourton-on-the-Water at dusk, and dinner in Bath.",
+   "solat": "Subuh ~6:30am · Zohor ~12:00pm (Tamworth) · Asar ~1:40pm · Maghrib ~4:02pm · Isyak ~5:44pm (Bath). Zohor + Asar jamak taqdim at the SnowDome; Maghrib + Isyak jamak ta'khir in Bath (or Bath Islamic Centre, 8 Pierrepont St).",
+   "stops": [
+    {
+     "id": "d4-tesco",
+     "time": "10:25am",
+     "name": "Tesco Extra, Ventura Park",
+     "cat": "shop",
+     "lat": 52.6253,
+     "lng": -1.695,
+     "cost": 22,
+     "costNote": "groceries + fuel, shared",
+     "tip": "Shops shut on 25 Dec: picnic lunch for today and 25 Dec, Christmas dinner, breakfast 26 Dec, snacks, water. Fill the tank. 30 mins.",
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-snowdome",
+     "time": "11:15am",
+     "name": "SnowDome Snow Fun Park",
+     "cat": "park",
+     "lat": 52.62917,
+     "lng": -1.69187,
+     "cost": 18,
+     "costNote": "about £70 for 4",
+     "tip": "Real snow play, mini slope, snowy treehouse. ~1 hr. Gloves, waterproofs, dry socks.",
+     "book": {
+      "need": "required",
+      "note": "Snow Fun Park for 4, ~11:15am.",
+      "link": "https://www.snowdome.co.uk/"
+     },
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-station",
+     "time": "12:30pm",
+     "name": "Pick-up: Tamworth station",
+     "cat": "transport",
+     "lat": 52.6374,
+     "lng": -1.6869,
+     "cost": 0.5,
+     "wiki": "Tamworth railway station",
+     "tip": "Buffer to 1:00pm. If later than ~1:00pm, skip Broadway village.",
+     "next": {
+      "mode": "Car",
+      "mins": 75,
+      "line": "M42 → A435/A46 → Stratford → A44 (picnic lunch, kids nap)",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-tower",
+     "time": "1:55pm",
+     "name": "Broadway Tower (photo stop)",
+     "cat": "view",
+     "lat": 52.0249,
+     "lng": -1.8344,
+     "cost": 1,
+     "costNote": "parking",
+     "area": "Broadway, Worcestershire",
+     "tip": "20 mins, outside view. Exposed and windy. No drone.",
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-broadway",
+     "time": "2:20pm",
+     "name": "Broadway village",
+     "cat": "sight",
+     "lat": 52.036,
+     "lng": -1.8588,
+     "cost": 0.5,
+     "wiki": "Broadway, Worcestershire",
+     "area": "Worcestershire",
+     "tip": "Honey-stone High Street and Christmas lights, 15 mins. Public toilets on the High St.",
+     "next": {
+      "mode": "Car",
+      "mins": 20,
+      "line": "A44 → A424",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-stow",
+     "time": "3:00pm",
+     "name": "Stow-on-the-Wold: St Edward's Church door",
+     "cat": "sight",
+     "lat": 51.9298,
+     "lng": -1.724,
+     "cost": 0.5,
+     "wiki": "Stow-on-the-Wold",
+     "area": "Gloucestershire",
+     "tip": "The yew-framed north door, 10 mins. Park in the Market Square.",
+     "next": {
+      "mode": "Car",
+      "mins": 10,
+      "line": "A429; Rissington Rd car park",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-bourton",
+     "time": "3:25pm",
+     "name": "Bourton-on-the-Water at dusk",
+     "cat": "sight",
+     "lat": 51.886,
+     "lng": -1.759,
+     "cost": 4,
+     "costNote": "parking + drinks",
+     "wiki": "Bourton-on-the-Water",
+     "area": "Gloucestershire",
+     "tip": "Floating Christmas tree on the River Windrush, lights on at sunset (~4:00pm). Hot chocolate and toilets. 35 mins.",
+     "next": {
+      "mode": "Car",
+      "mins": 75,
+      "line": "A429 → Cirencester → A433 → A46 (no Bath clean-air charge for private cars)",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-hotel",
+     "time": "5:15pm",
+     "name": "Park & check in: Hampton by Hilton Bath City",
+     "cat": "hotel",
+     "stay": "bath",
+     "cost": 4,
+     "costNote": "Avon Street car park, ~£17–22 for 24 hrs, shared",
+     "tip": "Rest, quick showers, charge phones.",
+     "next": {
+      "mode": "Walk",
+      "mins": 20,
+      "line": "Via Bath Abbey (lit up) and Pulteney Bridge + weir",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d4-dinner",
+     "time": "6:45pm",
+     "name": "Dinner: Cappadocia or Marmaris",
+     "cat": "food",
+     "lat": 51.3826,
+     "lng": -2.3584,
+     "cost": 22,
+     "costNote": "about £110 for 5",
+     "area": "Bath",
+     "tip": "Newmarket Row, by Pulteney Bridge.",
+     "book": {
+      "need": "required",
+      "note": "Move the dinner booking to 6:45pm."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Car",
+    "mins": 10,
+    "line": "Check out by 10:30am; breakfast at the hotel 8:30am",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Bath → Cheddar → Bristol → Cardiff (Christmas Day)",
+   "city": "Cardiff",
+   "cur": "GBP",
+   "fareCap": false,
+   "start": "bath",
+   "stay": "cardiff",
+   "summary": "A drive-and-photo day (almost everything is shut): Royal Crescent, Cheddar Gorge, Clifton Suspension Bridge, the old Severn Bridge into Wales, Dar Ul-Isra, Cardiff Bay at sunset, then Christmas dinner at the Airbnb.",
+   "solat": "Subuh ~6:10am (Bath) · Zohor ~12:13pm · Asar ~1:51pm · Maghrib ~4:08pm · Isyak ~6:05pm (Cardiff). Zohor + Asar jamak ta'khir at Dar Ul-Isra ~2:00pm; Maghrib + Isyak at the Airbnb.",
+   "stops": [
+    {
+     "id": "d5-crescent",
+     "time": "8:50am",
+     "name": "Royal Crescent & The Circus",
+     "cat": "sight",
+     "lat": 51.38694,
+     "lng": -2.36833,
+     "cost": 0.5,
+     "wiki": "Royal Crescent",
+     "area": "Bath",
+     "tip": "Empty streets in soft Christmas-morning light. 25 mins. No drone.",
+     "next": {
+      "mode": "Car",
+      "mins": 45,
+      "line": "A367 → A39 → B3135, into the gorge from the top",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d5-blackrock",
+     "time": "10:00am",
+     "name": "Cheddar Gorge: Black Rock",
+     "cat": "view",
+     "lat": 51.2905,
+     "lng": -2.7414,
+     "cost": 0,
+     "wiki": "Cheddar Gorge",
+     "area": "Cheddar",
+     "tip": "National Trust lay-by, free. Cliffs from the valley floor. 15 mins. Sheep on the road.",
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d5-gorge",
+     "time": "10:20am",
+     "name": "Cheddar Gorge: Horseshoe Bend",
+     "cat": "view",
+     "lat": 51.284,
+     "lng": -2.76,
+     "cost": 1,
+     "area": "Cheddar",
+     "tip": "Pinnacles and wild goats, 25 mins. Caves, shops and maybe toilets shut today. Skip first if behind.",
+     "next": {
+      "mode": "Car",
+      "mins": 40,
+      "line": "A371 → A38 → B3128 (kids nap)",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d5-clifton",
+     "time": "11:25am",
+     "name": "Clifton Suspension Bridge",
+     "cat": "view",
+     "lat": 51.4549,
+     "lng": -2.6279,
+     "cost": 0,
+     "wiki": "Clifton Suspension Bridge",
+     "area": "Bristol",
+     "tip": "Free parking by the visitor centre on the Leigh Woods side; walk onto the bridge. Picnic lunch in the car.",
+     "next": {
+      "mode": "Car",
+      "mins": 25,
+      "line": "Over the bridge (toll £1, contactless only) → A4 Portway → M5 → M48",
+      "cost": 0.2
+     }
+    },
+    {
+     "id": "d5-severn",
+     "time": "12:55pm",
+     "name": "Old Severn Bridge view: Severn View services",
+     "cat": "view",
+     "lat": 51.6032,
+     "lng": -2.6197,
+     "cost": 2.5,
+     "costNote": "drinks",
+     "wiki": "Severn Bridge",
+     "tip": "Toilets. Reduced Christmas Day service (expect Costa only). 20 mins.",
+     "next": {
+      "mode": "Car",
+      "mins": 45,
+      "line": "Over the old Severn Bridge (no toll) → M4 J23 → A48 → A470",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d5-darulisra",
+     "time": "2:00pm",
+     "name": "Zohor + Asar: Dar Ul-Isra",
+     "cat": "mosque",
+     "lat": 51.4923,
+     "lng": -3.1757,
+     "cost": 0,
+     "area": "Cathays, Cardiff",
+     "tip": "21–23 Wyeverne Rd, CF24 4BG. Separate women's hall. Recce for Sunday's nikah: entrance, parking, drop-off. Also pass Cathays Community Centre (jamuan).",
+     "next": {
+      "mode": "Car",
+      "mins": 12,
+      "line": "A470 → Lloyd George Ave",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d5-bay",
+     "time": "2:55pm",
+     "name": "Cardiff Bay at sunset",
+     "cat": "view",
+     "lat": 51.46393,
+     "lng": -3.1642,
+     "cost": 1,
+     "costNote": "parking",
+     "wiki": "Roald Dahl Plass",
+     "area": "Cardiff Bay",
+     "tip": "Roald Dahl Plass, Wales Millennium Centre, Pierhead, Norwegian Church. Sunset ~4:08pm. 50 mins. Mermaid Quay car park (check it's open).",
+     "next": {
+      "mode": "Car",
+      "mins": 15,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d5-airbnb",
+     "time": "4:00pm",
+     "name": "Check in: Airbnb, Roath",
+     "cat": "hotel",
+     "stay": "cardiff",
+     "tip": "Unpack for 3 nights; laundry. Cook Christmas dinner from the Tesco groceries. Backup: City Road takeaways (Saray, Shaam Nights) may open."
+    }
+   ],
+   "from": {
+    "mode": "Car",
+    "mins": 5,
+    "line": "Breakfast included; check out 8:30am",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Cardiff: Boxing Day & Bute Park lights",
+   "city": "Cardiff",
+   "cur": "GBP",
+   "fareCap": false,
+   "stay": "cardiff",
+   "summary": "Boxing Day shopping in the arcades and St David's, lunch, a rest at the Airbnb, Cardiff Castle at sunset, the Christmas at Bute Park light trail, and the group dinner.",
+   "solat": "Subuh ~6:10am · Zohor ~12:13pm · Asar ~1:52pm · Maghrib ~4:09pm · Isyak ~6:06pm. Zohor + Asar jamak ta'khir at the Airbnb (or Dar Ul-Isra); Maghrib + Isyak at the Airbnb after dinner.",
+   "extras": [
+    {
+     "label": "Evening parking",
+     "cost": 1
+    }
+   ],
+   "stops": [
+    {
+     "id": "d6-arcades",
+     "time": "9:10am",
+     "name": "Castle & Morgan Arcades",
+     "cat": "shop",
+     "lat": 51.4806,
+     "lng": -3.1809,
+     "cost": 0,
+     "wiki": "Castle Arcade",
+     "tip": "Victorian glass roofs and Christmas decorations before the crowds. 15 mins.",
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d6-shopping",
+     "time": "9:30am",
+     "name": "Boxing Day shopping: St David's",
+     "cat": "shop",
+     "lat": 51.48083,
+     "lng": -3.17556,
+     "cost": 2,
+     "costNote": "parking",
+     "wiki": "St David's, Cardiff",
+     "tip": "Opens 9:30am. LEGO Store inside; meet at the LEGO Cardiff statue.",
+     "next": {
+      "mode": "Walk",
+      "mins": 2,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d6-nandos",
+     "time": "12:15pm",
+     "name": "Lunch: Nando's Old Brewery Quarter",
+     "cat": "food",
+     "lat": 51.4787,
+     "lng": -3.177,
+     "cost": 14,
+     "costNote": "about £70 for 5",
+     "tip": "Listed halal-friendly: ask which items are halal. Backup: Chopstix in St David's.",
+     "next": {
+      "mode": "Car",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d6-rest",
+     "time": "1:30pm",
+     "name": "Rest at the Airbnb",
+     "cat": "hotel",
+     "stay": "cardiff",
+     "tip": "Kids nap to ~3:00pm. Zohor + Asar from ~1:52pm.",
+     "next": {
+      "mode": "Car",
+      "mins": 12,
+      "line": "Park near the castle",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d6-castle",
+     "time": "3:55pm",
+     "name": "Cardiff Castle walls & Animal Wall",
+     "cat": "sight",
+     "lat": 51.4823,
+     "lng": -3.1812,
+     "cost": 1,
+     "costNote": "parking",
+     "wiki": "Cardiff Castle",
+     "tip": "Outside only (closed today). Sunset ~4:09pm. 15 mins.",
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d6-bute",
+     "time": "4:15pm",
+     "name": "Christmas at Bute Park light trail",
+     "cat": "park",
+     "lat": 51.4826,
+     "lng": -3.186,
+     "cost": 24,
+     "costNote": "adult, peak date",
+     "wiki": "Bute Park",
+     "tip": "~1 mile, ~60 mins, then 15 mins in the Christmas Village (check halal per stall).",
+     "book": {
+      "need": "required",
+      "note": "4:15pm slot for 3 adults + 2 children; check it runs on Boxing Day.",
+      "link": "https://www.christmasatbutepark.com/"
+     },
+     "next": {
+      "mode": "Car",
+      "mins": 12,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d6-dinner",
+     "time": "6:30pm",
+     "name": "Group dinner (venue TBC)",
+     "cat": "food",
+     "lat": 51.49,
+     "lng": -3.169,
+     "cost": 20,
+     "costNote": "if pay-your-own",
+     "flexible": "6:30pm (TBC)",
+     "area": "City Road, Cardiff",
+     "tip": "Cardiff Bay or City Road, per the groom's family. City Road halal: Saray, Shaam Nights, Deli Fuego. Get the nikah outfits and bag ready tonight.",
+     "next": {
+      "mode": "Car",
+      "mins": 10,
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Car",
+    "mins": 10,
+    "line": "Early, to beat the car-park queue: St David's car park, Bridge St",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Cardiff: Nikah & Jamuan",
+   "city": "Cardiff",
+   "cur": "GBP",
+   "fareCap": false,
+   "stay": "cardiff",
+   "summary": "Nikah at Dar Ul-Isra 10:00–11:30am, lunch on City Road, rest and pack, an optional sunset at Penarth Pier, then the jamuan at Cathays Community Centre from 5:00pm.",
+   "solat": "Subuh ~6:10am · Zohor ~12:14pm · Asar ~1:53pm · Maghrib ~4:10pm · Isyak ~6:07pm. Zohor + Asar jamak ta'khir at the Airbnb; Maghrib + Isyak at the Airbnb after the jamuan.",
+   "stops": [
+    {
+     "id": "d7-nikah",
+     "time": "10:00am",
+     "name": "Nikah: Dar Ul-Isra",
+     "cat": "mosque",
+     "lat": 51.4923,
+     "lng": -3.1757,
+     "cost": 0,
+     "costNote": "sadaqah optional",
+     "area": "Cathays, Cardiff",
+     "tip": "21–23 Wyeverne Rd, CF24 4BG. 10:00–11:30am. Arrive 9:45am; men's and women's halls; meet by the entrance after for photos.",
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d7-lunch",
+     "time": "11:50am",
+     "name": "Lunch on City Road: Saray or Shaam Nights",
+     "cat": "food",
+     "lat": 51.49,
+     "lng": -3.168,
+     "cost": 14,
+     "costNote": "about £70 for 5",
+     "area": "City Road, Cardiff",
+     "tip": "Only if lunch isn't served after the nikah. Both halal (ask to confirm).",
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d7-rest",
+     "time": "12:45pm",
+     "name": "Rest & pack at the Airbnb",
+     "cat": "hotel",
+     "stay": "cardiff",
+     "tip": "Kids nap; Zohor + Asar; pack for tomorrow's 10:00am check-out; change into jamuan outfits.",
+     "next": {
+      "mode": "Car",
+      "mins": 20,
+      "line": "To Penarth Esplanade",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d7-penarth",
+     "time": "3:35pm",
+     "name": "Penarth Pier at sunset",
+     "cat": "view",
+     "lat": 51.43509,
+     "lng": -3.16651,
+     "cost": 0.5,
+     "costNote": "parking",
+     "optional": true,
+     "wiki": "Penarth Pier",
+     "area": "Penarth",
+     "tip": "Sunset ~4:10pm; family photos in wedding outfits. Skip if raining, gusts over ~10 m/s or tired kids.",
+     "skip": {
+      "mode": "Car",
+      "mins": 5,
+      "line": "Rest at the Airbnb and leave at 4:40pm",
+      "cost": 0
+     },
+     "next": {
+      "mode": "Car",
+      "mins": 20,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d7-jamuan",
+     "time": "5:00pm",
+     "name": "Jamuan: Cathays Community Centre",
+     "cat": "food",
+     "lat": 51.493,
+     "lng": -3.1795,
+     "cost": 0,
+     "area": "Cathays, Cardiff",
+     "costNote": "hosted",
+     "tip": "36–38 Cathays Terrace, CF24 4HX. 5:00–10:00pm, halal catering. Sit near an exit; family leaves ~8:30pm for bedtime. Check parking signs (residents' bays).",
+     "next": {
+      "mode": "Car",
+      "mins": 5,
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Car",
+    "mins": 5,
+    "line": "Family photo in wedding outfits outside first (~9:05am); leave 9:30am, drop everyone at the entrance",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Pen y Fan → Hay → Ludlow → Chester → Manchester",
+   "city": "Manchester",
+   "cur": "GBP",
+   "fareCap": false,
+   "start": "cardiff",
+   "stay": "manchester",
+   "summary": "Scenic drive north (bank holiday): Pen y Fan, Hay-on-Wye, Ludlow, Craven Arms masjid, Chester at dusk with dinner, then drop the family at the hotel and return the car at Manchester Airport by 8:00pm.",
+   "solat": "Subuh ~6:14am (Cardiff) · Zohor ~12:14pm · Asar ~1:48pm · Maghrib ~4:00pm (Chester) · Isyak ~6:00pm (Manchester). Zohor + Asar jamak ta'khir at Craven Arms Islamic Centre; Maghrib + Isyak at the hotel.",
+   "end": "Bad weather (A470 icy or gusts over ~15 m/s): M4 → M50 → A49 via Hereford to Ludlow (drops Pen y Fan and Hay), or all motorway to Chester (~3 h).",
+   "stops": [
+    {
+     "id": "d8-penyfan",
+     "time": "9:40am",
+     "name": "Pen y Fan: Pont ar Daf",
+     "cat": "view",
+     "lat": 51.8765,
+     "lng": -3.4714,
+     "cost": 1.5,
+     "costNote": "parking",
+     "wiki": "Pen y Fan",
+     "area": "Brecon Beacons",
+     "tip": "Walk ~10 mins up to the stream footbridge for Corn Du + Pen y Fan. No summit hike. ~440 m up: colder, windier, ice risk. Toilets in the car park.",
+     "next": {
+      "mode": "Car",
+      "mins": 45,
+      "line": "Via Brecon, A470 / A438",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-hay",
+     "time": "11:00am",
+     "name": "Hay-on-Wye: castle & honesty bookshelves",
+     "cat": "sight",
+     "lat": 52.0738,
+     "lng": -3.1258,
+     "cost": 3,
+     "costNote": "parking + drinks",
+     "wiki": "Hay-on-Wye",
+     "area": "Hay-on-Wye",
+     "tip": "Hay Castle, outdoor honesty bookshelves, Richard Booth's Bookshop. Packed lunch (no halal found in Hay). 45 mins + lunch.",
+     "next": {
+      "mode": "Car",
+      "mins": 60,
+      "line": "Via Kington / Leominster (kids nap)",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-ludlow",
+     "time": "1:20pm",
+     "name": "Ludlow Castle from Dinham Bridge",
+     "cat": "sight",
+     "lat": 52.366,
+     "lng": -2.7255,
+     "cost": 0.5,
+     "wiki": "Ludlow Castle",
+     "area": "Ludlow",
+     "tip": "The classic view across the River Teme, then Castle Square. 40 mins. Make it a drive-by if behind.",
+     "next": {
+      "mode": "Car",
+      "mins": 15,
+      "line": "A49 north",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-masjid",
+     "time": "2:15pm",
+     "name": "Zohor + Asar: Craven Arms Islamic Centre",
+     "cat": "mosque",
+     "lat": 52.4398,
+     "lng": -2.835,
+     "cost": 0,
+     "area": "Craven Arms",
+     "tip": "Noor House, Newton St, SY7 9PQ. Men + women. Call ahead to check it's open. 20 mins.",
+     "next": {
+      "mode": "Car",
+      "mins": 85,
+      "line": "A49 / A5 / A483 via Shrewsbury and Wrexham",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-eastgate",
+     "time": "4:00pm",
+     "name": "Chester: Eastgate Clock at dusk",
+     "cat": "sight",
+     "lat": 53.19088,
+     "lng": -2.88882,
+     "cost": 1,
+     "costNote": "parking",
+     "wiki": "Eastgate, Chester",
+     "area": "Chester",
+     "tip": "From the city-walls walkway, then the Rows' Christmas lights. Park at Frodsham St car park. 40 mins.",
+     "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-meze",
+     "time": "4:40pm",
+     "name": "Early dinner: Meze Chester",
+     "cat": "food",
+     "lat": 53.1925,
+     "lng": -2.888,
+     "cost": 16,
+     "costNote": "about £80 for 5",
+     "area": "Chester",
+     "tip": "45–47 Frodsham St. Turkish, fully halal (alcohol served). Leave by 5:30pm. Backups: Istanbul BBQ, Five Guys.",
+     "next": {
+      "mode": "Car",
+      "mins": 60,
+      "line": "M56 / M60 into the city centre",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-hotel",
+     "time": "6:30pm",
+     "name": "Drop-off & check in: Residence Inn Piccadilly",
+     "cat": "hotel",
+     "stay": "manchester",
+     "tip": "Everyone and all bags out at the door (hazards on). Collect the couriered bags at the desk. The driver then returns the car.",
+     "next": {
+      "mode": "Car",
+      "mins": 30,
+      "line": "Driver only; refuel to the pickup level near M22 5WH first",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d8-alamo",
+     "time": "7:25pm",
+     "name": "Return the car: Alamo, Manchester Airport",
+     "cat": "transport",
+     "lat": 53.36,
+     "lng": -2.272,
+     "cost": 7,
+     "costNote": "fuel, shared",
+     "tip": "Due 8:00pm. Photos of the car, fuel gauge and mileage. If it's after ~7:35pm, skip refuelling and pay the charge.",
+     "next": {
+      "mode": "Train",
+      "mins": 27,
+      "line": "Driver back: train to Piccadilly + 7-min walk",
+      "cost": 1.5,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Car",
+    "mins": 55,
+    "line": "Check out ~8:40am (latest 10:00am); A470 north through Merthyr",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Manchester: Old Trafford & Christmas market",
+   "city": "Manchester",
+   "cur": "GBP",
+   "fareCap": false,
+   "stay": "manchester",
+   "summary": "Tram to Old Trafford for the museum, Red Planet VR and stadium tour, lunch at Piccadilly, laundry and a nap, Albert Square Christmas market and dinner in the Northern Quarter. Early night for the 07:14 train.",
+   "solat": "Subuh ~6:15am · Zohor ~12:11pm · Asar ~1:41pm · Maghrib ~3:56pm · Isyak ~6:00pm. Zohor + Asar jamak ta'khir at the hotel; Maghrib + Isyak jamak taqdim at the hotel ~4:00pm.",
+   "stops": [
+    {
+     "id": "d9-oldtrafford",
+     "time": "10:30am",
+     "name": "Old Trafford: museum, VR & stadium tour",
+     "cat": "sight",
+     "lat": 53.46306,
+     "lng": -2.29139,
+     "cost": 0,
+     "costNote": "prepaid, £147 for 5",
+     "wiki": "Old Trafford",
+     "area": "Old Trafford",
+     "tip": "Check in at the Sir Alex Ferguson Stand with the lead booker's email. VR 10:30am (not for under 8s), museum, tour from Level 1 at 11:30am (be early). Statues and Megastore after.",
+     "next": {
+      "mode": "Tram",
+      "mins": 30,
+      "line": "Back to Piccadilly",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d9-lunch",
+     "time": "1:45pm",
+     "name": "Lunch: Chopstix, Piccadilly",
+     "cat": "food",
+     "lat": 53.4785,
+     "lng": -2.2318,
+     "cost": 9,
+     "costNote": "about £45 for 5",
+     "tip": "Halal chicken and beef. Backup: Rice.",
+     "next": {
+      "mode": "Walk",
+      "mins": 9,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d9-hotel",
+     "time": "2:25pm",
+     "name": "Hotel: laundry, nap & solat",
+     "cat": "hotel",
+     "stay": "manchester",
+     "cost": 1.5,
+     "costNote": "laundry",
+     "tip": "Last wash before London. Kids nap to ~4:00pm. Maghrib + Isyak jamak taqdim at 4:00pm.",
+     "next": {
+      "mode": "Tram",
+      "mins": 15,
+      "line": "Walk to Piccadilly Gardens, tram 2 stops to St Peter's Square",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d9-market",
+     "time": "4:50pm",
+     "name": "Albert Square Christmas Market",
+     "cat": "shop",
+     "lat": 53.4794,
+     "lng": -2.2451,
+     "cost": 3,
+     "costNote": "drinks",
+     "wiki": "Albert Square, Manchester",
+     "tip": "Open to 3 Jan, ~10am–9pm. Ask about halal at each stall. Cathedral Gardens (family area) is 12 mins north.",
+     "next": {
+      "mode": "Tram",
+      "mins": 10,
+      "line": "St Peter's Square → Shudehill + walk 4 mins",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d9-dinner",
+     "time": "6:00pm",
+     "name": "Dinner: Yard & Coop",
+     "cat": "food",
+     "lat": 53.4846,
+     "lng": -2.2365,
+     "cost": 15,
+     "costNote": "about £75 for 5",
+     "area": "Northern Quarter, Manchester",
+     "tip": "37 Edge St. Halal chicken (alcohol served). Backup: Etci Mehmet, 32 Bridge St (fully halal).",
+     "next": {
+      "mode": "Walk",
+      "mins": 12,
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Tram",
+    "mins": 40,
+    "line": "Walk 9 mins to Piccadilly tram stop, Altrincham line to Old Trafford (not Trafford Bar), walk 10 mins",
+    "cost": 5
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Manchester → London: Guards, Winter Wonderland, tea bus",
+   "city": "London",
+   "cur": "GBP",
+   "fareCap": true,
+   "start": "manchester",
+   "stay": "victoria",
+   "summary": "Avanti 07:14 to Euston, bags to Park Plaza (one adult collects the stored bags from Leman Locke), Changing of the Guard, Winter Wonderland, Jellycat at Selfridges, the Paddington Afternoon Tea Bus and bus 26 home.",
+   "solat": "Subuh ~6:15am (Manchester) · Zohor ~12:05pm · Asar ~1:40pm · Maghrib ~4:00pm · Isyak ~5:50pm (London). Zohor + Asar jamak taqdim at the hotel; Maghrib + Isyak jamak ta'khir at the hotel. London Central Mosque is ~10 mins by taxi from Marble Arch.",
+   "stops": [
+    {
+     "id": "d10-picc",
+     "time": "7:05am",
+     "name": "Manchester Piccadilly: Avanti to London",
+     "cat": "transport",
+     "lat": 53.477,
+     "lng": -2.23,
+     "cost": 0,
+     "wiki": "Manchester Piccadilly station",
+     "tip": "Coach F. Advance tickets are for the 07:14 only. Breakfast on board.",
+     "next": {
+      "mode": "Train",
+      "mins": 142,
+      "line": "Avanti West Coast 07:14 → London Euston 09:36",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d10-euston",
+     "time": "9:36am",
+     "name": "London Euston",
+     "cat": "transport",
+     "lat": 51.52849,
+     "lng": -0.13702,
+     "cost": 0,
+     "wiki": "Euston railway station",
+     "tip": "Split up: family + bags by taxi to Park Plaza; one adult takes the Circle/H&C line to Aldgate for the stored bags, then a cab.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 30,
+      "cost": 6
+     }
+    },
+    {
+     "id": "d10-bagdrop",
+     "time": "10:10am",
+     "name": "Bag drop: Park Plaza Victoria",
+     "cat": "hotel",
+     "stay": "victoria",
+     "cost": 7,
+     "costNote": "bag-collection cab, shared",
+     "tip": "Check-in from 3pm. Update the guest count; ask for an early room.",
+     "next": {
+      "mode": "Walk",
+      "mins": 15,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d10-guard",
+     "time": "11:00am",
+     "name": "Changing of the Guard",
+     "cat": "sight",
+     "lat": 51.50185,
+     "lng": -0.14065,
+     "cost": 0,
+     "wiki": "Buckingham Palace",
+     "tip": "Stand on the Victoria Memorial steps. ~45 mins. Check the schedule the evening before. Hold hands: crowds and pickpockets.",
+     "next": {
+      "mode": "Walk",
+      "mins": 15,
+      "line": "Back to the hotel",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d10-noon",
+     "time": "12:05pm",
+     "name": "Hotel: Zohor + Asar",
+     "cat": "hotel",
+     "stay": "victoria",
+     "tip": "Kids rest 15 mins.",
+     "next": {
+      "mode": "Bus",
+      "mins": 10,
+      "line": "Bus 38 to Hyde Park Corner",
+      "cost": 1.75,
+      "capped": true
+     }
+    },
+    {
+     "id": "d10-ww",
+     "time": "1:00pm",
+     "name": "Hyde Park Winter Wonderland",
+     "cat": "park",
+     "lat": 51.50782,
+     "lng": -0.1578,
+     "cost": 33,
+     "costNote": "entry ~£10, lunch ~£15, rides",
+     "wiki": "Hyde Park Winter Wonderland",
+     "tip": "Lunch first: halal-listed stalls in Market Square (e.g. Fuego 1987). Hot chocolate at Love Churros. Leave by the Red Gate at 3:00pm.",
+     "book": {
+      "need": "required",
+      "note": "Entry for 30 Dec, 1pm arrival hour.",
+      "link": "https://hydeparkwinterwonderland.com/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 15,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d10-selfridges",
+     "time": "3:30pm",
+     "name": "Jellycat Fish & Chips, Selfridges",
+     "cat": "shop",
+     "lat": 51.51418,
+     "lng": -0.15263,
+     "cost": 14,
+     "costNote": "plush + hot chocolate",
+     "wiki": "Selfridges flagship store",
+     "tip": "4th floor. Then teddy-bear hot chocolate at Feya, Marble Arch. Leave at 4:45pm.",
+     "book": {
+      "need": "required",
+      "note": "~3:30pm slot (opens ~7 days ahead)."
+     },
+     "next": {
+      "mode": "Tube",
+      "mins": 20,
+      "line": "Central line to Oxford Circus, Bakerloo to Charing Cross",
+      "cost": 3,
+      "capped": true
+     }
+    },
+    {
+     "id": "d10-teabus",
+     "time": "5:30pm",
+     "name": "Paddington Afternoon Tea Bus",
+     "cat": "food",
+     "lat": 51.507,
+     "lng": -0.125,
+     "cost": 65,
+     "tip": "Dinner. Starts at 8 Northumberland Ave: be at the gate by 5:15pm (toilets at Charing Cross; none on the bus). ~1h45 past Big Ben and Buckingham Palace. Confirm the halal/vegetarian sandwiches.",
+     "book": {
+      "need": "required",
+      "note": "5:30pm; ask for halal/vegetarian sandwiches."
+     },
+     "next": {
+      "mode": "Bus",
+      "mins": 25,
+      "line": "Walk to Trafalgar Square, bus 26 down Whitehall (top deck)",
+      "cost": 1.75,
+      "capped": true,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Taxi",
+    "mins": 5,
+    "line": "With all bags (grab-and-go breakfast from the hotel)",
+    "cost": 2
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "title": "London: Pixar, museums & New Year fireworks",
+   "city": "London",
+   "cur": "GBP",
+   "fareCap": true,
+   "stay": "victoria",
+   "summary": "Mundo Pixar and the Designer Outlet at Wembley, London Central Mosque, the Science Museum Pokémon trail and the Natural History Museum, a nap, dinner and skating at Battersea, then the fireworks from Parliament Hill.",
+   "solat": "Subuh ~6:00am · Zohor ~12:05pm · Asar ~1:45pm · Maghrib ~4:00pm · Isyak ~5:55pm. Zohor + Asar at London Central Mosque ~1:30pm; Maghrib + Isyak jamak ta'khir at the hotel.",
+   "end": "Heavy rain or wind (~10 m/s or more): skip the Heath; stay at Battersea for Glide's late session or watch BBC One at the hotel. Kids sleep ~1:45am.",
+   "extras": [
+    {
+     "label": "Midnight kit (hand warmers etc.)",
+     "cost": 3
+    },
+    {
+     "label": "Breakfast, if not in the rate",
+     "cost": 8
+    }
+   ],
+   "stops": [
+    {
+     "id": "d11-pixar",
+     "time": "10:00am",
+     "name": "Mundo Pixar Experience",
+     "cat": "museum",
+     "lat": 51.559,
+     "lng": -0.2825,
+     "cost": 29,
+     "area": "Wembley Park",
+     "tip": "~60–75 mins, 14 Pixar worlds. Cashless.",
+     "book": {
+      "need": "required",
+      "note": "10:00am timed slot for 5."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d11-ldo",
+     "time": "11:15am",
+     "name": "London Designer Outlet + lunch",
+     "cat": "shop",
+     "lat": 51.5566,
+     "lng": -0.28514,
+     "cost": 12,
+     "costNote": "lunch",
+     "wiki": "London Designer Outlet",
+     "area": "Wembley Park",
+     "tip": "Lunch ~12:10pm: Nando's, Tandoori Fusion or Las Iguanas (ask about halal). Check NYE hours. Drop shopping first if behind.",
+     "next": {
+      "mode": "Tube",
+      "mins": 27,
+      "line": "Jubilee line to Baker Street + walk 12 mins",
+      "cost": 3,
+      "capped": true
+     }
+    },
+    {
+     "id": "d11-mosque",
+     "time": "1:30pm",
+     "name": "Zohor + Asar: London Central Mosque",
+     "cat": "mosque",
+     "lat": 51.52917,
+     "lng": -0.16528,
+     "cost": 0,
+     "wiki": "London Central Mosque",
+     "tip": "146 Park Rd, NW8 7RG. Men's and women's areas.",
+     "next": {
+      "mode": "Tube",
+      "mins": 20,
+      "line": "Circle line to South Kensington",
+      "cost": 3,
+      "capped": true
+     }
+    },
+    {
+     "id": "d11-science",
+     "time": "2:30pm",
+     "name": "Science Museum: Pokémon Space Trail",
+     "cat": "museum",
+     "lat": 51.4975,
+     "lng": -0.17472,
+     "cost": 0,
+     "costNote": "free; Pikachu plush ~£25 optional",
+     "wiki": "Science Museum, London",
+     "tip": "9 stops, ends 3 Jan. Pokémon x ESA shop needs a free timed ticket.",
+     "book": {
+      "need": "recommended",
+      "note": "Free timed shop ticket (released on Fridays, sells out fast)."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d11-nhm",
+     "time": "3:40pm",
+     "name": "Natural History Museum",
+     "cat": "museum",
+     "lat": 51.49611,
+     "lng": -0.17639,
+     "cost": 0,
+     "wiki": "Natural History Museum, London",
+     "tip": "Hintze Hall blue whale, Dinosaurs gallery. Last entry 5:30pm.",
+     "next": {
+      "mode": "Tube",
+      "mins": 20,
+      "line": "District/Circle line to Victoria + walk 8 mins",
+      "cost": 3,
+      "capped": true
+     }
+    },
+    {
+     "id": "d11-nap",
+     "time": "4:50pm",
+     "name": "Hotel: rest, nap & solat",
+     "cat": "hotel",
+     "stay": "victoria",
+     "tip": "Maghrib + Isyak ~5:55pm. Kids nap ~6:10–7:15pm. All the layers on.",
+     "next": {
+      "mode": "Train",
+      "mins": 15,
+      "line": "Southern train Victoria → Battersea Park (1 stop) + walk 8 mins",
+      "cost": 2
+     }
+    },
+    {
+     "id": "d11-solis",
+     "time": "7:45pm",
+     "name": "Dinner: Solís, Battersea Power Station",
+     "cat": "food",
+     "lat": 51.48167,
+     "lng": -0.14472,
+     "cost": 20,
+     "wiki": "Battersea Power Station",
+     "tip": "Ask for the halal menu (partly halal; alcohol served). Halal backup: Le Bab, same site.",
+     "book": {
+      "need": "required",
+      "note": "Table for 5 at 7:45pm; ask for the halal menu."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d11-glide",
+     "time": "9:00pm",
+     "name": "Glide ice skating",
+     "cat": "park",
+     "lat": 51.481,
+     "lng": -0.144,
+     "cost": 19,
+     "area": "Battersea",
+     "tip": "45 mins, skates included. Toilets and hot drinks before leaving at ~10:05pm.",
+     "book": {
+      "need": "required",
+      "note": "9:00pm session for 5."
+     },
+     "next": {
+      "mode": "Tube",
+      "mins": 65,
+      "line": "Northern line north to Belsize Park (follow TfL Go), walk 25 mins up the Heath",
+      "cost": 3
+     }
+    },
+    {
+     "id": "d11-hill",
+     "time": "11:20pm",
+     "name": "New Year fireworks from Parliament Hill",
+     "cat": "view",
+     "lat": 51.55972,
+     "lng": -0.15972,
+     "cost": 0,
+     "wiki": "Parliament Hill, London",
+     "tip": "South-facing slope; the London Eye fireworks are ~6 km away. Torch, hold hands, agree a meeting point. Check it isn't closed like Primrose Hill.",
+     "next": {
+      "mode": "Tube",
+      "mins": 70,
+      "line": "Walk to Belsize Park, Northern line to Warren St, Victoria line to Victoria (Tube runs all night)",
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Tube",
+    "mins": 35,
+    "line": "Victoria line to Green Park, Jubilee line to Wembley Park; Wembley arch photo on Olympic Way",
+    "cost": 3,
+    "capped": true
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "title": "London → Eurostar to Paris",
+   "city": "London",
+   "cur": "GBP",
+   "fareCap": true,
+   "start": "victoria",
+   "stay": "auteuil",
+   "summary": "London Transport Museum, the LEGO Store and lunch in Covent Garden, the New Year's Day Parade on Pall Mall, then St Pancras and the 17:31 Eurostar to Paris (halal meals on board).",
+   "solat": "London: Zohor ~12:10pm · Asar ~1:50pm · Maghrib ~4:05pm. No Jumaat (musafir). Zohor + Asar jamak ta'khir at Park Plaza ~3:00pm; Maghrib + Isyak at the Paris hotel (Paris Isyak from ~6:45pm).",
+   "extras": [
+    {
+     "label": "Breakfast, if not in the rate",
+     "cost": 8
+    }
+   ],
+   "stops": [
+    {
+     "id": "d12-ltm",
+     "time": "10:15am",
+     "name": "London Transport Museum",
+     "cat": "museum",
+     "lat": 51.51194,
+     "lng": -0.12167,
+     "cost": 27,
+     "costNote": "adults; under-18s free",
+     "wiki": "London Transport Museum",
+     "tip": "~75 mins: buses and Tube trains to climb into, simulators, All Aboard play zone.",
+     "book": {
+      "need": "required",
+      "note": "Adult tickets for 10:15am; confirm 1 Jan opening.",
+      "link": "https://www.ltmuseum.co.uk/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 6,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d12-lego",
+     "time": "11:30am",
+     "name": "LEGO Store Leicester Square",
+     "cat": "shop",
+     "lat": 51.5103,
+     "lng": -0.13,
+     "cost": 0,
+     "tip": "~30 mins: Big Ben, Tube and bus models; Mosaic Maker portrait.",
+     "next": {
+      "mode": "Walk",
+      "mins": 6,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d12-lunch",
+     "time": "12:05pm",
+     "name": "Lunch: Shake Shack Covent Garden",
+     "cat": "food",
+     "lat": 51.5121,
+     "lng": -0.1229,
+     "cost": 16,
+     "costNote": "lunch + dessert",
+     "tip": "Chicken only is halal (ask). Dessert: Badiani or Santa Nata. Check 1 Jan hours.",
+     "next": {
+      "mode": "Walk",
+      "mins": 12,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d12-parade",
+     "time": "1:15pm",
+     "name": "New Year's Day Parade, Pall Mall",
+     "cat": "sight",
+     "lat": 51.50676,
+     "lng": -0.13216,
+     "cost": 2,
+     "costNote": "snacks",
+     "wiki": "Waterloo Place",
+     "tip": "Stand by Waterloo Place (Duke of York column); meeting point the column steps. Leave by 2:15pm, even if it's still going.",
+     "next": {
+      "mode": "Tube",
+      "mins": 20,
+      "line": "Walk to Green Park, Victoria line 1 stop + walk 8 mins",
+      "cost": 3,
+      "capped": true
+     }
+    },
+    {
+     "id": "d12-bags",
+     "time": "2:50pm",
+     "name": "Collect bags; Zohor + Asar at Park Plaza",
+     "cat": "hotel",
+     "stay": "victoria",
+     "tip": "Ask for a quiet corner. Finish before Maghrib ~4:05pm.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 30,
+      "line": "Uber XL / black cab via Park Lane & Marylebone Rd (parade roads closed)",
+      "cost": 8
+     }
+    },
+    {
+     "id": "d12-stpancras",
+     "time": "3:55pm",
+     "name": "St Pancras: Eurostar check-in",
+     "cat": "transport",
+     "lat": 51.53,
+     "lng": -0.12528,
+     "cost": 0,
+     "wiki": "St Pancras railway station",
+     "tip": "Gate closes 5:01pm. EU Entry/Exit System registration (passport, photo, fingerprints); kids use the staffed desks. Photo: The Meeting Place statue.",
+     "next": {
+      "mode": "Train",
+      "mins": 148,
+      "line": "Eurostar 9044 to Paris Gare du Nord (Eurostar Plus, halal meals pre-ordered). Clocks +1h",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d12-gdn",
+     "time": "8:59pm",
+     "name": "Gare du Nord (Paris time)",
+     "cat": "transport",
+     "lat": 48.88111,
+     "lng": 2.35528,
+     "cost": 0,
+     "cur": "EUR",
+     "wiki": "Gare du Nord",
+     "area": "Paris",
+     "tip": "Border done in London: walk straight out. G7 taxi van (pre-book) or the official rank; ignore anyone offering rides.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 35,
+      "line": "Taxi van; optional detour past Trocadéro for the 10pm sparkle",
+      "cost": 14,
+      "cur": "EUR"
+     }
+    },
+    {
+     "id": "d12-hotel",
+     "time": "9:50pm",
+     "name": "Check in: Auteuil Tour Eiffel",
+     "cat": "hotel",
+     "stay": "auteuil",
+     "cur": "EUR",
+     "tip": "Card used for the booking + photo ID; €100 deposit; confirm breakfast and the 2 children. Maghrib + Isyak, then bed ~10:30pm."
+    }
+   ],
+   "from": {
+    "mode": "Tube",
+    "mins": 20,
+    "line": "Check out 9:40am, bags with the concierge; Victoria line to Green Park, Piccadilly line to Covent Garden",
+    "cost": 3,
+    "capped": true
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "title": "Paris: Eiffel Tower, Seine & Champs-Élysées",
+   "city": "Paris",
+   "cur": "EUR",
+   "fareCap": false,
+   "stay": "auteuil",
+   "summary": "Eiffel Tower summit at opening, Champ de Mars, lunch, a Seine cruise, a rest, the Louvre (can cut), the Pokémon exhibition, dinner off the Champs-Élysées, the Arc de Triomphe and the 8pm sparkle from Trocadéro.",
+   "solat": "Subuh ~6:55am · Zohor ~12:57pm · Asar ~2:50pm · Maghrib ~5:07pm · Isyak ~6:47pm. Zohor + Asar jamak ta'khir at the hotel ~2:55pm; Maghrib + Isyak at the hotel ~8:30pm. Grande Mosquée de Paris is ~25 mins by taxi from the Louvre.",
+   "extras": [
+    {
+     "label": "Snacks",
+     "cost": 4
+    }
+   ],
+   "stops": [
+    {
+     "id": "d13-eiffel",
+     "time": "9:10am",
+     "name": "Eiffel Tower summit",
+     "cat": "view",
+     "lat": 48.85822,
+     "lng": 2.2945,
+     "cost": 36.7,
+     "costNote": "adult summit lift",
+     "wiki": "Eiffel Tower",
+     "tip": "Security, then the on-site ticket office if you have no e-tickets. 2nd floor, then the summit lift; glass floor on the 1st floor. ~2h15. 2nd-floor fallback ~€86 for 5.",
+     "book": {
+      "need": "required",
+      "note": "Summit e-tickets were sold out: check toureiffel.paris from ~6:30am for a 9:30am slot, else buy on site.",
+      "link": "https://www.toureiffel.paris/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d13-champ",
+     "time": "11:50am",
+     "name": "Champ de Mars photo",
+     "cat": "view",
+     "lat": 48.85611,
+     "lng": 2.29833,
+     "cost": 0,
+     "wiki": "Champ de Mars",
+     "tip": "The full-tower shot from the central path. 10 mins.",
+     "next": {
+      "mode": "Walk",
+      "mins": 8,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d13-lunch",
+     "time": "12:05pm",
+     "name": "Lunch: New Jawad",
+     "cat": "food",
+     "lat": 48.8597,
+     "lng": 2.3016,
+     "cost": 20,
+     "costNote": "about €100 for 5",
+     "tip": "12 Avenue Rapp. All food halal-certified (alcohol served). Backup: Snack&Rush, 4 Rue Desaix (takeaway).",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d13-cruise",
+     "time": "1:30pm",
+     "name": "Seine cruise: Bateaux Parisiens",
+     "cat": "view",
+     "lat": 48.86,
+     "lng": 2.293,
+     "cost": 18,
+     "wiki": "Seine",
+     "tip": "Pontoon 3 at the foot of the tower. 1 hr, heated glass deck, toilets on board.",
+     "book": {
+      "need": "recommended",
+      "note": "E-tickets are cheaper than on site.",
+      "link": "https://www.bateauxparisiens.com/"
+     },
+     "next": {
+      "mode": "RER",
+      "mins": 20,
+      "line": "RER C Champ de Mars → Av. du Président Kennedy + walk",
+      "cost": 2.5
+     }
+    },
+    {
+     "id": "d13-rest",
+     "time": "2:55pm",
+     "name": "Hotel: Zohor + Asar and a short rest",
+     "cat": "hotel",
+     "stay": "auteuil",
+     "tip": "25-min rest, snack, water.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 25,
+      "line": "G7 taxi van (or RER C to Musée d'Orsay + walk over the footbridge)",
+      "cost": 5
+     }
+    },
+    {
+     "id": "d13-louvre",
+     "time": "4:00pm",
+     "name": "Louvre highlights",
+     "cat": "museum",
+     "lat": 48.8611,
+     "lng": 2.3358,
+     "cost": 32,
+     "costNote": "adult non-EU rate; under-18s free",
+     "flexible": "4:00pm, 60 mins (cut first if tired)",
+     "wiki": "Louvre",
+     "tip": "Denon wing only: Winged Victory → Mona Lisa → Venus de Milo. Exit via the Carrousel for the lit Pyramid at dusk.",
+     "book": {
+      "need": "required",
+      "note": "4:00pm timed slot for 5 (kids need a free slot too).",
+      "link": "https://www.louvre.fr/"
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 8,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d13-pokemon",
+     "time": "5:15pm",
+     "name": "Pokémon exhibition, Musée en Herbe",
+     "cat": "museum",
+     "lat": 48.86015,
+     "lng": 2.34195,
+     "cost": 8,
+     "wiki": "Musée en Herbe",
+     "tip": "23 Rue de l'Arbre-Sec. 45–60 mins, child-height trail. Then the Samaritaine Christmas windows next door.",
+     "book": {
+      "need": "recommended",
+      "note": "Check it's still on 2 Jan and book 5:15pm."
+     },
+     "next": {
+      "mode": "Metro",
+      "mins": 15,
+      "line": "Line 1 Louvre-Rivoli → Franklin D. Roosevelt",
+      "cost": 2.5
+     }
+    },
+    {
+     "id": "d13-dinner",
+     "time": "6:30pm",
+     "name": "Dinner: Elysées Ottoman",
+     "cat": "food",
+     "lat": 48.871,
+     "lng": 2.3075,
+     "cost": 22,
+     "costNote": "about €110 for 5",
+     "tip": "70 Rue de Ponthieu. Turkish, fully halal, no alcohol. Backup: Les Têtes Brûlées.",
+     "book": {
+      "need": "recommended",
+      "note": "Table for 5."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 12,
+      "line": "Up the Champs-Élysées lights",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d13-arc",
+     "time": "7:30pm",
+     "name": "Arc de Triomphe & Champs-Élysées lights",
+     "cat": "sight",
+     "lat": 48.87378,
+     "lng": 2.29503,
+     "cost": 0,
+     "wiki": "Arc de Triomphe",
+     "tip": "Photo from the central island at a crossing. Never cross the roundabout on foot.",
+     "next": {
+      "mode": "Metro",
+      "mins": 6,
+      "line": "Line 6 Charles de Gaulle–Étoile → Trocadéro",
+      "cost": 2.5
+     }
+    },
+    {
+     "id": "d13-troca",
+     "time": "8:00pm",
+     "name": "Eiffel Tower sparkle from Trocadéro",
+     "cat": "view",
+     "lat": 48.8616,
+     "lng": 2.2886,
+     "cost": 0,
+     "wiki": "Palais de Chaillot",
+     "tip": "5 mins of sparkle on the hour. Busy: hold hands, watch for pickpockets.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 12,
+      "line": "Taxi van from the Place du Trocadéro rank",
+      "cost": 4,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "RER",
+    "mins": 20,
+    "line": "Breakfast 8:15am; walk 7 mins to Av. du Président Kennedy, RER C 1 stop to Champ de Mars–Tour Eiffel",
+    "cost": 2.5
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "title": "Disneyland Park",
+   "city": "Disneyland Paris",
+   "cur": "EUR",
+   "fareCap": false,
+   "start": "auteuil",
+   "stay": "cheyenne",
+   "summary": "Taxi van to Disney Hotel Cheyenne, Disneyland Park in one loop (Adventureland, Frontierland, Fantasyland), a nap at the hotel, Discoveryland, the Christmas parade, a halal dinner at Agrabah Café and the castle show. One adult goes their own way today.",
+   "solat": "Subuh ~6:53am · Zohor ~12:55pm · Asar ~2:49pm · Maghrib ~5:05pm · Isyak ~6:45pm. Zohor + Asar jamak ta'khir at the hotel ~3:10pm; Maghrib + Isyak at the hotel ~10:20pm.",
+   "extras": [
+    {
+     "label": "Snacks and hot drinks",
+     "cost": 8
+    }
+   ],
+   "stops": [
+    {
+     "id": "d14-arrive",
+     "time": "9:55am",
+     "name": "Hotel Cheyenne: check in & left luggage",
+     "cat": "hotel",
+     "stay": "cheyenne",
+     "tip": "Room from 3:00pm. Confirm the halal pre-order for dinner.",
+     "next": {
+      "mode": "Shuttle",
+      "mins": 10,
+      "line": "Free hotel shuttle (or 20 mins' walk via Disney Village)",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d14-park",
+     "time": "10:30am",
+     "name": "Disneyland Park: Adventureland → Frontierland → Fantasyland",
+     "cat": "park",
+     "lat": 48.87261,
+     "lng": 2.77675,
+     "cost": 15,
+     "costNote": "lunch; tickets prepaid",
+     "wiki": "Disneyland Park (Paris)",
+     "tip": "Main Street tree and castle photos, Pirates, Adventure Isle (Indiana Jones 140 cm), early lunch at Hakuna Matata, Big Thunder Mountain, Phantom Manor, Peter Pan, small world, Tea Cups. No certified halal at quick-service.",
+     "next": {
+      "mode": "Shuttle",
+      "mins": 15,
+      "line": "Out through the castle and Main Street",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d14-nap",
+     "time": "3:10pm",
+     "name": "Hotel: Zohor + Asar and a nap",
+     "cat": "hotel",
+     "stay": "cheyenne",
+     "tip": "45-min nap: tonight is late.",
+     "next": {
+      "mode": "Shuttle",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d14-discovery",
+     "time": "4:45pm",
+     "name": "Discoveryland & the Christmas parade",
+     "cat": "park",
+     "lat": 48.8734,
+     "lng": 2.779,
+     "cost": 0,
+     "tip": "Hyperspace Mountain (120 cm), Star Tours, Buzz Lightyear. Parade on Main Street ~5:30pm (check the app); claim a spot 20 mins early.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d14-agrabah",
+     "time": "6:30pm",
+     "name": "Dinner: Agrabah Café",
+     "cat": "food",
+     "lat": 48.8718,
+     "lng": 2.7745,
+     "cost": 45,
+     "tip": "Middle Eastern buffet with the pre-ordered sealed halal meals. Backup: Billy Bob's (Disney Village).",
+     "book": {
+      "need": "required",
+      "note": "Phone Disney dining 48h ahead (by 31 Dec) to pre-order halal meals; book Agrabah 6:30pm in the app."
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d14-show",
+     "time": "9:00pm",
+     "name": "Castle night show",
+     "cat": "sight",
+     "lat": 48.8722,
+     "lng": 2.776,
+     "cost": 0,
+     "tip": "Fantasyland repeats and souvenirs first. Spot in Central Plaza 30 mins early (time in the app). Walk back via Disney Village.",
+     "next": {
+      "mode": "Walk",
+      "mins": 20,
+      "cost": 0,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Taxi",
+    "mins": 50,
+    "line": "Breakfast 8:15am, check out 8:50am; taxi van 9:00am, A4 east",
+    "cost": 28
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "title": "Disney Adventure World → CDG hotel",
+   "city": "Disneyland Paris",
+   "cur": "EUR",
+   "fareCap": false,
+   "start": "cheyenne",
+   "stay": "cdg",
+   "summary": "Early access at Disney Adventure World (Frozen first), the Pixar rides, lunch, Avengers Campus, then a taxi van to the Residence Inn at CDG, flight prep and a halal dinner at Aéroville.",
+   "solat": "Subuh ~6:54am · Zohor ~12:57pm · Asar ~2:50pm · Maghrib ~5:06pm · Isyak ~6:47pm. Zohor + Asar jamak ta'khir at the CDG hotel ~3:55pm; Maghrib + Isyak jamak taqdim ~5:15pm.",
+   "extras": [
+    {
+     "label": "Snacks and hot drinks",
+     "cost": 6
+    }
+   ],
+   "stops": [
+    {
+     "id": "d15-frozen",
+     "time": "8:30am",
+     "name": "Early access: World of Frozen",
+     "cat": "park",
+     "lat": 48.8665,
+     "lng": 2.78,
+     "cost": 0,
+     "wiki": "Disney Adventure World",
+     "tip": "Hotel guests only (show the hotel card). Frozen Ever After first; Arendelle lake photos now.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d15-pixar",
+     "time": "9:30am",
+     "name": "Worlds of Pixar: Crush, Ratatouille, Toy Story, Cars",
+     "cat": "park",
+     "lat": 48.8679,
+     "lng": 2.7804,
+     "cost": 0,
+     "tip": "Crush's Coaster at opening (107 cm), Ratatouille, RC Racer (120 cm), Parachute Drop, Slinky Dog, Cars ROAD TRIP.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d15-lunch",
+     "time": "12:35pm",
+     "name": "Lunch: Hollywood Gardens Restaurant",
+     "cat": "food",
+     "lat": 48.8674,
+     "lng": 2.7795,
+     "cost": 15,
+     "tip": "World Premiere Plaza. Vegetarian/fish (no certified halal). Keep it to ~35 mins.",
+     "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d15-avengers",
+     "time": "1:20pm",
+     "name": "Avengers Campus",
+     "cat": "park",
+     "lat": 48.8667,
+     "lng": 2.7785,
+     "cost": 0,
+     "tip": "Flight Force (120 cm), Spider-Man W.E.B. Tower of Terror only if the wait is 15 mins or less. Leave ~2:20pm.",
+     "next": {
+      "mode": "Walk",
+      "mins": 18,
+      "line": "Back through Disney Village",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d15-bags",
+     "time": "2:40pm",
+     "name": "Collect bags: Hotel Cheyenne",
+     "cat": "hotel",
+     "stay": "cheyenne",
+     "next": {
+      "mode": "Taxi",
+      "mins": 50,
+      "line": "Taxi van, A104 north (kids nap)",
+      "cost": 25
+     }
+    },
+    {
+     "id": "d15-cdg",
+     "time": "3:40pm",
+     "name": "Check in: Residence Inn Paris CDG",
+     "cat": "hotel",
+     "stay": "cdg",
+     "cost": 54,
+     "costNote": "€268.39 room, split 5 ways; pay at the hotel unless prepaid",
+     "tip": "Add the 2 children + sofa bed/cot; ask about the 7:45am taxi to T2A. Zohor + Asar; MH021 online check-in; weigh bags.",
+     "next": {
+      "mode": "Taxi",
+      "mins": 5,
+      "line": "Uber to Aéroville",
+      "cost": 4
+     }
+    },
+    {
+     "id": "d15-dinner",
+     "time": "5:50pm",
+     "name": "Dinner: Le Chutney, Aéroville",
+     "cat": "food",
+     "lat": 48.9969,
+     "lng": 2.515,
+     "cost": 20,
+     "costNote": "about €80 for 4",
+     "area": "Aéroville, Roissy",
+     "tip": "Listed fully halal, no alcohol. Backup: O'Tacos (same mall).",
+     "next": {
+      "mode": "Taxi",
+      "mins": 5,
+      "line": "Uber back",
+      "cost": 4,
+      "to": "hotel"
+     }
+    }
+   ],
+   "from": {
+    "mode": "Walk",
+    "mins": 18,
+    "line": "Breakfast 7:15am, check out 7:50am, bags to Left Luggage; walk through Disney Village",
+    "cost": 0
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "title": "Fly home: CDG → KLIA",
+   "city": "Roissy",
+   "cur": "EUR",
+   "fareCap": false,
+   "start": "cdg",
+   "summary": "Breakfast and Subuh at the hotel, taxi van to CDG Terminal 2A at 7:45am, then MH021 at 11:10am. Lands at KLIA T1 at 6:50am on Wed 6 Jan.",
+   "solat": "Subuh ~6:54am at the hotel. Zohor + Asar and Maghrib + Isyak jamak + qasar on board (use your prayer app offline). KL Subuh 6 Jan ~6:05am.",
+   "end": "MH021 departs 11:10am (A350, 12h40m). Kids sleep from ~2:30pm Paris (9:30pm KL). Land KLIA T1 6:50am Wed 6 Jan; ride home not planned yet.",
+   "stops": [
+    {
+     "id": "d16-cdg",
+     "time": "8:00am",
+     "name": "CDG Terminal 2A: check-in & exit check",
+     "cat": "transport",
+     "lat": 49.004,
+     "lng": 2.57,
+     "cost": 5,
+     "costNote": "airside snacks",
+     "wiki": "Paris Charles de Gaulle Airport",
+     "tip": "Bag drop (check each person's allowance), détaxe kiosks before passport control, EU exit check (kids at the staffed desks), security. No certified halal at T2A. Gate closes ~10:50am."
+    }
+   ],
+   "from": {
+    "mode": "Taxi",
+    "mins": 12,
+    "line": "Check out ~7:35am; taxi van 7:45am to CDG T2A departures (backup: CDGVAL)",
+    "cost": 9
+   }
+  }
+ ]
 }
