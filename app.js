@@ -225,17 +225,21 @@ function legPairs(i) {
   const pt = s => (s.stay ? stayPoint(s.stay) : mapped(s) ? point(s) : null);
   // "off" legs touch a stop with no position: listed in the plan, not drawn on the map.
   const add = (leg, from, to, fromId, toId) => out.push({ key: `${i}-${out.length}`, leg, from, to, fromId, toId, off: !from || !to });
-  const act = d.stops.map((s, j) => [s, j]).filter(([s]) => inPlan(s));
+  const st = d.stops;
+  const act = st.map((s, j) => [s, j]).filter(([s]) => inPlan(s));
   if (!act.length) return out;
   if (d.from && start) add(d.from, start, pt(act[0][0]), 'start', act[0][0].id);
   act.forEach(([s, j], k) => {
-    const nx = act[k + 1];
+    // A stop on the map leads to the next stop on the map (stops with no position in between,
+    // like a picnic in the car, are passed by); a stop with no position leads to the very next stop.
+    const rest = act.slice(k + 1);
+    const nx = mapped(s) ? (rest.find(([x]) => mapped(x)) || rest[0]) : rest[0];
+    const skipped = st[j + 1] && !inPlan(st[j + 1]) ? st[j + 1] : null;
     if (nx) {
-      const leg = nx[1] === j + 1 ? s.next : (d.stops[j + 1].skip || s.next);
+      const leg = skipped ? (skipped.skip || s.next) : s.next;
       if (leg) add(leg, pt(s), pt(nx[0]), s.id, nx[0].id);
     } else {
-      const skipped = d.stops[j + 1];
-      const last = d.stops[d.stops.length - 1];
+      const last = st[st.length - 1];
       const leg = skipped ? (skipped.skip && last.next && last.next.to === 'hotel' ? { ...skipped.skip, to: 'hotel' } : null)
         : (s.next && s.next.to === 'hotel' ? s.next : null);
       if (leg && night) add(leg, pt(s), night, s.id, null);
@@ -540,9 +544,10 @@ function planAll() {
 }
 
 const dur = m => (m >= 120 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m} min`);
-// "pay": "paid" (prepaid or booked) or "day" (pay on the day). Without it, just the cost.
+// "pay": "paid" (prepaid or booked), "covered" (by an earlier ticket or the fare cap) or "day" (pay on the day).
 function payHtml(l, c) {
   if (l.pay === 'paid') return '<span class="pay paid">Paid</span>';
+  if (l.pay === 'covered') return '<span class="pay paid">Covered</span>'; // by a ticket or fare cap you already paid
   const amt = l.cost ? esc(local(l.cost, c)) : 'free';
   return l.pay === 'day' && l.cost ? `<span>· ${amt}</span><span class="pay day">Pay on the day</span>` : `<span>· ${amt}</span>`;
 }
@@ -569,7 +574,7 @@ function stopHtml(d, i, s, j, nums, pairs) {
   const c = DAY_COLOURS[i % DAY_COLOURS.length], cur = curOf(s, i);
   const on = inPlan(s), p = point(s), from = prevOf(i, j);
   const arr = on && pairs.find(x => x.toId === s.id);
-  const label = s.stay ? 'H' : !mapped(s) ? '✈' : on ? nums[s.id] : '+';
+  const label = s.stay ? 'H' : !mapped(s) ? (s.onboard ? '✈' : '•') : on ? nums[s.id] : '+';
   const numCls = s.stay ? 'num h' : on ? 'num' : 'num out';
   const prays = ((d.prayer && d.prayer.plan) || []).filter(x => x.stop === s.id);
   const numStyle = s.stay ? `background:${HOTEL_COLOUR}` : on ? `background:${c}` : '';
@@ -584,7 +589,7 @@ function stopHtml(d, i, s, j, nums, pairs) {
       ${s.optional ? `<label class="check incl"><input type="checkbox" id="inc-${esc(s.id)}" data-include="${esc(s.id)}" ${on ? 'checked' : ''}>Include in the plan</label>` : ''}
       <div class="facts">
         ${stay ? `<div><span>Hotel</span><span>${esc(stay.name)}${stay.address ? `, ${esc(stay.address)}` : ''}</span></div>` : ''}
-        ${s.checkout && stay ? `<div><span>Check-out</span><span>By ${esc(stay.checkout || '?')}${s.time ? ` · you leave ${esc(s.time)}` : ''}</span></div>` : ''}
+        ${s.checkout && stay ? `<div><span>Check-out</span><span>${stay.checkout ? `By ${esc(stay.checkout)}` : 'Deadline not in the plan: check your booking'}${s.time ? ` · you leave ${esc(s.time)}` : ''}</span></div>` : ''}
         ${s.meal ? `<div><span>Meal</span><span>${esc(s.meal)}</span></div>` : ''}
         ${prays.map(x => `<div><span>Solat</span><span><b>${esc(x.pray)}</b> · ${esc(x.time)}${x.where ? ` · ${esc(x.where)}` : ''}</span></div>`).join('')}
         ${s.hours ? `<div><span>Hours</span><span>${esc(s.hours)}</span></div>` : ''}
@@ -642,14 +647,12 @@ function prayerHtml(d, i, nums) {
   const pr = d.prayer, start = stayById(startStay(i)) || {};
   const lat = pr.lat ?? start.lat, lng = pr.lng ?? start.lng, tz = pr.tz || d.tz || T.trip.tz || 'Europe/London';
   const t = prayerTimes(d.date, lat, lng);
-  const stopName = id => { const s = d.stops.find(x => x.id === id); return s ? `${s.stay ? 'H' : !mapped(s) ? '✈' : nums[s.id] || ''} ${s.name}` : ''; };
-  return `<section class="prayer">
-    <h3>Solat · ${esc(pr.place || start.city || '')}</h3>
-    <div class="ptimes">${PRAYERS.map(([k, n]) => `<div${k === 'sunrise' ? ' class="sr"' : ''}><span>${n}</span><b>${esc(clock(t[k], tz))}</b></div>`).join('')}</div>
-    ${(pr.plan || []).length ? `<h4>Where to pray</h4><ol class="pplan">${pr.plan.map(x => `<li><b>${esc(x.pray)}</b> <span class="muted">${esc(x.time)}</span>
-      <span>${esc(x.where || '')}</span>${x.stop ? ` <button type="button" class="linkbtn" data-goday="${i}" data-goto="${esc(x.stop)}">${esc(stopName(x.stop))}</button>` : ''}</li>`).join('')}</ol>` : ''}
-    <p class="muted">Times worked out for ${esc(pr.place || 'this place')} with the MWL method (Fajr 18°, Isha 17°). Check them in your prayer app.${pr.note ? ` ${esc(pr.note)}` : ''}</p>
-  </section>`;
+  const stopName = id => { const s = d.stops.find(x => x.id === id); return s ? `${s.stay ? 'H' : !mapped(s) ? (s.onboard ? '✈' : '•') : nums[s.id] || ''} ${s.name}` : ''; };
+  const fold = (key, title, body) => `<details class="daynote prayer" data-open-key="${key}-${i}" ${OPEN.has(`${key}-${i}`) ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
+  return fold('ptimes', `Prayer times · ${esc(pr.place || start.city || '')}`, `<div class="ptimes">${PRAYERS.map(([k, n]) => `<div${k === 'sunrise' ? ' class="sr"' : ''}><span>${n}</span><b>${esc(clock(t[k], tz))}</b></div>`).join('')}</div>
+      <p class="muted">Worked out for ${esc(pr.place || 'this place')} with the MWL method (Fajr 18°, Isha 17°). Check them in your prayer app.</p>`)
+    + ((pr.plan || []).length ? fold('pplan', `Where to pray (${pr.plan.length})`, `<ol class="pplan">${pr.plan.map(x => `<li><b>${esc(x.pray)}</b> <span class="muted">${esc(x.time)}</span>
+      <span>${esc(x.where || '')}</span>${x.stop ? ` <button type="button" class="linkbtn" data-goday="${i}" data-goto="${esc(x.stop)}">${esc(stopName(x.stop))}</button>` : ''}</li>`).join('')}</ol>${pr.note ? `<p class="muted">${esc(pr.note)}</p>` : ''}`) : '');
 }
 
 function planDay(i) {
@@ -667,13 +670,11 @@ function planDay(i) {
     ${d.solat && !d.prayer ? `<details class="daynote" data-open-key="solat-${i}" ${OPEN.has('solat-' + i) ? 'open' : ''}><summary>Solat times</summary><p>${esc(d.solat)}</p></details>` : ''}
     ${checks.length ? `<details class="daynote" data-open-key="checks-${i}" ${OPEN.has('checks-' + i) ? 'open' : ''}><summary>Before the day: ${left ? `${left} of ${checks.length} to check` : 'all checked'}</summary><div class="checks">${checks.map(checkHtml).join('')}</div></details>` : ''}
     <div class="timeline">`;
+  pairs.filter(x => x.fromId === 'start').forEach(x => (html += legHtml(x)));
   d.stops.forEach((s, j) => {
-    const arr = inPlan(s) && pairs.find(x => x.toId === s.id);
-    if (arr) html += legHtml(arr);
     html += stopHtml(d, i, s, j, nums, pairs);
+    pairs.filter(x => x.fromId === s.id).forEach(x => (html += legHtml(x)));
   });
-  const backLeg = pairs.find(x => x.toId === null);
-  if (backLeg) html += legHtml(backLeg);
   return html + `</div>${d.end ? `<p class="note">${esc(d.end)}</p>` : ''}<p class="note">Tap a stop or a journey for details, directions and routes.</p>`;
 }
 

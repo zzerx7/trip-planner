@@ -11,8 +11,9 @@ A phone-first, interactive trip itinerary, served as a static site (GitHub Pages
 - **Optional stops**: a stop with `"optional": true` gets a dashed card, a hollow "+" pin and an "Include in the plan" switch. Until it's included it's left out of the route, the stop numbers, the day's estimate (shown as "Optional extras") and the bookings list. Give it a `"skip"` leg: how to get from the previous stop to the next one when it's left out.
 - **Flexible times**: a stop with `"flexible": "Afternoon"` (any wording) shows that time window and a "Flexible time" label instead of a fixed time.
 - **Bookings**: the Bookings section lists everything to book (the `bookings` list in `trip.json`, where `"booked": true` starts an item ticked, and attractions with a `book` entry in `trip.json`: `need` is `required` or `recommended`, plus a `note` and an official `link`), split into "Still to book" and "Booked", with a progress bar. Tick Booked on the list or in the stop's details. Ticks and references are saved on that device only.
-- **Checks**: `checks` are to-dos for a day (`"day": 3`), shown as "Before the day" on that day and under Bookings, ticked on the device.
-- **Solat times**: a day's `solat` text shows in a "Solat times" box.
+- **Prayer**: a day's `prayer` (`place`, optional `lat`/`lng`, else the day's starting stay) gives two folds: prayer times worked out on the device with the MWL method (Fajr 18°, Isha 17°) for that date and place in the day's `tz`, and "Where to pray": each `plan` row (`pray`, `time`, `where`, `stop`) links to its stop, which gets a Solat tag.
+- **Meals and check-out**: meals are stops with a `meal` description (hotel breakfast, cooked, restaurant, packed, on board). A stop with `"checkout": true` and a `stay` shows that stay's `checkout` deadline. A stop with no `lat`/`lng` (a meal on the plane or in the car) is listed with ✈ (`"onboard": true`) or • and gets no pin; the journey on the map passes it by.
+- **Paid or not**: a leg's `pay` is `paid` (prepaid or booked), `covered` (by an earlier ticket or the fare cap) or `day` (pay on the day), shown next to its cost.
 - **Plan**: each day is a short list of stops and journeys. Tap one to see its photo, hours, tip, directions, routes and the Visited tick.
 - **Expenses**: estimated against spent for each day and the whole trip, in £ and RM. Log spending per stop and a "Transport & other" amount per day.
 - **Nearby**: Google Maps searches for halal food, mosques and toilets near each stop (searched by the place's name and position), plus a search around the middle of the map.
@@ -22,7 +23,7 @@ A phone-first, interactive trip itinerary, served as a static site (GitHub Pages
 
 ## Editing the trip
 
-Everything about the trip lives in `trip.json`: trip settings, `stays` (each hotel or flat, with an `id`), bookings, checks, emergency info and the days with their stops.
+Everything about the trip lives in `trip.json`: trip settings, `stays` (each hotel or flat, with an `id`), bookings, emergency info and the days with their stops.
 
 - A day's `stay` is where you sleep that night; `start` is where the day begins if that's somewhere else (a moving day). Without `start`, the day begins at the previous night's stay.
 - A stop with `"cat": "hotel"` and `"stay": "<id>"` is a visit to one of the stays (check-in, a rest, a bag drop).
