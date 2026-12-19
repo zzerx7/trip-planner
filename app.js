@@ -7,6 +7,7 @@ const DAY_COLOURS = ['#c8102e', '#0f62fe', '#00875a', '#8a3ffc', '#d97706', '#0e
 const HOTEL_COLOUR = '#14202b';
 const STORE = 'trip-planner:v1';
 const PHOTO_STORE = 'trip-planner:photos:v1';
+const ROUTE_STORE = 'trip-planner:routes:v1';
 
 const ICONS = {
   sight: 'M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6',
@@ -32,8 +33,10 @@ function writeStore(key, value) {
 let T = null;                       // trip data
 let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
 let P = readStore(PHOTO_STORE, {});  // wiki title -> photo info, or null if none
-let map, layer;
+let R = readStore(ROUTE_STORE, {});  // cached routes from the routing service
+let map, layer, highlight;
 const markers = {};
+const legLines = {};
 
 /* ---------- money & dates ---------- */
 const local = n => {
@@ -163,6 +166,91 @@ function picture(s, colour, n) {
   return `<div class="pic"><img src="${esc(ph.src)}" alt="${esc(s.name)}" loading="lazy" referrerpolicy="no-referrer">${num}<span class="credit">Photo: <a href="${esc(fileUrl)}" target="_blank" rel="noopener">${esc(credit)}</a></span></div>`;
 }
 
+/* ---------- routes (OpenStreetMap routing by FOSSGIS / OSRM) ---------- */
+const PROFILES = { foot: 'routed-foot', car: 'routed-car' };
+const PROFILE_OF_MODE = { Walk: 'foot', Taxi: 'car' };   // public transport isn't covered
+const ROUTE_ATTRIBUTION = 'Routes: <a href="https://routing.openstreetmap.de/about.html">FOSSGIS OSRM</a>';
+
+// Every leg of a day with where it starts and ends.
+function legPairs(i) {
+  const d = T.days[i], h = hotelPoint(), out = [];
+  if (d.from) out.push({ key: `${i}-0`, leg: d.from, from: h, to: d.stops[0].hotel ? h : point(d.stops[0]) });
+  d.stops.forEach((s, j) => {
+    if (!s.next) return;
+    const from = s.hotel ? h : point(s);
+    const to = s.next.to === 'hotel' ? h : d.stops[j + 1] ? (d.stops[j + 1].hotel ? h : point(d.stops[j + 1])) : null;
+    if (to) out.push({ key: `${i}-${out.length}`, leg: s.next, from, to });
+  });
+  return out;
+}
+
+async function getRoute(prof, a, b) {
+  const k = `${prof}:${a.lat.toFixed(5)},${a.lng.toFixed(5)};${b.lat.toFixed(5)},${b.lng.toFixed(5)}`;
+  if (R[k]) return R[k];
+  const url = `https://routing.openstreetmap.de/${PROFILES[prof]}/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`routing ${r.status}`);
+  const j = await r.json();
+  const rt = j.code === 'Ok' && j.routes && j.routes[0];
+  if (!rt) throw new Error('no route');
+  const v = { d: Math.round(rt.distance), t: Math.round(rt.duration), c: rt.geometry.coordinates.map(([x, y]) => [+y.toFixed(5), +x.toFixed(5)]) };
+  R[k] = v;
+  writeStore(ROUTE_STORE, R);
+  return v;
+}
+
+const dist = m => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
+const mins = sec => `${Math.max(1, Math.round(sec / 60))} min`;
+const routeText = (prof, v) => prof === 'foot'
+  ? `Walking: <b>${mins(v.t)}</b> · ${dist(v.d)}`
+  : `Driving: <b>${mins(v.t)}</b> · ${dist(v.d)} <span class="muted">(without traffic)</span>`;
+
+function setRouteNote(key, html) {
+  const el = document.getElementById('rt-' + key);
+  if (el) el.innerHTML = html;
+}
+
+// Draw the real walking or driving route for each walk or taxi leg of the day.
+async function routeDay(i) {
+  let added = false;
+  for (const p of legPairs(i)) {
+    const prof = PROFILE_OF_MODE[p.leg.mode];
+    if (!prof) {
+      setRouteNote(p.key, `<span class="muted">The map shows a straight line here: OpenStreetMap routing doesn't cover public transport. Use Citymapper for the live route.</span>`);
+      continue;
+    }
+    try {
+      const v = await getRoute(prof, p.from, p.to);
+      if (currentView() !== i) return;
+      const line = legLines[p.key];
+      if (line) line.setLatLngs(v.c).setStyle({ dashArray: null, weight: 4, opacity: .85 });
+      setRouteNote(p.key, routeText(prof, v));
+      if (!added) { map.attributionControl.addAttribution(ROUTE_ATTRIBUTION); added = true; }
+    } catch (e) {
+      setRouteNote(p.key, `<span class="muted">Route unavailable right now (offline?). The map shows a straight line.</span>`);
+    }
+  }
+}
+
+// A leg's "Walking route" / "Driving route" button: draw that route on top and show its time.
+async function showRoute(key, prof) {
+  const i = Number(key.split('-')[0]);
+  const p = legPairs(i).find(x => x.key === key);
+  if (!p) return;
+  setRouteNote(key, '<span class="muted">Finding the route…</span>');
+  try {
+    const v = await getRoute(prof, p.from, p.to);
+    if (highlight) highlight.remove();
+    highlight = L.polyline(v.c, { color: prof === 'foot' ? '#00754a' : '#14202b', weight: 6, opacity: .9 }).addTo(map);
+    map.attributionControl.addAttribution(ROUTE_ATTRIBUTION);
+    if (!wide()) window.scrollTo({ top: 0 });
+    map.fitBounds(highlight.getBounds(), { padding: [36, 36], maxZoom: 17, animate: false });
+    setRouteNote(key, routeText(prof, v));
+  } catch (e) {
+    setRouteNote(key, '<span class="muted">Couldn\'t get that route right now. Check your connection, or use Citymapper.</span>');
+  }
+}
+
 /* ---------- map ---------- */
 function setupMap() {
   map = L.map('map', { zoomControl: true, scrollWheelZoom: true });
@@ -202,7 +290,9 @@ function popupHtml(s, colour, n, dayIndex) {
 
 function drawMap(view) {
   layer.clearLayers();
+  if (highlight) { highlight.remove(); highlight = null; }
   Object.keys(markers).forEach(k => delete markers[k]);
+  Object.keys(legLines).forEach(k => delete legLines[k]);
   const bounds = [];
   const days = view === 'overview' ? T.days.map((d, i) => [d, i]) : [[T.days[view], view]];
   const h = hotelPoint();
@@ -224,7 +314,14 @@ function drawMap(view) {
         .addTo(layer);
       markers[s.id] = m;
     });
-    L.polyline(line, { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 }).addTo(layer);
+    if (view === 'overview') {
+      L.polyline(line, { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 }).addTo(layer);
+    } else {
+      // One line per leg, straight to begin with; routeDay() swaps in real routes.
+      legPairs(i).forEach(p => {
+        legLines[p.key] = L.polyline([[p.from.lat, p.from.lng], [p.to.lat, p.to.lng]], { color: colour, weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .9 }).addTo(layer);
+      });
+    }
   });
   // In the overview, leave the airport out of the framing so central London fills the map.
   const central = view === 'overview' ? bounds.filter(([la, ln]) => ln > -0.3) : bounds;
@@ -283,13 +380,15 @@ function overview() {
       ${fromLine(null)}<div class="row">${navButtons(hotelPoint())}</div></div>`;
 }
 
-function legHtml(l, from, to) {
+function legHtml(l, from, to, key) {
   const alts = (l.alts || []).map(a => `${esc(a.mode)}${a.line ? ` (${esc(a.line)})` : ''} ${esc(a.mins)} min · ${a.cost ? esc(local(a.cost)) : 'free'}`).join(' · ');
   const dest = l.to === 'hotel' ? hotelPoint() : to;
   return `<div class="leg"><div class="leg-line"></div><div class="leg-body">
     <div><span class="mode ${esc(l.mode)}">${esc(l.mode)}</span><b>${esc(l.mins)} min</b> · ${l.cost ? esc(money(l.cost)) : 'free'}${l.line ? ` · <span class="muted">${esc(l.line)}</span>` : ''}${l.to === 'hotel' ? ' · <b>back to the hotel</b>' : ''}</div>
     ${alts ? `<div class="alts">Or: ${alts}</div>` : ''}
-    ${dest ? `<div class="row">${navButtons(dest, from, l.mode)}</div>` : ''}
+    <div class="rt" id="rt-${esc(key)}"></div>
+    ${dest ? `<div class="row">${navButtons(dest, from, l.mode)}</div>
+    <div class="row"><button class="ghost" type="button" data-route="${esc(key)}" data-prof="foot">Walking route</button><button class="ghost" type="button" data-route="${esc(key)}" data-prof="car">Driving route</button></div>` : ''}
   </div></div>`;
 }
 
@@ -305,7 +404,9 @@ function dayView(i) {
       <div class="stat"><small>Spent today</small><b>${esc(local(actual(d, i).toFixed(0)))}</b><em>${esc(home(actual(d, i)))}</em></div>
     </div>
     <div class="timeline">`;
-  if (d.from) html += legHtml(d.from, h, point(d.stops[0])).replace('<div class="leg-body">', '<div class="leg-body"><span class="muted">From the hotel</span>');
+  const pairs = legPairs(i);
+  const keyOf = l => (pairs.find(x => x.leg === l) || {}).key || '';
+  if (d.from) html += legHtml(d.from, h, point(d.stops[0]), keyOf(d.from)).replace('<div class="leg-body">', '<div class="leg-body"><span class="muted">From the hotel</span>');
   d.stops.forEach((s, j) => {
     const p = point(s);
     html += `<article class="card${S.visited[s.id] ? ' done' : ''}" id="card-${esc(s.id)}">
@@ -328,7 +429,7 @@ function dayView(i) {
           <label class="spent">Spent ${esc(T.trip.symbol)}<input id="s-${esc(s.id)}" data-spent="${esc(s.id)}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.spent[s.id] ?? '')}" placeholder="0"></label>
         </div>
       </div></article>`;
-    if (s.next) html += legHtml(s.next, p, d.stops[j + 1] ? point(d.stops[j + 1]) : null);
+    if (s.next) html += legHtml(s.next, s.hotel ? h : p, d.stops[j + 1] ? (d.stops[j + 1].hotel ? h : point(d.stops[j + 1])) : null, keyOf(s.next));
   });
   html += `</div>
     <label class="field" style="margin-top:16px">Transport &amp; other spending today (${esc(T.trip.symbol)})<input id="other-${i}" data-other="${i}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.other[i] ?? '')}" placeholder="0"></label>
@@ -347,6 +448,7 @@ function render() {
   renderTabs(view);
   $('#panel').innerHTML = view === 'overview' ? overview() : dayView(view);
   drawMap(view);
+  if (view !== 'overview') routeDay(view);
 }
 
 function sosHtml() {
@@ -382,6 +484,8 @@ function bind() {
     writeStore(STORE, S);
   });
   $('#panel').addEventListener('click', e => {
+    const r = e.target.closest('[data-route]');
+    if (r) { showRoute(r.dataset.route, r.dataset.prof); return; }
     const b = e.target.closest('[data-show]');
     if (!b) return;
     const m = markers[b.dataset.show];

@@ -124,6 +124,8 @@ button,input{font:inherit;color:inherit}
 .alts{color:var(--muted);font-size:13px}
 .leg .btn{min-height:40px;font-size:14px}
 .from{font-size:13px;color:var(--muted)}
+.rt{font-size:14px}
+.rt:empty{display:none}
 .from b{color:var(--ink);font-weight:600}
 
 /* map */
