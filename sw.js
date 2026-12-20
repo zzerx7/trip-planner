@@ -1,6 +1,6 @@
 // Offline support: the app's own files are fetched fresh when online and served
 // from the cache when offline; map tiles, fonts and Wikipedia photos are kept once seen.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = 'runtime-v1';
 const TILES = 'tiles-v1';
@@ -22,7 +22,9 @@ self.addEventListener('activate', e => {
 async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const res = await fetch(req);
+    // no-cache: always check with the server (GitHub Pages lets browsers keep files for 10 minutes otherwise),
+    // so a new version shows on the next open instead of mixing old code with new data.
+    const res = await fetch(req, { cache: 'no-cache' });
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch (err) {
