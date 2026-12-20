@@ -51,8 +51,8 @@
    "id": "bath",
    "name": "Hampton by Hilton Bath City",
    "address": "Avon Street, Bath",
-   "lat": 51.3795,
-   "lng": -2.3628,
+   "lat": 51.3804069,
+   "lng": -2.3630692,
    "city": "Bath",
    "nights": "24–25 Dec (1 night)",
    "note": "No car park: use Avon Street car park, BA1 1UF."
@@ -439,7 +439,7 @@
      "next": {
       "mode": "Taxi",
       "mins": 67,
-      "line": "Prepaid transfer by people carrier (M4 → A4 → City), already paid; Monday rush may add 15–30 mins",
+      "line": "Prepaid transfer by people carrier (A4 → M4 → A4 → Embankment → City), already paid; Monday rush may add 15–30 mins",
       "cost": 0,
       "pay": "paid"
      }
@@ -1441,7 +1441,7 @@
      "next": {
       "mode": "Car",
       "mins": 75,
-      "line": "M42 → A435/A46 → Stratford → A44 · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "A4091 → M42 → A435 → A46 past Stratford → A44 · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -1470,7 +1470,7 @@
       "mins": 5,
       "cost": 0,
       "pay": "paid",
-      "line": "Car hire prepaid; fuel and parking in the day's costs"
+      "line": "A44 down Fish Hill · Car hire prepaid; fuel and parking in the day's costs"
      }
     },
     {
@@ -1525,15 +1525,15 @@
      "tip": "Floating Christmas tree on the River Windrush, lights on at sunset (~4:00pm). Hot chocolate and toilets. 35 mins.",
      "next": {
       "mode": "Car",
-      "mins": 75,
-      "line": "A429 → Cirencester → A433 → A46 (no Bath clean-air charge for private cars) · Car hire prepaid; fuel and parking in the day's costs",
+      "mins": 85,
+      "line": "A429 (Fosse Way) south → A350 → A4 into Bath (no Bath clean-air charge for private cars) · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
     },
     {
      "id": "d4-hotel",
-     "time": "5:15pm",
+     "time": "5:25pm",
      "name": "Park & check in: Hampton by Hilton Bath City",
      "cat": "hotel",
      "stay": "bath",
@@ -1647,7 +1647,7 @@
      "next": {
       "mode": "Car",
       "mins": 45,
-      "line": "A367 → A39 → B3135, into the gorge from the top · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "A39 → A368 → B3134 over the Mendips → B3371 → B3135, into the gorge from the top · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -1683,8 +1683,8 @@
      "tip": "Pinnacles and wild goats, 25 mins. Caves, shops and maybe toilets shut today. Skip first if behind.",
      "next": {
       "mode": "Car",
-      "mins": 40,
-      "line": "A371 → A38 → B3128 · Car hire prepaid; fuel and parking in the day's costs",
+      "mins": 45,
+      "line": "Back up the gorge (B3135 → B3371) → B3134 → A38 north → A4174 → Clifton · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -1703,7 +1703,7 @@
      "next": {
       "mode": "Car",
       "mins": 25,
-      "line": "Over the bridge (toll £1, contactless only) → A4 Portway → M5 → M48 · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "Over the bridge (toll £1, contactless only) → A369 → M5 → M4 → M48 · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0.2,
       "pay": "paid"
      }
@@ -1729,8 +1729,8 @@
      "tip": "Toilets. Reduced Christmas Day service (expect Costa only). 20 mins.",
      "next": {
       "mode": "Car",
-      "mins": 45,
-      "line": "Over the old Severn Bridge (no toll) → M4 J23 → A48 → A470 · Car hire prepaid; fuel and parking in the day's costs",
+      "mins": 50,
+      "line": "Over the old Severn Bridge (no toll) → M48 → M4 → A48(M) → A4161 → A469 · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -2209,7 +2209,7 @@
      "next": {
       "mode": "Car",
       "mins": 45,
-      "line": "Via Brecon, A470 / A438 · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "A470 → A40 past Brecon → A470 → A438 → B4350 · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -2229,7 +2229,7 @@
      "next": {
       "mode": "Car",
       "mins": 60,
-      "line": "Via Kington / Leominster · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "B4348 → B4352 → A4112 → A4110 → Ludlow · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -2257,7 +2257,7 @@
      "next": {
       "mode": "Car",
       "mins": 15,
-      "line": "A49 north · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "B4361 → A49 north · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -2312,7 +2312,7 @@
      "next": {
       "mode": "Car",
       "mins": 60,
-      "line": "M56 / M60 into the city centre · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "M53 → M56 → M6 → M62 → M602 into the city centre · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      },
@@ -2328,7 +2328,7 @@
      "next": {
       "mode": "Car",
       "mins": 30,
-      "line": "Driver only; refuel to the pickup level near M22 5WH first · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "Driver only, A5103 → M56; refuel to the pickup level near M22 5WH first · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -3742,7 +3742,7 @@
      "next": {
       "mode": "Taxi",
       "mins": 50,
-      "line": "Taxi van, A104 north",
+      "line": "Taxi van, A104 north → A3",
       "cost": 25,
       "pay": "day"
      }

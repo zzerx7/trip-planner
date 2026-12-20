@@ -669,7 +669,7 @@ function planDay(i) {
   let html = `<p class="when" style="color:${c}">Day ${i + 1} · ${esc(fmtDay(d.date))}</p>
     <h2>${esc(d.title)}</h2><p class="lede">${esc(d.summary)}</p>
     ${night ? `<p class="note" style="margin:0 0 6px">Tonight: <b>${esc(night.name)}</b></p>` : ''}
-    <p class="note" style="margin:0 0 12px">About <b>${esc(local(e.total.toFixed(0), cur))}</b> (${esc(home(e.total, cur))}) today${e.opt ? `, +${esc(local(e.opt.toFixed(0), cur))} for optional extras` : ''}. Spent so far: <b>${esc(local(actual(d, i).toFixed(0), cur))}</b>. <button type="button" class="linkbtn" data-sec-go="expenses">Log spending</button></p>
+    <p class="note" style="margin:0 0 12px">About <b>${esc(local(e.total.toFixed(0), cur))}</b> (${esc(home(e.total, cur))}) today${hotelPays(d).map(s => `, including ${esc(local(s.cost, curOf(s, i)))} for ${esc(stayById(s.stay).name)}`).join('')}${e.opt ? `, +${esc(local(e.opt.toFixed(0), cur))} for optional extras` : ''}. Spent so far: <b>${esc(local(actual(d, i).toFixed(0), cur))}</b>. <button type="button" class="linkbtn" data-sec-go="expenses">Log spending</button></p>
     ${d.prayer ? prayerHtml(d, i, nums) : ''}
     ${d.solat && !d.prayer ? `<details class="daynote" data-open-key="solat-${i}" ${OPEN.has('solat-' + i) ? 'open' : ''}><summary>Solat times</summary><p>${esc(d.solat)}</p></details>` : ''}
     ${checks.length ? `<details class="daynote" data-open-key="checks-${i}" ${OPEN.has('checks-' + i) ? 'open' : ''}><summary>Before the day: ${left ? `${left} of ${checks.length} to check` : 'all checked'}</summary><div class="checks">${checks.map(checkHtml).join('')}</div></details>` : ''}
@@ -703,16 +703,20 @@ function nearbyHtml(view) {
     <p class="note">Results open in Google Maps. Check halal status with the restaurant, and opening times before you go.</p>`;
 }
 
+// Hotel payments counted in a day's estimate (e.g. a room paid at the hotel), so a big total makes sense.
+const hotelPays = d => d.stops.filter(s => s.stay && Number(s.cost) && inPlan(s) && /pay at the hotel/i.test(s.costNote || ''));
+const hotelNote = (d, i) => hotelPays(d).map(s => `<small class="incl">incl. ${esc(local(s.cost, curOf(s, i)))} for ${esc(stayById(s.stay).name)}, paid at the hotel</small>`).join('');
+
 function expensesHtml(view) {
   const { est, act, actRm, byCur, estTotal, actTotal } = tripTotals();
   // Each day's bar is its own estimate (full width); it fills as you log spending and turns red past the estimate.
   const bars = `<div class="bars">${T.days.map((d, i) => {
     const c = DAY_COLOURS[i % DAY_COLOURS.length], cur = est[i].cur, e = est[i].total, a = act[i];
     const over = a > e + 0.005, pct = over ? 100 : e > 0 ? a / e * 100 : 0;
-    const label = over ? `<b class="overby">${esc(local((a - e).toFixed(0), cur))} over</b> · ${esc(local(a.toFixed(0), cur))} of ~${esc(local(e.toFixed(0), cur))}`
-      : `${esc(local(a.toFixed(0), cur))} of ~${esc(local(e.toFixed(0), cur))}`;
+    const label = (over ? `<b class="overby">${esc(local((a - e).toFixed(0), cur))} over</b> · ${esc(local(a.toFixed(0), cur))} of ~${esc(local(e.toFixed(0), cur))}`
+      : `${esc(local(a.toFixed(0), cur))} of ~${esc(local(e.toFixed(0), cur))}`);
     return `<div class="bar-row${over ? ' over' : ''}"><div class="bar-label"><a href="#day-${i + 1}">Day ${i + 1} · ${esc(d.title)}</a><span>${label}</span></div>
-      <div class="bar" role="img" aria-label="Day ${i + 1}: ${esc(local(a.toFixed(0), cur))} spent of about ${esc(local(e.toFixed(0), cur))}${over ? ', over the estimate' : ''}"><i class="est" style="width:100%;background:${c}"></i><i class="fill" style="width:${pct.toFixed(1)}%;${over ? '' : `background:${c}`}"></i></div></div>`;
+      <div class="bar" role="img" aria-label="Day ${i + 1}: ${esc(local(a.toFixed(0), cur))} spent of about ${esc(local(e.toFixed(0), cur))}${over ? ', over the estimate' : ''}"><i class="est" style="width:100%;background:${c}"></i><i class="fill" style="width:${pct.toFixed(1)}%;${over ? '' : `background:${c}`}"></i></div>${hotelNote(d, i)}</div>`;
   }).join('')}</div><div class="legend"><span class="e">Estimate (full bar)</span><span>Spent</span><span class="o">Over the estimate</span></div>`;
   const notes = `<p class="note">Costs are for one adult and exclude prepaid hotels, flights, trains and tickets. ${esc(T.trip.fareCapNote || '')}</p>
     <p class="note">${esc(T.trip.rateNote)} ${esc(T.trip.costNote)}</p>`;
@@ -723,14 +727,14 @@ function expensesHtml(view) {
   }
   const d = T.days[view], e = est[view], nums = numbers(d), cur = e.cur;
   const c = DAY_COLOURS[view % DAY_COLOURS.length];
-  const rows = placeStops(d).map(s => `<div class="spendrow">
-      <b><span class="num" style="background:${c};width:22px;height:22px;font-size:11px;box-shadow:none;margin-right:6px;vertical-align:-4px">${nums[s.id]}</span>${esc(s.name)}</b>
+  const rows = d.stops.filter(s => inPlan(s) && mapped(s) && (!s.stay || Number(s.cost))).map(s => `<div class="spendrow">
+      <b><span class="num" style="background:${s.stay ? HOTEL_COLOUR : c};width:22px;height:22px;font-size:11px;box-shadow:none;margin-right:6px;vertical-align:-4px">${s.stay ? 'H' : nums[s.id]}</span>${esc(s.name)}${s.stay && s.costNote ? ` <span class="muted">(${esc(s.costNote)})</span>` : ''}</b>
       <small>Estimate ${esc(money(s.cost, curOf(s, view)))}</small>
       <label class="spent">${esc(sym(curOf(s, view)))}<input id="s-${esc(s.id)}" data-spent="${esc(s.id)}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.spent[s.id] ?? '')}" placeholder="0" aria-label="Spent at ${esc(s.name)}"></label>
     </div>`).join('');
   const extras = (d.extras || []).map(x => `${esc(x.label)} ~${esc(local(x.cost, curOf(x, view)))}`).join(' · ');
   return `<p class="when" style="color:${c}">Day ${view + 1} · ${esc(fmtDay(d.date))}</p><h2>Expenses</h2>
-    <div class="stats">${stat('Estimated today', local(e.total.toFixed(0), cur), esc(home(e.total, cur)))}${stat('Spent today', local(act[view].toFixed(0), cur), esc(home(act[view], cur)), 'sum-day')}</div>
+    <div class="stats">${stat('Estimated today', local(e.total.toFixed(0), cur), esc(home(e.total, cur)) + hotelNote(d, view))}${stat('Spent today', local(act[view].toFixed(0), cur), esc(home(act[view], cur)), 'sum-day')}</div>
     <h3>What you spent</h3>
     <div class="spendlist">${rows}
       <div class="spendrow total"><b>Transport &amp; other</b><small>Fares ~${esc(local(e.fares.toFixed(2), cur))}${d.fareCap ? ' after the daily cap' : ''}${extras ? `. Also estimated: ${extras}` : ''}</small>

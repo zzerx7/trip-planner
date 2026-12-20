@@ -331,3 +331,5 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
   .leaflet-right{right:env(safe-area-inset-right)}
   .float-top{max-width:calc(100% - 20px - env(safe-area-inset-right))}
 }
+/* "incl. £90 Hyatt Place" under a day's estimate */
+.incl{display:block;font-size:12px;color:var(--muted);font-weight:400;font-style:normal}
