@@ -9,15 +9,15 @@
   "currencies": {
    "GBP": {
     "symbol": "£",
-    "rate": 6
+    "rate": 5.4
    },
    "EUR": {
     "symbol": "€",
-    "rate": 5.2
+    "rate": 4.5
    }
   },
   "homeSymbol": "RM",
-  "rateNote": "Rates as in your plan: £1 = RM 6, €1 = RM 5.20. Update \"currencies\" in trip.json if they change.",
+  "rateNote": "Rates used: £1 = RM 5.40, €1 = RM 4.50. Update \"currencies\" in trip.json if they change.",
   "costNote": "Costs are rough estimates for one adult: shared costs (taxis, fuel, parking, groceries) are split between the travellers. Edit them in trip.json.",
   "fareCap": 8.9,
   "fareCapNote": "London Tube, bus and DLR fares by contactless are capped at about £8.90 a day in zones 1–2 (more for zones 1–6, e.g. Wembley).",
@@ -72,8 +72,8 @@
    "id": "manchester",
    "name": "Residence Inn Manchester Piccadilly",
    "address": "40 Laystall St, Manchester M1 2JZ",
-   "lat": 53.4818,
-   "lng": -2.2273,
+   "lat": 53.4811409,
+   "lng": -2.2273105,
    "city": "Manchester",
    "nights": "28–30 Dec (2 nights)"
   },
@@ -81,8 +81,8 @@
    "id": "victoria",
    "name": "Park Plaza London Victoria",
    "address": "239 Vauxhall Bridge Rd, London SW1V 1EQ",
-   "lat": 51.4945,
-   "lng": -0.1408,
+   "lat": 51.4943118,
+   "lng": -0.1413672,
    "city": "Victoria, London",
    "nights": "30 Dec – 1 Jan (2 nights)"
   },
@@ -90,8 +90,8 @@
    "id": "auteuil",
    "name": "Auteuil Tour Eiffel",
    "address": "8/10 Rue Félicien David, 75016 Paris",
-   "lat": 48.8484,
-   "lng": 2.273,
+   "lat": 48.850637,
+   "lng": 2.275293,
    "city": "Paris 16e",
    "nights": "1–3 Jan (2 nights)",
    "note": "Paid at the hotel (incl. city tax); €100 card deposit.",
@@ -1730,7 +1730,7 @@
      "next": {
       "mode": "Car",
       "mins": 48,
-      "line": "Over the old Severn Bridge (no toll) → M48 → M4 → A48(M) → A4161 → A469 · Car hire prepaid; fuel and parking in the day's costs",
+      "line": "Over the old Severn Bridge (no toll) → M48 → M4 → A48(M) → A4232 → A4161 → Partridge Road · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -1740,15 +1740,15 @@
      "time": "2:00pm",
      "name": "Zohor + Asar: Dar Ul-Isra",
      "cat": "mosque",
-     "lat": 51.4923,
-     "lng": -3.1757,
+     "lat": 51.4897089,
+     "lng": -3.1752011,
      "cost": 0,
      "area": "Cathays, Cardiff",
      "tip": "21–23 Wyeverne Rd, CF24 4BG. Separate women's hall. Recce for Sunday's nikah: entrance, parking, drop-off. Also pass Cathays Community Centre (jamuan).",
      "next": {
       "mode": "Car",
-      "mins": 9,
-      "line": "A470 → Lloyd George Ave · Car hire prepaid; fuel and parking in the day's costs",
+      "mins": 8,
+      "line": "Richmond Road → A4160 → A4234 → Cardiff Bay · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -1793,8 +1793,8 @@
    ],
    "prayer": {
     "place": "Cardiff",
-    "lat": 51.4923,
-    "lng": -3.1757,
+    "lat": 51.4897089,
+    "lng": -3.1752011,
     "plan": [
      {
       "pray": "Subuh",
@@ -2035,8 +2035,8 @@
      "time": "10:00am",
      "name": "Nikah: Dar Ul-Isra",
      "cat": "mosque",
-     "lat": 51.4923,
-     "lng": -3.1757,
+     "lat": 51.4897089,
+     "lng": -3.1752011,
      "cost": 0,
      "costNote": "sadaqah optional",
      "area": "Cathays, Cardiff",
@@ -2311,8 +2311,8 @@
      "tip": "45–47 Frodsham St. Turkish, fully halal (alcohol served). Leave by 5:30pm. Backups: Istanbul BBQ, Five Guys.",
      "next": {
       "mode": "Car",
-      "mins": 60,
-      "line": "M53 → M56 → M6 → M62 → M602 into the city centre · Car hire prepaid; fuel and parking in the day's costs",
+      "mins": 57,
+      "line": "A56 → M53 → M56 → A5103 (Princess Parkway) → A57(M) → A6 → Laystall St · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      },
@@ -2679,17 +2679,34 @@
      "lat": 51.51418,
      "lng": -0.15263,
      "cost": 14,
-     "costNote": "plush + hot chocolate",
+     "costNote": "Jellycat plush",
      "wiki": "Selfridges flagship store",
-     "tip": "4th floor. Then teddy-bear hot chocolate at Feya, Marble Arch. Leave at 4:45pm.",
+     "tip": "4th floor.",
      "book": {
       "need": "required",
       "note": "~3:30pm slot (opens ~7 days ahead)."
      },
      "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "line": "Out the Duke St side → St Christopher's Place → James St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d10-feya",
+     "time": "4:15pm",
+     "name": "Teddy-bear hot chocolate: Feya, James St",
+     "cat": "food",
+     "lat": 51.515131,
+     "lng": -0.1507646,
+     "cost": 8,
+     "costNote": "one hot chocolate (estimate)",
+     "tip": "23 James St, Marylebone, 3 mins behind Selfridges. Leave at 4:45pm for the tea bus.",
+     "next": {
       "mode": "Tube",
       "mins": 20,
-      "line": "Central line to Oxford Circus, Bakerloo to Charing Cross",
+      "line": "Walk 4 mins to Bond Street, Central line to Oxford Circus, Bakerloo to Charing Cross",
       "cost": 3,
       "capped": true,
       "pay": "day"
@@ -3114,7 +3131,7 @@
      "next": {
       "mode": "Taxi",
       "mins": 30,
-      "line": "Uber XL / black cab via Park Lane & Marylebone Rd (parade roads closed)",
+      "line": "Uber XL / black cab via Park Lane & Marylebone Rd (parade roads closed): about £40 for the car, split 5 ways",
       "cost": 8,
       "pay": "day"
      }
@@ -3160,7 +3177,7 @@
      "next": {
       "mode": "Taxi",
       "mins": 35,
-      "line": "Taxi van; optional detour past Trocadéro for the 10pm sparkle",
+      "line": "Taxi van, about €70, split 5 ways; optional detour past Trocadéro for the 10pm sparkle",
       "cost": 14,
       "cur": "EUR",
       "pay": "day"
