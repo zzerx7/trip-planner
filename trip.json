@@ -1331,89 +1331,80 @@
   },
   {
    "date": "2026-12-24",
-   "title": "Tamworth → Cotswolds → Bath (Christmas Eve)",
-   "city": "Cotswolds",
+   "title": "London → Tamworth → Cotswolds → Bath (Christmas Eve)",
+   "city": "London → Cotswolds",
    "cur": "GBP",
    "fareCap": false,
-   "start": "drayton",
+   "start": "hyatt",
    "stay": "bath",
-   "summary": "Christmas supplies and the SnowDome in Tamworth, pick up the fifth traveller, then Broadway Tower, Broadway, Stow and Bourton-on-the-Water at dusk, and dinner in Bath.",
+   "summary": "Check out of Hyatt Place, bread and coffee on Whitechapel High St, the train from Euston to Tamworth, where the family picks you up. Then Broadway Tower, Broadway, Stow and Bourton-on-the-Water at dusk, and dinner in Bath.",
    "stops": [
     {
-     "id": "d4-breakfast",
-     "time": "8:30am",
-     "name": "Breakfast: Drayton Manor Hotel",
+     "id": "d4y-checkout",
+     "time": "8:00am",
+     "name": "Check out: Hyatt Place London City East",
      "cat": "hotel",
-     "meal": "Hotel breakfast (included in the package)",
-     "cost": 0,
-     "stay": "drayton"
-    },
-    {
-     "id": "d4-checkout",
-     "time": "10:15am",
-     "name": "Check out: Drayton Manor Hotel",
-     "cat": "hotel",
-     "stay": "drayton",
+     "stay": "hyatt",
      "checkout": true,
      "next": {
-      "mode": "Car",
-      "mins": 10,
-      "line": "Check out by 10:30am; breakfast at the hotel 8:30am · Car hire prepaid; fuel and parking in the day's costs",
-      "cost": 0,
-      "pay": "paid"
-     }
-    },
-    {
-     "id": "d4-tesco",
-     "time": "10:25am",
-     "name": "Tesco Extra, Ventura Park",
-     "cat": "shop",
-     "lat": 52.6253,
-     "lng": -1.695,
-     "cost": 22,
-     "costNote": "groceries + fuel, shared",
-     "tip": "Shops shut on 25 Dec: picnic lunch for today and 25 Dec, Christmas dinner, breakfast 26 Dec, snacks, water. Fill the tank. 30 mins.",
-     "next": {
-      "mode": "Car",
+      "mode": "Walk",
       "mins": 5,
-      "cost": 0,
-      "pay": "paid",
-      "line": "Car hire prepaid; fuel and parking in the day's costs"
+      "line": "To Whitechapel High St",
+      "cost": 0
      }
     },
     {
-     "id": "d4-snowdome",
-     "time": "11:15am",
-     "name": "SnowDome Snow Fun Park",
-     "cat": "park",
-     "lat": 52.62917,
-     "lng": -1.69187,
-     "cost": 18,
-     "costNote": "about £70 for 4",
-     "tip": "Real snow play, mini slope, snowy treehouse. ~1 hr. Gloves, waterproofs, dry socks.",
+     "id": "d4y-coffee",
+     "time": "8:10am",
+     "name": "Bread & coffee, Whitechapel High St",
+     "cat": "food",
+     "lat": 51.5157,
+     "lng": -0.0712,
+     "cost": 6,
+     "area": "Aldgate, London",
+     "meal": "Bread from a convenience store, plus a coffee",
+     "tip": "Coffee on the way to Aldgate East: Dulce Coffee & Kitchen (86 Whitechapel High St, speciality coffee), Exmouth Coffee Company (83 Whitechapel High St), Cafe Frei (near Aldgate East, weekdays from 7:30am), Treves & Hyde (by Aldgate). Costa (126 Whitechapel High St) opens 6am if the others aren't open. Christmas Eve hours may differ.",
+     "next": {
+      "mode": "Tube",
+      "mins": 25,
+      "line": "Aldgate East, Hammersmith & City line → Euston Square, walk 5 min",
+      "cost": 3,
+      "pay": "day"
+     }
+    },
+    {
+     "id": "d4y-euston",
+     "time": "9:15am",
+     "name": "London Euston: train to Tamworth",
+     "cat": "transport",
+     "lat": 51.5282,
+     "lng": -0.1337,
+     "wiki": "Euston railway station",
+     "cost": 0,
+     "tip": "Direct trains take about 1h05 (Avanti) to 1h45 (London Northwestern). Take one that arrives by about 12:00.",
      "book": {
       "need": "required",
-      "note": "Snow Fun Park for 4, ~11:15am.",
-      "link": "https://www.snowdome.co.uk/"
+      "note": "Train Euston → Tamworth, Thu 24 Dec, arriving by ~12:00 (Christmas Eve timetable: check). Advance fares are cheapest.",
+      "link": "https://www.nationalrail.co.uk/"
      },
      "next": {
-      "mode": "Car",
-      "mins": 5,
-      "cost": 0,
-      "pay": "paid",
-      "line": "Car hire prepaid; fuel and parking in the day's costs"
+      "mode": "Train",
+      "mins": 105,
+      "line": "Euston → Tamworth (Avanti or London Northwestern) · ticket bought ahead: see Bookings",
+      "cost": 25,
+      "pay": "paid"
      }
     },
     {
      "id": "d4-station",
      "time": "12:30pm",
-     "name": "Pick-up: Tamworth station",
+     "name": "Tamworth station: the family picks you up",
      "cat": "transport",
      "lat": 52.6374,
      "lng": -1.6869,
      "cost": 0.5,
      "wiki": "Tamworth railway station",
-     "tip": "Buffer to 1:00pm. If later than ~1:00pm, skip Broadway village.",
+     "tip": "Arrive by about 12:00; the family picks you up at 12:30pm (buffer to 1:00pm). If later than ~1:00pm, skip Broadway village.",
      "next": {
       "mode": "Car",
       "mins": 75,
@@ -1427,7 +1418,7 @@
      "time": "12:40pm",
      "name": "Picnic lunch in the car",
      "cat": "food",
-     "meal": "Packed from the Tesco groceries, eaten on the drive to the Cotswolds",
+     "meal": "Picnic lunch the family brings, eaten on the drive to the Cotswolds",
      "cost": 0
     },
     {
@@ -1554,15 +1545,15 @@
     "plan": [
      {
       "pray": "Subuh",
-      "time": "~6:30am",
-      "where": "At Drayton Manor Hotel",
-      "stop": "d4-breakfast"
+      "time": "~6:00am, before check-out",
+      "where": "At Hyatt Place",
+      "stop": "d4y-checkout"
      },
      {
-      "pray": "Zohor + Asar, jamak taqdim",
-      "time": "~12:05pm, after the snow park",
-      "where": "At the SnowDome (find a quiet corner)",
-      "stop": "d4-snowdome"
+      "pray": "Zohor + Asar, jamak ta'khir",
+      "time": "~1:55pm (Asar begins ~1:40pm)",
+      "where": "At Broadway Tower, on the drive",
+      "stop": "d4-tower"
      },
      {
       "pray": "Maghrib + Isyak, jamak ta'khir",

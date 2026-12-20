@@ -671,6 +671,7 @@ function planDay(i) {
     ${d.solat && !d.prayer ? `<details class="daynote" data-open-key="solat-${i}" ${OPEN.has('solat-' + i) ? 'open' : ''}><summary>Solat times</summary><p>${esc(d.solat)}</p></details>` : ''}
     ${checks.length ? `<details class="daynote" data-open-key="checks-${i}" ${OPEN.has('checks-' + i) ? 'open' : ''}><summary>Before the day: ${left ? `${left} of ${checks.length} to check` : 'all checked'}</summary><div class="checks">${checks.map(checkHtml).join('')}</div></details>` : ''}
     <div class="timeline">`;
+  if (d.plans && d.plans.after === 'start') html += plansHtml(d, i);
   pairs.filter(x => x.fromId === 'start').forEach(x => (html += legHtml(x)));
   d.stops.forEach((s, j) => {
     html += stopHtml(d, i, s, j, nums, pairs);
@@ -961,10 +962,12 @@ const planChoice = i => { const pl = T.days[i].plans, o = pl.options; return o.f
 function applyPlans() {
   T.days.forEach((d, i) => {
     if (!d.plans) return;
-    if (!d._base) { d._base = d.stops; d._basePray = (d.prayer && d.prayer.plan) || []; }
-    const o = planChoice(i), k = d._base.findIndex(x => x.id === d.plans.after) + 1;
+    if (!d._base) { d._base = d.stops; d._basePray = (d.prayer && d.prayer.plan) || []; d._baseStart = d.start; }
+    const o = planChoice(i), k = d.plans.after === 'start' ? 0 : d._base.findIndex(x => x.id === d.plans.after) + 1;
+    d.start = o.start || d._baseStart;   // an option can begin the day at another stay
     const at = k ? [{ ...d._base[k - 1], ...(o.next ? { next: o.next } : {}) }] : [];   // the leg on from the shared stop can differ per plan
-    d.stops = k ? [...d._base.slice(0, k - 1), ...at, ...(o.stops || []), ...d._base.slice(k), ...(o.end || [])] : [...d._base, ...(o.stops || []), ...(o.end || [])];
+    d.stops = k ? [...d._base.slice(0, k - 1), ...at, ...(o.stops || []), ...d._base.slice(k), ...(o.end || [])]
+      : d.plans.after === 'start' ? [...(o.stops || []), ...d._base, ...(o.end || [])] : [...d._base, ...(o.stops || []), ...(o.end || [])];
     if (d.prayer) d.prayer.plan = [...d._basePray, ...(o.prayer || [])];
   });
 }
