@@ -702,12 +702,15 @@ function nearbyHtml(view) {
 
 function expensesHtml(view) {
   const { est, act, actRm, byCur, estTotal, actTotal } = tripTotals();
-  const max = Math.max(1, ...est.map(e => e.rm), ...actRm);
+  // Each day's bar is its own estimate (full width); it fills as you log spending and turns red past the estimate.
   const bars = `<div class="bars">${T.days.map((d, i) => {
-    const c = DAY_COLOURS[i % DAY_COLOURS.length], cur = est[i].cur;
-    return `<div class="bar-row"><div class="bar-label"><a href="#day-${i + 1}">Day ${i + 1} · ${esc(d.title)}</a><span>${esc(local(act[i].toFixed(0), cur))} of ~${esc(local(est[i].total.toFixed(0), cur))}</span></div>
-      <div class="bar"><i class="est" style="width:${(est[i].rm / max * 100).toFixed(1)}%;background:${c}"></i><i style="width:${(actRm[i] / max * 100).toFixed(1)}%;background:${c}"></i></div></div>`;
-  }).join('')}</div><div class="legend"><span class="e">Estimated</span><span>Spent</span></div>`;
+    const c = DAY_COLOURS[i % DAY_COLOURS.length], cur = est[i].cur, e = est[i].total, a = act[i];
+    const over = a > e + 0.005, pct = over ? 100 : e > 0 ? a / e * 100 : 0;
+    const label = over ? `<b class="overby">${esc(local((a - e).toFixed(0), cur))} over</b> · ${esc(local(a.toFixed(0), cur))} of ~${esc(local(e.toFixed(0), cur))}`
+      : `${esc(local(a.toFixed(0), cur))} of ~${esc(local(e.toFixed(0), cur))}`;
+    return `<div class="bar-row${over ? ' over' : ''}"><div class="bar-label"><a href="#day-${i + 1}">Day ${i + 1} · ${esc(d.title)}</a><span>${label}</span></div>
+      <div class="bar" role="img" aria-label="Day ${i + 1}: ${esc(local(a.toFixed(0), cur))} spent of about ${esc(local(e.toFixed(0), cur))}${over ? ', over the estimate' : ''}"><i class="est" style="width:100%;background:${c}"></i><i class="fill" style="width:${pct.toFixed(1)}%;${over ? '' : `background:${c}`}"></i></div></div>`;
+  }).join('')}</div><div class="legend"><span class="e">Estimate (full bar)</span><span>Spent</span><span class="o">Over the estimate</span></div>`;
   const notes = `<p class="note">Costs are for one adult and exclude prepaid hotels, flights, trains and tickets. ${esc(T.trip.fareCapNote || '')}</p>
     <p class="note">${esc(T.trip.rateNote)} ${esc(T.trip.costNote)}</p>`;
   if (view === 'overview') {

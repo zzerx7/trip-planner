@@ -292,3 +292,8 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 .plansw button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit}
 .plansw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plans .muted{margin:8px 0 0;font-size:13px}
+/* Per-day budget bars: full width = the day's estimate; red with stripes when over */
+.bar-row.over .bar i.fill{background:repeating-linear-gradient(135deg,#d92d20 0 6px,#a8160c 6px 12px)}
+.bar-row.over .bar{outline:2px solid #d92d20;outline-offset:1px}
+.overby{color:light-dark(#b42318,#ff7a6e)}
+.legend span.o::before{background:repeating-linear-gradient(135deg,#d92d20 0 3px,#a8160c 3px 6px)}
