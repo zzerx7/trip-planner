@@ -2,7 +2,8 @@
 'use strict';
 
 const $ = s => document.querySelector(s);
-const wide = () => window.matchMedia('(min-width: 900px)').matches;
+// Side-by-side layout (panel beside the map): laptops, and phones held sideways.
+const wide = () => window.matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 520px)').matches;
 const DAY_COLOURS = ['#c8102e', '#0f62fe', '#00875a', '#8a3ffc', '#d97706', '#0e7490', '#be185d'];
 const HOTEL_COLOUR = '#14202b';
 // ?trip=london-sample opens examples/london-sample.json instead of trip.json,

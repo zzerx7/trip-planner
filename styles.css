@@ -297,3 +297,32 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 .bar-row.over .bar{outline:2px solid #d92d20;outline-offset:1px}
 .overby{color:light-dark(#b42318,#ff7a6e)}
 .legend span.o::before{background:repeating-linear-gradient(135deg,#d92d20 0 3px,#a8160c 3px 6px)}
+
+/* phones held sideways (short screens): plan beside the map, everything more compact */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--rail:52px}
+  .app{grid-template-columns:var(--rail) auto minmax(0,1fr)}
+  .mapwrap{grid-column:3}
+  .drawer{grid-column:2;position:static;width:min(400px,50vw);box-shadow:none}
+  .app[data-open=true] .scrim{display:none}
+  .rail{gap:1px;padding:calc(4px + env(safe-area-inset-top)) 3px calc(4px + env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left))}
+  .rail button{min-height:44px;padding:4px 1px 3px;gap:1px;font-size:9.5px;border-radius:10px}
+  .rail svg{width:20px;height:20px}
+  .dhead{padding:6px 8px 6px 12px}
+  .dhead h1{font-size:16px}
+  .dhead p{display:none}
+  .collapse{width:36px;height:36px;font-size:22px;border-radius:10px}
+  .days{padding:5px 8px;gap:5px}
+  .tab{min-height:34px;padding:4px 9px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .tab b{display:inline;font-size:13px}
+  .tab span{font-size:11px}
+  .panel{padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
+  .panel h2{font-size:20px}
+  .leaflet-control-zoom{display:none}
+  .legbar{bottom:calc(10px + env(safe-area-inset-bottom));padding:4px}
+  .legbar button{width:38px;height:38px}
+  .leaflet-control-attribution{font-size:9px}
+  .seg .lg{display:none}
+  .seg button{min-height:34px;padding:0 10px;font-size:13px}
+  .float-top{top:calc(6px + env(safe-area-inset-top))}
+}
