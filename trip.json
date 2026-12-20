@@ -48,17 +48,6 @@
    "note": "£90 to pay at the hotel. Bag drop in the morning, check-in ~3:00pm."
   },
   {
-   "id": "drayton",
-   "name": "Drayton Manor Hotel",
-   "address": "Drayton Manor Drive, Tamworth B78 3TW",
-   "lat": 52.6147,
-   "lng": -1.7155,
-   "city": "Tamworth",
-   "nights": "23–24 Dec (1 night)",
-   "note": "Thomas & Friends themed family room, Christmas Stay & Play package (prepaid).",
-   "checkout": "10:30am"
-  },
-  {
    "id": "bath",
    "name": "Hampton by Hilton Bath City",
    "address": "Avon Street, Bath",
@@ -137,7 +126,10 @@
    "type": "Flight",
    "title": "MH004 KLIA → London Heathrow T4",
    "when": "Mon 21 Dec, 9:15am → 3:25pm",
-   "booked": true
+   "booked": true,
+   "days": [
+    1
+   ]
   },
   {
    "id": "bk-transfer",
@@ -145,14 +137,21 @@
    "title": "Heathrow → Leman Locke (prepaid)",
    "when": "Mon 21 Dec, ~5:00pm",
    "detail": "Upgrade to a 7-seater for 5 people + 10 bags.",
-   "booked": true
+   "booked": true,
+   "days": [
+    1
+   ]
   },
   {
    "id": "bk-leman",
    "type": "Hotel",
    "title": "Leman Locke, Aldgate",
    "when": "21–23 Dec",
-   "booked": true
+   "booked": true,
+   "days": [
+    1,
+    3
+   ]
   },
   {
    "id": "bk-alamo",
@@ -160,7 +159,11 @@
    "title": "Alamo SUV: Heathrow → Manchester Airport",
    "when": "Wed 23 Dec 9:00am → Mon 28 Dec by 8:00pm",
    "detail": "Like-for-like fuel. Move the pickup to 9:00am.",
-   "booked": true
+   "booked": true,
+   "days": [
+    4,
+    8
+   ]
   },
   {
    "id": "bk-hyatt",
@@ -168,36 +171,44 @@
    "title": "Hyatt Place London City East (just you)",
    "when": "23–24 Dec",
    "detail": "£90 to pay at the hotel.",
-   "booked": true
-  },
-  {
-   "id": "bk-drayton",
-   "type": "Hotel",
-   "title": "Drayton Manor Hotel: Christmas Stay & Play",
-   "when": "23–24 Dec",
-   "detail": "Prepaid £430.",
-   "booked": true
+   "booked": true,
+   "days": [
+    3,
+    4
+   ]
   },
   {
    "id": "bk-bath",
    "type": "Hotel",
    "title": "Hampton by Hilton Bath City",
    "when": "24–25 Dec",
-   "booked": true
+   "booked": true,
+   "days": [
+    4,
+    5
+   ]
   },
   {
    "id": "bk-airbnb",
    "type": "Stay",
    "title": "Airbnb, Roath, Cardiff",
    "when": "25–28 Dec",
-   "booked": true
+   "booked": true,
+   "days": [
+    5,
+    8
+   ]
   },
   {
    "id": "bk-manchester",
    "type": "Hotel",
    "title": "Residence Inn Manchester Piccadilly",
    "when": "28–30 Dec",
-   "booked": true
+   "booked": true,
+   "days": [
+    8,
+    10
+   ]
   },
   {
    "id": "bk-oldtrafford",
@@ -206,7 +217,10 @@
    "when": "Tue 29 Dec, 10:30am",
    "detail": "Prepaid by the lead booker (£147).",
    "day": 8,
-   "booked": true
+   "booked": true,
+   "days": [
+    9
+   ]
   },
   {
    "id": "bk-avanti",
@@ -214,7 +228,10 @@
    "title": "Avanti 07:14 Manchester Piccadilly → London Euston",
    "when": "Wed 30 Dec",
    "detail": "Advance tickets: this train only.",
-   "booked": true
+   "booked": true,
+   "days": [
+    10
+   ]
   },
   {
    "id": "bk-parkplaza",
@@ -222,7 +239,11 @@
    "title": "Park Plaza London Victoria",
    "when": "30 Dec – 1 Jan",
    "detail": "Non-refundable. The card holder must be at check-in.",
-   "booked": true
+   "booked": true,
+   "days": [
+    10,
+    12
+   ]
   },
   {
    "id": "bk-eurostar",
@@ -230,7 +251,10 @@
    "title": "Eurostar 9044 London → Paris",
    "when": "Fri 1 Jan, 17:31 → 20:59",
    "detail": "Eurostar Plus; order 5 halal meals in the app.",
-   "booked": true
+   "booked": true,
+   "days": [
+    12
+   ]
   },
   {
    "id": "bk-auteuil",
@@ -238,7 +262,11 @@
    "title": "Auteuil Tour Eiffel",
    "when": "1–3 Jan",
    "detail": "Pay at the hotel; free cancellation ended 29 Dec.",
-   "booked": true
+   "booked": true,
+   "days": [
+    12,
+    14
+   ]
   },
   {
    "id": "bk-disney",
@@ -246,7 +274,11 @@
    "title": "Disney Hotel Cheyenne + 2-day park tickets",
    "when": "3–4 Jan",
    "detail": "Prepaid €1,049.06 incl. breakfast on 4 Jan.",
-   "booked": true
+   "booked": true,
+   "days": [
+    14,
+    15
+   ]
   },
   {
    "id": "bk-cdg",
@@ -254,7 +286,11 @@
    "title": "Residence Inn Paris CDG",
    "when": "4–5 Jan",
    "detail": "€268.39; free cancellation until 3 Jan 23:59.",
-   "booked": true
+   "booked": true,
+   "days": [
+    15,
+    16
+   ]
   },
   {
    "id": "bk-mh021",
@@ -262,7 +298,10 @@
    "title": "MH021 Paris CDG T2A → KLIA",
    "when": "Tue 5 Jan, 11:10am → 6:50am (+1)",
    "detail": "Online check-in opens 11:10am on 4 Jan.",
-   "booked": true
+   "booked": true,
+   "days": [
+    16
+   ]
   }
  ],
  "emergency": {
@@ -500,12 +539,6 @@
    "fareCap": true,
    "stay": "leman",
    "summary": "Tower of London at opening, Hamleys on Regent Street and lunch nearby, back to the hotel for Zohor + Asar, then the Uber Boat to Canary Wharf: The Clew and Cabot Square, sunset at Harbour Quay, the lit-up squares and the Roof Garden (optional), dinner at Chicken Shop, and Tower Bridge and St Katharine Docks at night on the way back.",
-   "extras": [
-    {
-     "label": "Courier bag(s) to Manchester (est.)",
-     "cost": 12
-    }
-   ],
    "stops": [
     {
      "id": "d2-breakfast",

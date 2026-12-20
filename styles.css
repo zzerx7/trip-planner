@@ -16,7 +16,10 @@
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;overflow:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* iPhones enlarge text when turned sideways otherwise */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+/* the side bar's column includes the notch / camera area on the left when the phone is sideways */
+:root{--railw:calc(var(--rail) + env(safe-area-inset-left))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
 p{margin:0}
@@ -28,7 +31,7 @@ button,input{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 
 /* ---------- layout: rail | panel | map ---------- */
-.app{position:fixed;inset:0;display:grid;grid-template-columns:var(--rail) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.app{position:fixed;inset:0;display:grid;grid-template-columns:var(--railw) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .rail{grid-column:1;grid-row:1;z-index:30;display:flex;flex-direction:column;gap:2px;
   padding:calc(8px + env(safe-area-inset-top)) 4px calc(8px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
   background:var(--railbg);color:#dbe3ea;overflow-y:auto;scrollbar-width:none}
@@ -49,10 +52,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 /* phones and small tablets: the panel slides over the map, leaving a sliver of map */
 @media (max-width:899px){
   :root{--rail:56px}
-  .app{grid-template-columns:var(--rail) minmax(0,1fr)}
+  .app{grid-template-columns:var(--railw) minmax(0,1fr)}
   .mapwrap{grid-column:2}
-  .drawer{grid-column:1/-1;position:absolute;top:0;bottom:0;left:var(--rail);width:min(440px,calc(100vw - var(--rail) - 44px));box-shadow:4px 0 18px rgb(0 0 0 / .25)}
-  .app[data-open=true] .scrim{display:block;grid-column:1/-1;position:absolute;top:0;bottom:0;left:var(--rail);right:0;z-index:15;border:0;padding:0;margin:0;background:rgb(0 0 0 / .28);cursor:pointer}
+  .drawer{grid-column:1/-1;position:absolute;top:0;bottom:0;left:var(--railw);width:min(440px,calc(100vw - var(--railw) - 44px));box-shadow:4px 0 18px rgb(0 0 0 / .25)}
+  .app[data-open=true] .scrim{display:block;grid-column:1/-1;position:absolute;top:0;bottom:0;left:var(--railw);right:0;z-index:15;border:0;padding:0;margin:0;background:rgb(0 0 0 / .28);cursor:pointer}
   .rail button{min-height:54px;font-size:10.5px}
   .dhead h1{font-size:18px}
   .dhead p{font-size:12px}
@@ -301,7 +304,7 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 /* phones held sideways (short screens): plan beside the map, everything more compact */
 @media (orientation:landscape) and (max-height:520px){
   :root{--rail:52px}
-  .app{grid-template-columns:var(--rail) auto minmax(0,1fr)}
+  .app{grid-template-columns:var(--railw) auto minmax(0,1fr)}
   .mapwrap{grid-column:3}
   .drawer{grid-column:2;position:static;width:min(400px,50vw);box-shadow:none}
   .app[data-open=true] .scrim{display:none}
@@ -325,4 +328,6 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
   .seg .lg{display:none}
   .seg button{min-height:34px;padding:0 10px;font-size:13px}
   .float-top{top:calc(6px + env(safe-area-inset-top))}
+  .leaflet-right{right:env(safe-area-inset-right)}
+  .float-top{max-width:calc(100% - 20px - env(safe-area-inset-right))}
 }

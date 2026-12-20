@@ -40,6 +40,7 @@ let T = null;                       // trip data
 let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
 S.routeMode = S.routeMode || 'full';
 S.booked = S.booked || {};
+for (const k of ['visited', 'spent', 'other', 'refs']) S[k] = S[k] || {};
 S.include = S.include || {};
 S.plan = S.plan || {};             // day index -> chosen alternative plan id
 delete S.poi;
@@ -436,8 +437,8 @@ function drawMap(view) {
     const h = stayById(id);
     if (!h) return;
     bounds.push([h.lat, h.lng]);
-    L.marker([h.lat, h.lng], { icon: pinIcon('H', HOTEL_COLOUR, true), title: h.name, zIndexOffset: -100 })
-      .bindPopup(stayPopup(h), POP).addTo(layer);
+    markers['stay:' + id] = L.marker([h.lat, h.lng], { icon: pinIcon('H', HOTEL_COLOUR, true), title: h.name, zIndexOffset: -100 })
+      .bindPopup(stayPopup(h), POP).addTo(layer);   // one pin per stay, shared by its hotel stops
   });
   days.forEach(([d, i]) => {
     const colour = DAY_COLOURS[i % DAY_COLOURS.length];
@@ -466,10 +467,11 @@ function drawMap(view) {
 // Everything that needs booking: trip bookings (flights, hotels, car, trains) from trip.json,
 // plus stops marked with "book".
 function bookingItems() {
-  const base = (T.bookings || []).map(b => ({ need: 'required', ...b, type: b.type || 'Booking' }));
+  // "days" in trip.json is the day numbers a booking covers: [day] or [first, last] (a hotel's check-in to check-out day).
+  const base = (T.bookings || []).map(b => ({ need: 'required', ...b, type: b.type || 'Booking', range: b.days ? [b.days[0] - 1, (b.days[1] || b.days[0]) - 1] : null }));
   const tickets = T.days.flatMap((d, i) => d.stops.filter(s => s.book && inPlan(s)).map(s => ({
     id: s.id, type: 'Ticket', title: s.name, when: `${fmtDay(d.date)}, ${s.flexible || s.time}`, detail: s.book.note,
-    need: s.book.need, link: s.book.link, cost: s.cost, cur: curOf(s, i), day: i
+    need: s.book.need, link: s.book.link, cost: s.cost, cur: curOf(s, i), day: i, range: [i, i]
   })));
   return base.concat(tickets);
 }
@@ -601,7 +603,7 @@ function stopHtml(d, i, s, j, nums, pairs) {
         ${s.book && !on ? `<div><span>Booking</span><span class="muted">${esc(s.book.note || '')} It joins your bookings list if you include it.</span></div>` : ''}
       </div>
       ${mapped(s) ? `${fromLine(from)}
-      <div class="row">${navButtons(p, from, arr ? arr.leg.mode : undefined)}${s.stay ? '' : `<button class="ghost" type="button" data-show="${esc(s.id)}">Show on map</button>`}</div>` : ''}
+      <div class="row">${navButtons(p, from, arr ? arr.leg.mode : undefined)}<button class="ghost" type="button" data-show="${esc(s.stay ? 'stay:' + s.stay : s.id)}">Show on map</button></div>` : ''}
       ${on && !s.stay && mapped(s) ? `<div class="track">
         <label class="check"><input type="checkbox" id="v-${esc(s.id)}" data-visit="${esc(s.id)}" ${S.visited[s.id] ? 'checked' : ''}>Visited</label>
         ${s.book ? `<label class="check"><input type="checkbox" id="bkc-${esc(s.id)}" data-booked="${esc(s.id)}" ${S.booked[s.id] ? 'checked' : ''}>Booked</label>` : ''}
@@ -738,16 +740,23 @@ function expensesHtml(view) {
     <h3>All days</h3>${bars}${notes}`;
 }
 
-function bookingsHtml() {
-  const items = bookingItems();
-  const todo = items.filter(b => !S.booked[b.id]).sort((a, b) => (a.need === 'required' ? 0 : 1) - (b.need === 'required' ? 0 : 1));
+// With a day picked above, only the bookings that cover that day; with All days, everything. Both in day order.
+const startOf = b => (b.range ? b.range[0] : 99);
+function bookingsHtml(view) {
+  const all = bookingItems(), one = view !== 'overview';
+  const items = (one ? all.filter(b => b.range && b.range[0] <= view && view <= b.range[1]) : all)
+    .sort((a, b) => startOf(a) - startOf(b));
+  const todo = items.filter(b => !S.booked[b.id]).sort((a, b) => startOf(a) - startOf(b) || (a.need === 'required' ? 0 : 1) - (b.need === 'required' ? 0 : 1));
   const done = items.filter(b => S.booked[b.id]);
+  const scope = one ? `<p class="when" style="color:${DAY_COLOURS[view % DAY_COLOURS.length]}">Day ${view + 1} · ${esc(fmtDay(T.days[view].date))}</p>` : '';
+  const lede = one ? `<p class="lede">Bookings for this day, including hotels you check in to or out of. Pick <b>All days</b> above to see every booking.</p>`
+    : `<p class="lede">Every booking for the trip, in day order. Pick a day above to see just that day's.</p>`;
   const checks = T.checks || [], checksLeft = checks.filter(c => !S.booked[c.id]).length;
-  return `<h2 id="bookings">Bookings</h2>
+  return `${scope}<h2 id="bookings">Bookings</h2>${lede}
     <div class="bar-row" style="margin-top:10px"><div class="bar-label"><span><b>${done.length} of ${items.length}</b> booked</span><span>${todo.filter(b => b.need === 'required').length} must-book left</span></div>
       <div class="bar"><i style="width:${(done.length / Math.max(1, items.length) * 100).toFixed(1)}%;background:var(--ok)"></i></div></div>
     <h4 class="sub">Still to book (${todo.length})</h4>
-    <div class="list">${todo.map(bookingHtml).join('') || '<p class="muted">Everything is booked.</p>'}</div>
+    <div class="list">${todo.map(bookingHtml).join('') || `<p class="muted">${items.length ? 'Everything is booked.' : 'Nothing to book for this day.'}</p>`}</div>
     ${done.length ? `<h4 class="sub">Booked (${done.length})</h4><div class="list">${done.map(bookingHtml).join('')}</div>` : ''}
     ${checks.length ? `<h4 class="sub">Checks before each day (${checksLeft} left)</h4>
       ${T.days.map((d, i) => checksFor(i).length ? `<details class="daynote" data-open-key="bchecks-${i}" ${OPEN.has('bchecks-' + i) ? 'open' : ''}><summary>Day ${i + 1} · ${esc(fmtDay(d.date))}: ${checksFor(i).filter(c => !S.booked[c.id]).length} of ${checksFor(i).length} left</summary><div class="checks">${checksFor(i).map(checkHtml).join('')}</div></details>` : '').join('')}` : ''}
@@ -784,7 +793,7 @@ function infoHtml() {
 function panelHtml(sec, view) {
   if (sec === 'nearby') return nearbyHtml(view);
   if (sec === 'expenses') return expensesHtml(view);
-  if (sec === 'bookings') return bookingsHtml();
+  if (sec === 'bookings') return bookingsHtml(view);
   if (sec === 'info') return infoHtml();
   return view === 'overview' ? planAll() : planDay(view);
 }
