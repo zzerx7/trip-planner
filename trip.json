@@ -1646,7 +1646,7 @@
      "tip": "Empty streets in soft Christmas-morning light. 25 mins. No drone.",
      "next": {
       "mode": "Car",
-      "mins": 45,
+      "mins": 42,
       "line": "A39 → A368 → B3134 over the Mendips → B3371 → B3135, into the gorge from the top · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
@@ -1657,18 +1657,18 @@
      "time": "10:00am",
      "name": "Cheddar Gorge: Black Rock",
      "cat": "view",
-     "lat": 51.2905,
-     "lng": -2.7414,
+     "lat": 51.288496,
+     "lng": -2.744581,
      "cost": 0,
      "wiki": "Cheddar Gorge",
      "area": "Cheddar",
      "tip": "National Trust lay-by, free. Cliffs from the valley floor. 15 mins. Sheep on the road.",
      "next": {
       "mode": "Car",
-      "mins": 5,
+      "mins": 2,
       "cost": 0,
       "pay": "paid",
-      "line": "Car hire prepaid; fuel and parking in the day's costs"
+      "line": "Down the gorge on the B3135 (Cliff Road) · Car hire prepaid; fuel and parking in the day's costs"
      }
     },
     {
@@ -1676,15 +1676,15 @@
      "time": "10:20am",
      "name": "Cheddar Gorge: Horseshoe Bend",
      "cat": "view",
-     "lat": 51.284,
-     "lng": -2.76,
+     "lat": 51.285066,
+     "lng": -2.760097,
      "cost": 1,
      "area": "Cheddar",
      "tip": "Pinnacles and wild goats, 25 mins. Caves, shops and maybe toilets shut today. Skip first if behind.",
      "next": {
       "mode": "Car",
-      "mins": 45,
-      "line": "Back up the gorge (B3135 → B3371) → B3134 → A38 north → A4174 → Clifton · Car hire prepaid; fuel and parking in the day's costs",
+      "mins": 35,
+      "line": "Down the gorge (B3135) through Cheddar → Shipham → A38 north → A4174 → A370 → A369 → Clifton · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
      }
@@ -1729,7 +1729,7 @@
      "tip": "Toilets. Reduced Christmas Day service (expect Costa only). 20 mins.",
      "next": {
       "mode": "Car",
-      "mins": 50,
+      "mins": 48,
       "line": "Over the old Severn Bridge (no toll) → M48 → M4 → A48(M) → A4161 → A469 · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
@@ -1747,7 +1747,7 @@
      "tip": "21–23 Wyeverne Rd, CF24 4BG. Separate women's hall. Recce for Sunday's nikah: entrance, parking, drop-off. Also pass Cathays Community Centre (jamuan).",
      "next": {
       "mode": "Car",
-      "mins": 12,
+      "mins": 9,
       "line": "A470 → Lloyd George Ave · Car hire prepaid; fuel and parking in the day's costs",
       "cost": 0,
       "pay": "paid"
@@ -1767,7 +1767,7 @@
      "tip": "Roald Dahl Plass, Wales Millennium Centre, Pierhead, Norwegian Church. Sunset ~4:08pm. 50 mins. Mermaid Quay car park (check it's open).",
      "next": {
       "mode": "Car",
-      "mins": 15,
+      "mins": 9,
       "cost": 0,
       "pay": "paid",
       "line": "Car hire prepaid; fuel and parking in the day's costs"
