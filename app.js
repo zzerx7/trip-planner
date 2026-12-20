@@ -40,6 +40,7 @@ let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
 S.routeMode = S.routeMode || 'full';
 S.booked = S.booked || {};
 S.include = S.include || {};
+S.plan = S.plan || {};             // day index -> chosen alternative plan id
 delete S.poi;
 let P = readStore(PHOTO_STORE, {});  // wiki title -> photo info, or null if none
 let R = readStore(ROUTE_STORE, {});  // cached routes from the routing service
@@ -674,6 +675,7 @@ function planDay(i) {
   d.stops.forEach((s, j) => {
     html += stopHtml(d, i, s, j, nums, pairs);
     pairs.filter(x => x.fromId === s.id).forEach(x => (html += legHtml(x)));
+    if (d.plans && s.id === d.plans.after) html += plansHtml(d, i);
   });
   return html + `</div>${d.end ? `<p class="note">${esc(d.end)}</p>` : ''}<p class="note">Tap a stop or a journey for details, directions and routes.</p>`;
 }
@@ -900,6 +902,8 @@ function bind() {
     if (r) { showRoute(r.dataset.route, r.dataset.prof); return; }
     const go = e.target.closest('[data-sec-go]');
     if (go) { setPanel(true, go.dataset.secGo); return; }
+    const pb = e.target.closest('[data-plan]');
+    if (pb) { S.plan[pb.dataset.planDay] = pb.dataset.plan; writeStore(STORE, S); applyPlans(); legIdx = 0; render(true); return; }
     const gd = e.target.closest('[data-goday]');
     if (gd) { goToStop(gd.dataset.goto, Number(gd.dataset.goday)); return; }
     const b = e.target.closest('[data-show]');
@@ -950,6 +954,27 @@ function normalize(t) {
   t.days.forEach(d => (d.city = d.city || t.trip.city));
 }
 
+/* ---------- alternative plans (e.g. Plan A / Plan B after a stop) ---------- */
+// A day's "plans" holds options; the chosen one's stops go in after plans.after,
+// any "end" stops close the day after the shared ones, and its prayer entries join the day's own. The choice is saved on the device.
+const planChoice = i => { const pl = T.days[i].plans, o = pl.options; return o.find(x => x.id === S.plan[i]) || o[0]; };
+function applyPlans() {
+  T.days.forEach((d, i) => {
+    if (!d.plans) return;
+    if (!d._base) { d._base = d.stops; d._basePray = (d.prayer && d.prayer.plan) || []; }
+    const o = planChoice(i), k = d._base.findIndex(x => x.id === d.plans.after) + 1;
+    const at = k ? [{ ...d._base[k - 1], ...(o.next ? { next: o.next } : {}) }] : [];   // the leg on from the shared stop can differ per plan
+    d.stops = k ? [...d._base.slice(0, k - 1), ...at, ...(o.stops || []), ...d._base.slice(k), ...(o.end || [])] : [...d._base, ...(o.stops || []), ...(o.end || [])];
+    if (d.prayer) d.prayer.plan = [...d._basePray, ...(o.prayer || [])];
+  });
+}
+function plansHtml(d, i) {
+  const pl = d.plans, o = planChoice(i);
+  return `<div class="plans"><p class="when">${esc(pl.label || 'Choose a plan')}</p>
+    <div class="plansw" role="group" aria-label="${esc(pl.label || 'Choose a plan')}">${pl.options.map(x => `<button type="button" data-plan-day="${i}" data-plan="${esc(x.id)}" aria-pressed="${x.id === o.id}">${esc(x.name)}</button>`).join('')}</div>
+    ${o.summary ? `<p class="muted">${esc(o.summary)}</p>` : ''}</div>`;
+}
+
 async function start() {
   try { localStorage.removeItem('trip-planner:poi:v1'); } catch { /* old nearby-search cache */ }
   if (!S.ui || !SECTIONS.includes(S.ui.sec)) S.ui = { open: wide(), sec: 'plan' };
@@ -963,8 +988,9 @@ async function start() {
     return;
   }
   normalize(T);
+  applyPlans();
   // Things trip.json marks as already booked start ticked, until you untick them here.
-  [...(T.bookings || []), ...T.days.flatMap(d => d.stops.filter(s => s.book).map(s => ({ id: s.id, booked: s.book.booked })))]
+  [...(T.bookings || []), ...T.days.flatMap(d => [...d.stops, ...(d.plans ? d.plans.options.flatMap(o => [...(o.stops || []), ...(o.end || [])]) : [])].filter(s => s.book).map(s => ({ id: s.id, booked: s.book.booked })))]
     .forEach(b => { if (b.booked && !(b.id in S.booked)) S.booked[b.id] = true; });
   document.title = T.trip.title;
   $('#title').innerHTML = `${esc(T.trip.title)}${T.trip.sample ? '<span class="badge">Sample</span>' : ''}`;

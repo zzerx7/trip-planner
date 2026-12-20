@@ -285,3 +285,10 @@ dialog::backdrop{background:rgb(0 0 0 / .5)}
 .tag.meal{background:#fde8e3;color:#9a3412}
 .tag.pray{background:#e6f0ff;color:#1e4fa3}
 .mode.Flight{background:#4b5563;color:#fff}
+/* Plan A / Plan B switch inside a day's timeline */
+.plans{margin:10px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}
+.plans .when{margin:0 0 6px;font-weight:600}
+.plansw{display:flex;gap:6px;flex-wrap:wrap}
+.plansw button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit}
+.plansw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plans .muted{margin:8px 0 0;font-size:13px}

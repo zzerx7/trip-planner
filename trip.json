@@ -38,6 +38,16 @@
    "nights": "21–23 Dec (2 nights)"
   },
   {
+   "id": "hyatt",
+   "name": "Hyatt Place London City East",
+   "address": "Whitechapel, London E1",
+   "lat": 51.5169512,
+   "lng": -0.0684427,
+   "city": "Whitechapel, London",
+   "nights": "23–24 Dec (1 night, on your own)",
+   "note": "£90 to pay at the hotel. Bag drop in the morning, check-in ~3:00pm."
+  },
+  {
    "id": "drayton",
    "name": "Drayton Manor Hotel",
    "address": "Drayton Manor Drive, Tamworth B78 3TW",
@@ -150,6 +160,14 @@
    "title": "Alamo SUV: Heathrow → Manchester Airport",
    "when": "Wed 23 Dec 9:00am → Mon 28 Dec by 8:00pm",
    "detail": "Like-for-like fuel. Move the pickup to 9:00am.",
+   "booked": true
+  },
+  {
+   "id": "bk-hyatt",
+   "type": "Hotel",
+   "title": "Hyatt Place London City East (just you)",
+   "when": "23–24 Dec",
+   "detail": "£90 to pay at the hotel.",
    "booked": true
   },
   {
@@ -481,7 +499,7 @@
    "cur": "GBP",
    "fareCap": true,
    "stay": "leman",
-   "summary": "Tower of London, Leadenhall, Horizon 22, Tower Bridge, Borough Market and the South Bank, the Paddington Bear Experience, then an Uber Boat to an igloo fondue dinner at Canary Wharf.",
+   "summary": "Tower of London at opening, Hamleys on Regent Street and lunch nearby, back to the hotel for Zohor + Asar, then the Uber Boat to Canary Wharf: The Clew and Cabot Square, sunset at Harbour Quay, the lit-up squares and the Roof Garden (optional), dinner at Chicken Shop, and Tower Bridge and St Katharine Docks at night on the way back.",
    "extras": [
     {
      "label": "Courier bag(s) to Manchester (est.)",
@@ -514,44 +532,100 @@
      "cost": 35,
      "costNote": "£152 for 5",
      "wiki": "Tower of London",
-     "tip": "Crown Jewels first, Yeoman Warder tour, White Tower, ravens. Water and toilets ~10:30am. Tower Hill Playground after (15 mins, can cut).",
+     "tip": "Crown Jewels first (queue is shortest at opening), then the White Tower, the walls and the ravens. Skip the Yeoman Warder tour to be out by 11:00am.",
      "book": {
       "need": "required",
       "note": "Timed tickets for 9:00am.",
       "link": "https://www.hrp.org.uk/tower-of-london/"
      },
      "next": {
+      "mode": "Tube",
+      "mins": 30,
+      "line": "District/Circle line Tower Hill → Embankment, then Bakerloo line → Oxford Circus",
+      "cost": 3,
+      "capped": true,
+      "pay": "day"
+     }
+    },
+    {
+     "id": "d2-hamleys",
+     "time": "11:35am",
+     "name": "Hamleys, Regent Street",
+     "cat": "shop",
+     "lat": 51.5128,
+     "lng": -0.1402,
+     "cost": 0,
+     "wiki": "Hamleys",
+     "area": "Regent Street, London",
+     "tip": "Seven floors of toys; very busy two days before Christmas.",
+     "next": {
       "mode": "Walk",
-      "mins": 10,
-      "line": "Back to the hotel",
+      "mins": 4,
+      "line": "Regent St → Kingly St",
       "cost": 0
+     }
+    },
+    {
+     "id": "d2-lunch",
+     "time": "12:45pm",
+     "name": "Lunch near Oxford Street (Kingly Court)",
+     "cat": "food",
+     "lat": 51.5127,
+     "lng": -0.1388,
+     "cost": 20,
+     "area": "Soho, London",
+     "meal": "Lunch near Regent St and Oxford St (halal options listed)",
+     "tip": "Halal-friendly options near Hamleys (check halal when you order): Darjeeling Express, Kingly Court (all meat certified halal; book); Le Bab, Kingly Court (quickest); Dishoom Carnaby (halal dishes; book); Ramo Ramen, Beak St (chicken only halal); Coqfighter Soho (fully halal, ~8 min); Naroon Fitzrovia (Persian, ~8 min); Grilandia, Hanover St (~5 min).",
+     "next": {
+      "mode": "Train",
+      "mins": 35,
+      "line": "Walk 12 min to Tottenham Court Road, Elizabeth line → Whitechapel, walk 12 min",
+      "cost": 3,
+      "capped": true,
+      "pay": "covered"
      }
     },
     {
      "id": "d2-noon",
-     "time": "11:35am",
+     "time": "1:55pm",
      "name": "Back at the hotel: Zohor + Asar",
      "cat": "hotel",
      "stay": "leman",
-     "tip": "Toilets, snack, water. Or pray at Markazi Masjid (~6 mins) or BBC Masjid (on the way to Leadenhall).",
+     "tip": "Short rest before the boat.",
      "next": {
       "mode": "Walk",
-      "mins": 15,
-      "line": "Leman St → Aldgate → Leadenhall St",
+      "mins": 12,
+      "line": "Leman St → Tower Hill → Tower Pier",
       "cost": 0
      }
     },
     {
-     "id": "d2-leadenhall",
-     "time": "12:35pm",
-     "name": "Leadenhall Market",
-     "cat": "sight",
-     "lat": 51.5128,
-     "lng": -0.0835,
+     "id": "d2-pier",
+     "time": "2:35pm",
+     "name": "Tower Pier: Uber Boat to Canary Wharf",
+     "cat": "transport",
+     "lat": 51.507367,
+     "lng": -0.079182,
      "cost": 0,
-     "flexible": "12:35pm, 15 mins (can cut)",
-     "wiki": "Leadenhall Market",
-     "tip": "Victorian roof and Christmas tree.",
+     "wiki": "Tower Millennium Pier",
+     "tip": "Boats about every 20 min; check the times on the Uber Boat app.",
+     "next": {
+      "mode": "Boat",
+      "mins": 25,
+      "line": "Uber Boat, Tower Pier → Canary Wharf Pier",
+      "cost": 8,
+      "pay": "day"
+     }
+    },
+    {
+     "id": "d2-clew",
+     "time": "3:05pm",
+     "name": "The Clew",
+     "cat": "sight",
+     "lat": 51.5044924,
+     "lng": -0.0231401,
+     "cost": 0,
+     "area": "Canary Wharf, London",
      "next": {
       "mode": "Walk",
       "mins": 3,
@@ -559,111 +633,222 @@
      }
     },
     {
-     "id": "d2-horizon",
-     "time": "1:00pm",
-     "name": "Horizon 22 viewing gallery",
-     "cat": "view",
-     "lat": 51.5145,
-     "lng": -0.0829,
+     "id": "d2-cabotsq",
+     "time": "3:15pm",
+     "name": "Cabot Square",
+     "cat": "sight",
+     "lat": 51.50528,
+     "lng": -0.02222,
      "cost": 0,
-     "wiki": "22 Bishopsgate",
-     "tip": "~40 mins. City and Tower Bridge views. Free.",
-     "book": {
-      "need": "required",
-      "note": "Free timed ticket for 1:00pm.",
-      "link": "https://horizon22.co.uk/"
-     },
+     "wiki": "Cabot Square",
+     "area": "Canary Wharf, London",
      "next": {
       "mode": "Walk",
-      "mins": 22,
-      "line": "Bishopsgate → Fenchurch St → Tower Hill → Tower Bridge",
+      "mins": 12,
+      "line": "Past Canada Square and Jubilee Park",
       "cost": 0
      }
     },
     {
-     "id": "d2-bridge",
-     "time": "2:05pm",
-     "name": "Tower Bridge & Shad Thames",
+     "id": "d2-harbourquay",
+     "time": "3:40pm",
+     "name": "Sunset at Harbour Quay",
      "cat": "view",
-     "lat": 51.5056,
-     "lng": -0.0753,
-     "cost": 5,
-     "costNote": "hot chocolate",
-     "wiki": "Tower Bridge",
-     "tip": "Horselydown Old Stairs photo at low tide only (check tide times). Hot chocolate at Chocolate Bar by Bullion, 20 mins (takeaway if late).",
+     "lat": 51.5018997,
+     "lng": -0.0139334,
+     "cost": 0,
+     "area": "Canary Wharf, London",
+     "tip": "Sunset 3:53pm.",
      "next": {
       "mode": "Walk",
-      "mins": 20,
-      "line": "Thames Path past Hay's Galleria; London Bridge photo on the way",
+      "mins": 5,
       "cost": 0
      }
     },
     {
-     "id": "d2-borough",
-     "time": "2:55pm",
-     "name": "Lunch to go: Borough Market",
-     "cat": "food",
-     "lat": 51.50556,
-     "lng": -0.09083,
-     "cost": 15,
-     "costNote": "about £75 for 5",
-     "wiki": "Borough Market",
-     "tip": "Halal stalls, JUMA Kitchen kubba bowl, Turnips chocolate strawberries. Eat while walking the South Bank.",
-     "next": {
+     "id": "d2-jubilee",
+     "time": "4:10pm",
+     "name": "Jubilee Park",
+     "cat": "park",
+     "lat": 51.503,
+     "lng": -0.0177,
+     "cost": 0,
+     "optional": true,
+     "area": "Canary Wharf, London",
+     "tip": "Christmas lights after dark.",
+     "skip": {
       "mode": "Walk",
-      "mins": 45,
-      "line": "South Bank: Globe → Millennium Bridge (St Paul's photo) → Tate Modern (toilets) → County Hall",
+      "mins": 8,
+      "line": "To the prayer room, 2 Churchill Place",
       "cost": 0
      },
-     "meal": "Lunch to go from the halal stalls, eaten along the South Bank"
-    },
-    {
-     "id": "d2-paddington",
-     "time": "4:30pm",
-     "name": "Paddington Bear Experience",
-     "cat": "museum",
-     "lat": 51.5019,
-     "lng": -0.1189,
-     "cost": 30,
-     "costNote": "about £150 for 5",
-     "wiki": "County Hall, London",
-     "tip": "Be there by 4:00pm (buffer); last entry 4:45pm. About 70 mins.",
-     "book": {
-      "need": "required",
-      "note": "Timed tickets for 4:30pm."
-     },
      "next": {
-      "mode": "Boat",
-      "mins": 45,
-      "line": "Uber Boat RB1, London Eye Pier → Canary Wharf Pier (first boat after 5:40pm), then walk 10 mins",
-      "cost": 8,
-      "pay": "day"
+      "mode": "Walk",
+      "mins": 2,
+      "cost": 0
      }
     },
     {
-     "id": "d2-skuna",
-     "time": "7:00pm",
-     "name": "Igloo boat fondue dinner: Skuna Boats",
-     "cat": "food",
-     "lat": 51.5076,
-     "lng": -0.023,
-     "cost": 52,
-     "costNote": "about £250–270 for 5",
-     "tip": "Ask for the halal fondue. Prayer room: Canary Wharf Interfaith Prayer Room, 2 Churchill Place (check evening access).",
-     "book": {
-      "need": "required",
-      "note": "90-min slot at 7:00pm; ask for halal fondue."
+     "id": "d2-reuters",
+     "time": "4:20pm",
+     "name": "Reuters Plaza",
+     "cat": "sight",
+     "lat": 51.5043,
+     "lng": -0.0187,
+     "cost": 0,
+     "optional": true,
+     "area": "Canary Wharf, London",
+     "tip": "The news ticker lit up.",
+     "skip": {
+      "mode": "Walk",
+      "mins": 5,
+      "line": "To the prayer room, 2 Churchill Place",
+      "cost": 0
      },
+     "next": {
+      "mode": "Walk",
+      "mins": 4,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-adams",
+     "time": "4:35pm",
+     "name": "Adam's Plaza Bridge",
+     "cat": "sight",
+     "lat": 51.5058084,
+     "lng": -0.019151,
+     "cost": 0,
+     "optional": true,
+     "area": "Canary Wharf, London",
+     "skip": {
+      "mode": "Walk",
+      "mins": 5,
+      "line": "To the prayer room, 2 Churchill Place",
+      "cost": 0
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 2,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-roofgarden",
+     "time": "4:40pm",
+     "name": "Crossrail Place Roof Garden",
+     "cat": "park",
+     "lat": 51.5061,
+     "lng": -0.0175,
+     "cost": 0,
+     "optional": true,
+     "wiki": "Crossrail Place",
+     "area": "Canary Wharf, London",
+     "tip": "Covered garden; check its evening hours.",
+     "skip": {
+      "mode": "Walk",
+      "mins": 5,
+      "line": "To the prayer room, 2 Churchill Place",
+      "cost": 0
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 4,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-cabotplace",
+     "time": "5:00pm",
+     "name": "Cabot Place",
+     "cat": "shop",
+     "lat": 51.5047,
+     "lng": -0.0195,
+     "cost": 0,
+     "optional": true,
+     "area": "Canary Wharf, London",
+     "tip": "Indoor shops and toilets.",
+     "skip": {
+      "mode": "Walk",
+      "mins": 5,
+      "line": "To the prayer room, 2 Churchill Place",
+      "cost": 0
+     },
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-prayer",
+     "time": "5:20pm",
+     "name": "Maghrib + Isyak: Canary Wharf prayer room",
+     "cat": "mosque",
+     "lat": 51.5047,
+     "lng": -0.015,
+     "cost": 0,
+     "area": "Canary Wharf, London",
+     "tip": "Interfaith Prayer Room, 2 Churchill Place. Evening access not confirmed: check, or pray at the hotel later.",
+     "next": {
+      "mode": "Walk",
+      "mins": 4,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-dinner",
+     "time": "6:00pm",
+     "name": "Dinner: Chicken Shop, Jubilee Place",
+     "cat": "food",
+     "lat": 51.5031413,
+     "lng": -0.0185209,
+     "cost": 25,
+     "costNote": "your budget",
+     "area": "Canary Wharf, London",
+     "meal": "Restaurant: rotisserie chicken (check it is halal; backup: halal places in Whitechapel, 5 min on the Elizabeth line)",
      "next": {
       "mode": "DLR",
-      "mins": 17,
-      "line": "West India Quay → Tower Gateway, then walk 5 mins",
+      "mins": 15,
+      "line": "Canary Wharf → Tower Gateway (direct)",
       "cost": 3,
       "capped": true,
-      "to": "hotel",
-      "pay": "day"
-     },
-     "meal": "Restaurant: igloo boat fondue (ask for halal)"
+      "pay": "covered"
+     }
+    },
+    {
+     "id": "d2-towerwharf",
+     "time": "7:30pm",
+     "name": "Tower Bridge & the Tower at night",
+     "cat": "view",
+     "lat": 51.5063,
+     "lng": -0.076,
+     "cost": 0,
+     "wiki": "Tower Bridge",
+     "tip": "Tower Bridge lit up and the Tower floodlit, from Tower Wharf by the river.",
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d2-stkats",
+     "time": "7:50pm",
+     "name": "St Katharine Docks at night",
+     "cat": "sight",
+     "lat": 51.507006,
+     "lng": -0.071476,
+     "cost": 0,
+     "wiki": "St Katharine Docks",
+     "tip": "Boats and lights in the marina.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "line": "Back to Leman Locke",
+      "cost": 0,
+      "to": "hotel"
+     }
     }
    ],
    "prayer": {
@@ -677,45 +862,43 @@
      },
      {
       "pray": "Zohor + Asar, jamak",
-      "time": "~12:05pm",
-      "where": "Back at the hotel (or Markazi Masjid, 9–11 Christian St, ~6 mins)",
+      "time": "~1:55pm (Asar begins 1:37pm)",
+      "where": "Back at Leman Locke",
       "stop": "d2-noon"
      },
      {
-      "pray": "Maghrib + Isyak, jamak",
-      "time": "~9:10pm, after dinner",
-      "where": "Back at the hotel"
+      "pray": "Maghrib + Isyak",
+      "time": "~5:20pm: jamak taqdim, or Isyak once it begins at 5:51pm",
+      "where": "Canary Wharf Interfaith Prayer Room, 2 Churchill Place (check evening access)",
+      "stop": "d2-prayer"
      }
     ],
-    "note": "Other masjids nearby: BBC Masjid (16 Toynbee St), East London Mosque."
+    "note": "Other masjids near the hotel: Markazi Masjid (9–11 Christian St), East London Mosque."
    },
    "tz": "Europe/London"
   },
   {
    "date": "2026-12-23",
-   "title": "Car pickup → Windsor → Drayton Manor",
-   "city": "Tamworth",
+   "title": "Your day in London",
+   "city": "London",
    "cur": "GBP",
-   "fareCap": false,
+   "fareCap": true,
+   "tz": "Europe/London",
    "start": "leman",
-   "stay": "drayton",
-   "summary": "Elizabeth line to Heathrow, pick up the Alamo SUV at 9:00am, photo stops at Windsor Castle and LEGOLAND, then Drayton Manor: Thomas Land, panto, grotto and the lake show. One adult stays in London tonight.",
-   "extras": [
-    {
-     "label": "Fuel",
-     "cost": 4
-    }
-   ],
+   "stay": "hyatt",
+   "summary": "The family drives to Windsor and Drayton Manor; you have a day in London with stationery and novelty shops. Bags to Hyatt Place, breakfast, Big Ben and Westminster, the Uber Boat to Borough Market and The Shard, back over Tower Bridge to pray (in your room if you can check in early, else East London Mosque), then the West End Christmas walk from Covent Garden to Selfridges.",
+   "prayer": {
+    "place": "London",
+    "plan": [
+     {
+      "pray": "Subuh",
+      "time": "Before check-out",
+      "where": "At Leman Locke",
+      "stop": "d3-checkout"
+     }
+    ]
+   },
    "stops": [
-    {
-     "id": "d3-breakfast",
-     "time": "6:35am",
-     "name": "Breakfast: Leman Locke (apartment)",
-     "cat": "hotel",
-     "meal": "Cooked in the apartment kitchen, from the Day 1 groceries",
-     "cost": 0,
-     "stay": "leman"
-    },
     {
      "id": "d3-checkout",
      "time": "7:00am",
@@ -723,188 +906,428 @@
      "cat": "hotel",
      "stay": "leman",
      "checkout": true,
-     "tip": "Hand the London bags to storage until 30 Dec.",
      "next": {
       "mode": "Walk",
-      "mins": 12,
-      "line": "Check out 7:00am; Leman St → Whitechapel Rd",
+      "mins": 8,
+      "line": "Leman St → Commercial Rd",
       "cost": 0
      }
     },
     {
-     "id": "d3-whitechapel",
-     "time": "7:25am",
-     "name": "Whitechapel station: Elizabeth line",
-     "cat": "transport",
-     "lat": 51.5195,
-     "lng": -0.0612,
-     "cost": 0,
-     "wiki": "Whitechapel station",
-     "tip": "Peak time: board with bags by the doors.",
+     "id": "d3-bagdrop",
+     "time": "7:10am",
+     "name": "Bag drop: Hyatt Place London City East",
+     "cat": "hotel",
+     "stay": "hyatt",
+     "tip": "Leave your bag until check-in at ~3:00pm.",
      "next": {
-      "mode": "Train",
-      "mins": 50,
-      "line": "Elizabeth line to Heathrow T2&3, then walk to T3 bus stops 17/18 and the free Alamo shuttle",
-      "cost": 13,
+      "mode": "Walk",
+      "mins": 5,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-breakfast",
+     "time": "7:30am",
+     "name": "Slow breakfast near Aldgate",
+     "cat": "food",
+     "lat": 51.5178,
+     "lng": -0.0672,
+     "cost": 8,
+     "area": "Whitechapel, London",
+     "meal": "Café breakfast, take your time (check halal)",
+     "tip": "Easy morning: no rush until about 8:30.",
+     "next": {
+      "mode": "Tube",
+      "mins": 25,
+      "line": "Walk to Aldgate East, District line → Westminster",
+      "cost": 3,
+      "capped": true,
       "pay": "day"
      }
     },
     {
-     "id": "d3-alamo",
-     "time": "8:40am",
-     "name": "Car pickup: Alamo Heathrow",
-     "cat": "transport",
-     "lat": 51.4818,
-     "lng": -0.433,
-     "cost": 0,
-     "tip": "Pickup 9:00am. Photo/video the car and fuel gauge; check ULEZ; load the Waze stops. Toilets here.",
-     "next": {
-      "mode": "Car",
-      "mins": 25,
-      "line": "M25 → M4 J6 → A332 · Car hire prepaid; fuel and parking in the day's costs",
-      "cost": 0,
-      "pay": "paid"
-     }
-    },
-    {
-     "id": "d3-windsor",
-     "time": "9:30am",
-     "name": "Windsor Castle (photo stop)",
+     "id": "d3-westminster",
+     "time": "9:00am",
+     "name": "Big Ben & Westminster",
      "cat": "sight",
-     "lat": 51.4839,
-     "lng": -0.6044,
-     "cost": 1,
-     "costNote": "parking",
-     "wiki": "Windsor Castle",
-     "tip": "15 mins from the Long Walk / Castle Hill. Short-stay car park, e.g. Alexandra Gardens.",
-     "next": {
-      "mode": "Car",
-      "mins": 10,
-      "cost": 0,
-      "pay": "paid",
-      "line": "Car hire prepaid; fuel and parking in the day's costs"
-     }
-    },
-    {
-     "id": "d3-legoland",
-     "time": "9:55am",
-     "name": "LEGOLAND sign (photo stop)",
-     "cat": "sight",
-     "lat": 51.4637,
-     "lng": -0.6497,
+     "lat": 51.5007,
+     "lng": -0.1246,
      "cost": 0,
-     "wiki": "Legoland Windsor Resort",
-     "tip": "From outside at the Winkfield Rd entrance only: don't drive into the paid car park.",
-     "next": {
-      "mode": "Car",
-      "mins": 70,
-      "line": "M4 → A404 → M40; getaway traffic may add 20–40 mins · Car hire prepaid; fuel and parking in the day's costs",
-      "cost": 0,
-      "pay": "paid"
-     }
-    },
-    {
-     "id": "d3-warwick",
-     "time": "11:20am",
-     "name": "Warwick Services (M40)",
-     "cat": "transport",
-     "lat": 52.2186,
-     "lng": -1.5029,
-     "cost": 3,
-     "costNote": "snacks",
-     "wiki": "Warwick services",
-     "tip": "Toilets, stretch, water. 15 mins.",
-     "next": {
-      "mode": "Car",
-      "mins": 55,
-      "line": "M40 → M42 → A5 → A4091 · Car hire prepaid; fuel and parking in the day's costs",
-      "cost": 0,
-      "pay": "paid"
-     },
-     "meal": "Snacks at the services"
-    },
-    {
-     "id": "d3-hotel",
-     "time": "12:25pm",
-     "name": "Arrive: Drayton Manor Hotel",
-     "cat": "hotel",
-     "stay": "drayton",
-     "tip": "Collect park tickets, confirm the grotto/panto slots and 24 Dec breakfast, leave the overnight bag. Zohor + Asar here; packed lunch.",
+     "wiki": "Big Ben",
+     "area": "Westminster, London",
+     "tip": "Parliament Square, Westminster Abbey from outside and the view from Westminster Bridge. Quiet in the morning.",
      "next": {
       "mode": "Walk",
-      "mins": 10,
-      "line": "Hotel → park entrance → Thomas Land",
+      "mins": 5,
+      "line": "To Westminster Pier, by the bridge",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-wpier",
+     "time": "9:50am",
+     "name": "Westminster Pier: Uber Boat",
+     "cat": "transport",
+     "lat": 51.5017,
+     "lng": -0.1235,
+     "cost": 0,
+     "wiki": "Westminster Millennium Pier",
+     "tip": "Boats run about every 20 min. Tap in with contactless at the pier.",
+     "next": {
+      "mode": "Boat",
+      "mins": 30,
+      "line": "Uber Boat Westminster → London Bridge City, walk 8 min to Borough Market",
+      "cost": 9,
+      "pay": "day"
+     }
+    },
+    {
+     "id": "d3-borough",
+     "time": "10:30am",
+     "name": "Borough Market",
+     "cat": "sight",
+     "lat": 51.5055,
+     "lng": -0.091,
+     "cost": 0,
+     "area": "Southwark, London",
+     "wiki": "Borough Market",
+     "tip": "Browse first, before the lunch crowds. Busy in the week before Christmas.",
+     "next": {
+      "mode": "Walk",
+      "mins": 2,
       "cost": 0
      }
     },
     {
      "id": "d3-lunch",
-     "time": "12:55pm",
-     "name": "Packed lunch: Drayton Manor Hotel",
-     "cat": "hotel",
-     "meal": "Packed lunch in the hotel lobby or the car (no halal food listed at the park or hotel)",
-     "cost": 0,
-     "stay": "drayton"
+     "time": "11:10am",
+     "name": "Lunch: Borough Market",
+     "cat": "food",
+     "lat": 51.5052,
+     "lng": -0.0905,
+     "cost": 15,
+     "area": "Southwark, London",
+     "meal": "Early lunch from the stalls (ask each stall about halal)",
+     "tip": "Early lunch so you are done before your Shard slot.",
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
+      "line": "Stoney St → Joiner St entrance",
+      "cost": 0
+     }
     },
     {
-     "id": "d3-park",
-     "time": "1:25pm",
-     "name": "Drayton Manor: Thomas Land, panto & grotto",
-     "cat": "park",
-     "lat": 52.6085,
-     "lng": -1.715,
-     "cost": 0,
-     "costNote": "in the prepaid package",
-     "wiki": "Drayton Manor Resort",
-     "tip": "Thomas Land loop ~80 mins → Aladdin panto ~3:00pm → Grotto ~4:00pm → lit-up rides → Lake Show ~5:40pm (times TBC). Check which rides run on the park app.",
+     "id": "d3-shard",
+     "time": "11:45am",
+     "name": "The View from The Shard",
+     "cat": "view",
+     "lat": 51.5045,
+     "lng": -0.0865,
+     "cost": 32,
+     "area": "London Bridge",
+     "wiki": "The Shard",
+     "flexible": "11:45am slot",
+     "tip": "Allow about an hour. Ticket prices vary by date (about £27–51); book a timed slot online.",
      "book": {
       "need": "required",
-      "note": "Ask the hotel for grotto (~4:00pm) and panto (~3:00pm) slots."
+      "note": "Book a timed slot (~11:45am). Weekday hours may start at 11am, so check on the official site. Closed 25 and 31 Dec.",
+      "link": "https://www.theviewfromtheshard.com/"
      },
      "next": {
       "mode": "Walk",
+      "mins": 20,
+      "line": "Along the Thames path past HMS Belfast",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-towerbridge",
+     "time": "1:05pm",
+     "name": "Tower Bridge",
+     "cat": "sight",
+     "lat": 51.5055,
+     "lng": -0.0754,
+     "cost": 0,
+     "wiki": "Tower Bridge",
+     "tip": "Walk across for the view; free.",
+     "next": {
+      "mode": "Tube",
+      "mins": 20,
+      "line": "Walk to Tower Hill, District line 1 stop → Aldgate East, walk 5 min",
+      "cost": 0,
+      "capped": true,
+      "pay": "covered"
+     }
+    },
+    {
+     "id": "d3-covent",
+     "time": "2:45pm",
+     "name": "Covent Garden",
+     "cat": "sight",
+     "lat": 51.5117,
+     "lng": -0.124,
+     "cost": 0,
+     "wiki": "Covent Garden",
+     "area": "Covent Garden, London",
+     "tip": "Benjamin Pollock's Toyshop (paper toy theatres) and the Moomin Shop in the market, plus the Christmas tree. Twinings' oldest shop is 10 min away on the Strand.",
+     "next": {
+      "mode": "Walk",
       "mins": 8,
-      "line": "Park exit → hotel",
+      "line": "King St → Trafalgar Sq",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-trafalgar",
+     "time": "3:40pm",
+     "name": "Trafalgar Square",
+     "cat": "sight",
+     "lat": 51.508,
+     "lng": -0.1281,
+     "cost": 0,
+     "wiki": "Trafalgar Square",
+     "tip": "The Christmas tree from Norway; sunset is 3:54pm.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "line": "Haymarket → Piccadilly",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-fortnum",
+     "time": "4:05pm",
+     "name": "Piccadilly Circus & Fortnum & Mason",
+     "cat": "shop",
+     "lat": 51.5085,
+     "lng": -0.1384,
+     "cost": 0,
+     "wiki": "Fortnum & Mason",
+     "area": "Piccadilly, London",
+     "tip": "Fortnum & Mason: tea tins, biscuits, hampers and Christmas novelties you only find here; the stationery is on the lower ground floor.",
+     "next": {
+      "mode": "Walk",
+      "mins": 8,
+      "line": "Old Bond St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-bond",
+     "time": "5:00pm",
+     "name": "Bond Street Christmas lights",
+     "cat": "sight",
+     "lat": 51.5115,
+     "lng": -0.143,
+     "cost": 0,
+     "wiki": "Bond Street",
+     "area": "Mayfair, London",
+     "tip": "Walk up Old and New Bond Street under the lights.",
+     "next": {
+      "mode": "Walk",
+      "mins": 10,
+      "line": "Conduit St → Regent St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-liberty",
+     "time": "5:20pm",
+     "name": "Liberty, Regent Street",
+     "cat": "shop",
+     "lat": 51.514,
+     "lng": -0.1399,
+     "cost": 0,
+     "wiki": "Liberty (department store)",
+     "area": "Regent Street, London",
+     "tip": "Liberty: Liberty-print notebooks, cards and stationery, plus the Christmas shop. Regent Street's angels are lit overhead.",
+     "next": {
+      "mode": "Walk",
+      "mins": 3,
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-carnaby",
+     "time": "6:10pm",
+     "name": "Carnaby Street",
+     "cat": "sight",
+     "lat": 51.5133,
+     "lng": -0.1389,
+     "cost": 0,
+     "wiki": "Carnaby Street",
+     "tip": "The Christmas installation over the street.",
+     "next": {
+      "mode": "Walk",
+      "mins": 12,
+      "line": "Oxford Circus → Oxford St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-johnlewis",
+     "time": "6:35pm",
+     "name": "Oxford Street: John Lewis",
+     "cat": "shop",
+     "lat": 51.5153,
+     "lng": -0.144,
+     "cost": 0,
+     "wiki": "John Lewis & Partners",
+     "area": "Oxford Street, London",
+     "tip": "Stationery and the Christmas floor.",
+     "next": {
+      "mode": "Walk",
+      "mins": 8,
+      "line": "Along Oxford St",
+      "cost": 0
+     }
+    },
+    {
+     "id": "d3-selfridges",
+     "time": "7:20pm",
+     "name": "Selfridges, end of the walk",
+     "cat": "shop",
+     "lat": 51.5144,
+     "lng": -0.1527,
+     "cost": 0,
+     "wiki": "Selfridges, Oxford Street",
+     "area": "Oxford Street, London",
+     "tip": "Stationery, the Christmas shop and the food hall. You'll also see Selfridges with the family on Day 10, so keep it short.",
+     "next": {
+      "mode": "Walk",
+      "mins": 5,
       "cost": 0
      }
     },
     {
      "id": "d3-dinner",
-     "time": "6:30pm",
-     "name": "Dinner: delivery to the hotel",
-     "cat": "hotel",
-     "meal": "Delivered to hotel reception (halal): Pepe's Piri Piri or Papa G's. Order at ~5:30pm for 6:30pm.",
-     "cost": 11,
-     "stay": "drayton",
-     "costNote": "about £40–50 for 4"
+     "time": "8:00pm",
+     "name": "Dinner: near Oxford Street",
+     "cat": "food",
+     "lat": 51.514,
+     "lng": -0.156,
+     "cost": 20,
+     "meal": "Dinner near where the day ends (halal options listed)",
+     "tip": "Halal options near where the day ends: Le Bab and Darjeeling Express (Kingly Court), Coqfighter Soho, Dishoom Carnaby (halal dishes), or Lebanese places on Edgware Road (~10 min from Selfridges). Check halal when you order.",
+     "next": {
+      "mode": "Train",
+      "mins": 30,
+      "line": "Bond Street, Elizabeth line → Whitechapel, walk 8 min",
+      "cost": 0,
+      "capped": true,
+      "pay": "covered"
+     }
     }
    ],
-   "prayer": {
-    "place": "Tamworth",
-    "lat": 52.6147,
-    "lng": -1.7155,
-    "plan": [
+   "plans": {
+    "after": "d3-towerbridge",
+    "label": "Back near the hotel: can you check in early?",
+    "options": [
      {
-      "pray": "Subuh",
-      "time": "~6:20am (London)",
-      "where": "In the apartment, before breakfast",
-      "stop": "d3-breakfast"
+      "id": "a",
+      "name": "Plan A: early check-in",
+      "summary": "Check in early and pray Zohor + Asar in your room, then the West End walk from Covent Garden.",
+      "stops": [
+       {
+        "id": "d3a-checkin",
+        "time": "1:30pm",
+        "name": "Early check-in: Hyatt Place London City East",
+        "cat": "hotel",
+        "stay": "hyatt",
+        "cost": 90,
+        "costNote": "pay at the hotel",
+        "tip": "Pray Zohor + Asar in your room, freshen up and leave about 2:10pm. If the room isn't ready, switch to Plan B.",
+        "next": {
+         "mode": "Train",
+         "mins": 30,
+         "line": "Walk 8 min to Whitechapel, Elizabeth line → Tottenham Court Road, walk 10 min",
+         "cost": 0,
+         "capped": true,
+         "pay": "covered"
+        }
+       }
+      ],
+      "end": [
+       {
+        "id": "d3a-back",
+        "time": "8:45pm",
+        "name": "Back to Hyatt Place",
+        "cat": "hotel",
+        "stay": "hyatt",
+        "tip": "Pray Maghrib + Isyak in your room."
+       }
+      ],
+      "prayer": [
+       {
+        "pray": "Zohor + Asar, jamak",
+        "time": "~1:45pm (Asar begins 1:38pm)",
+        "where": "In your room at Hyatt Place",
+        "stop": "d3a-checkin"
+       },
+       {
+        "pray": "Maghrib + Isyak, jamak ta'khir",
+        "time": "~9:00pm, back at the hotel",
+        "where": "In your room at Hyatt Place",
+        "stop": "d3a-back"
+       }
+      ]
      },
      {
-      "pray": "Zohor + Asar, jamak taqdim",
-      "time": "~12:55pm, with lunch",
-      "where": "At Drayton Manor Hotel",
-      "stop": "d3-lunch"
-     },
-     {
-      "pray": "Maghrib + Isyak, jamak ta'khir",
-      "time": "~6:00pm, after the park",
-      "where": "In the hotel room",
-      "stop": "d3-dinner"
+      "id": "b",
+      "name": "Plan B: no early check-in",
+      "summary": "Pray Zohor + Asar at East London Mosque, do the West End walk from Covent Garden, and check in when you're back tonight.",
+      "stops": [
+       {
+        "id": "d3b-elm",
+        "time": "1:40pm",
+        "name": "Zohor + Asar: East London Mosque",
+        "cat": "mosque",
+        "lat": 51.5175,
+        "lng": -0.0653,
+        "cost": 0,
+        "wiki": "East London Mosque",
+        "area": "Whitechapel, London",
+        "tip": "Your bag stays at the hotel until tonight.",
+        "next": {
+         "mode": "Train",
+         "mins": 30,
+         "line": "Walk 3 min to Whitechapel, Elizabeth line → Tottenham Court Road, walk 10 min",
+         "cost": 0,
+         "capped": true,
+         "pay": "covered"
+        }
+       }
+      ],
+      "end": [
+       {
+        "id": "d3b-checkin",
+        "time": "8:45pm",
+        "name": "Check in: Hyatt Place London City East",
+        "cat": "hotel",
+        "stay": "hyatt",
+        "cost": 90,
+        "costNote": "pay at the hotel",
+        "tip": "Collect your bag, check in and pray Maghrib + Isyak in your room."
+       }
+      ],
+      "prayer": [
+       {
+        "pray": "Zohor + Asar, jamak",
+        "time": "~1:40pm (Asar begins 1:38pm)",
+        "where": "East London Mosque, Whitechapel Rd",
+        "stop": "d3b-elm"
+       },
+       {
+        "pray": "Maghrib + Isyak, jamak ta'khir",
+        "time": "~9:00pm after check-in",
+        "where": "In your room at Hyatt Place",
+        "stop": "d3b-checkin"
+       }
+      ]
      }
     ]
-   },
-   "tz": "Europe/London"
+   }
   },
   {
    "date": "2026-12-24",
