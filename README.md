@@ -16,7 +16,7 @@ A phone-first, interactive trip itinerary, served as a static site (GitHub Pages
 - **Meals and check-out**: meals are stops with a `meal` description (hotel breakfast, cooked, restaurant, packed, on board). A stop with `"checkout": true` and a `stay` shows that stay's `checkout` deadline. A stop with no `lat`/`lng` (a meal on the plane or in the car) is listed with ✈ (`"onboard": true`) or • and gets no pin; the journey on the map passes it by.
 - **Paid or not**: a leg's `pay` is `paid` (prepaid or booked), `covered` (by an earlier ticket or the fare cap) or `day` (pay on the day), shown next to its cost.
 - **Plan**: each day is a short list of stops and journeys. Tap one to see its photo, hours, tip, directions, routes and the Visited tick.
-- **Expenses**: estimated against spent for each day and the whole trip, in £ and RM. Log spending per stop and a "Transport & other" amount per day.
+- **Expenses**: estimated against spent for each day and the whole trip, in £ and RM. Log spending per stop and a "Transport & other" amount per day, and add your own rows under "Other expenses" (what it was + amount, × to remove). Everything you log is saved on this device only and counts towards the day's Spent and budget bar.
 - **Nearby**: Google Maps searches for halal food, mosques and toilets near each stop (searched by the place's name and position), plus a search around the middle of the map.
 - **Tracking**: tick off stops, log what you spent, and save booking references. All of this is stored in the browser on that one device only (`localStorage`) and never committed.
 - **Photos**: loaded from Wikipedia / Wikimedia Commons by each stop's `wiki` page title, with the author and licence credited. Stops without a photo show an icon for the kind of place.

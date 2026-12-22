@@ -40,7 +40,7 @@ let T = null;                       // trip data
 let S = readStore(STORE, { visited: {}, spent: {}, other: {}, refs: {} });
 S.routeMode = S.routeMode || 'full';
 S.booked = S.booked || {};
-for (const k of ['visited', 'spent', 'other', 'refs']) S[k] = S[k] || {};
+for (const k of ['visited', 'spent', 'other', 'refs', 'extra']) S[k] = S[k] || {};
 S.include = S.include || {};
 S.plan = S.plan || {};             // day index -> chosen alternative plan id
 delete S.poi;
@@ -127,8 +127,11 @@ function estimate(day) {
 // What you logged for day i, in that day's currency.
 function actual(day, i) {
   const c = dayCur(i);
-  return day.stops.reduce((a, s) => a + conv(S.spent[s.id], curOf(s, i), c), 0) + (Number(S.other[i]) || 0);
+  return day.stops.reduce((a, s) => a + conv(S.spent[s.id], curOf(s, i), c), 0) + (Number(S.other[i]) || 0) + extraSum(i);
 }
+// Your own expense rows for day i (label + amount, in that day's currency), saved on this device.
+const extraRows = i => (Array.isArray(S.extra[i]) ? S.extra[i] : []);
+const extraSum = i => extraRows(i).reduce((a, x) => a + (Number(x.amt) || 0), 0);
 
 /* ---------- links ---------- */
 function citymapper(to, from) {
@@ -740,6 +743,14 @@ function expensesHtml(view) {
       <div class="spendrow total"><b>Transport &amp; other</b><small>Fares ~${esc(local(e.fares.toFixed(2), cur))}${d.fareCap ? ' after the daily cap' : ''}${extras ? `. Also estimated: ${extras}` : ''}</small>
         <label class="spent">${esc(sym(cur))}<input id="other-${view}" data-other="${view}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(S.other[view] ?? '')}" placeholder="0" aria-label="Transport and other spending"></label></div>
     </div>
+    <h4 class="sub">Other expenses</h4>
+    <div class="spendlist">${extraRows(view).map((x, k) => `<div class="spendrow mine">
+        <input class="what" id="xl-${view}-${k}" data-xlabel="${view}:${k}" type="text" maxlength="60" value="${esc(x.label || '')}" placeholder="What was it? e.g. Souvenirs" aria-label="Other expense ${k + 1}: what it was">
+        <label class="spent">${esc(sym(cur))}<input id="xa-${view}-${k}" data-xamt="${view}:${k}" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(x.amt ?? '')}" placeholder="0" aria-label="Other expense ${k + 1}: amount"></label>
+        <button type="button" class="xdel" data-xdel="${view}:${k}" aria-label="Remove other expense ${k + 1}${x.label ? ': ' + esc(x.label) : ''}">×</button>
+      </div>`).join('')}
+      <div class="spendrow addrow"><button type="button" class="btn" data-xadd="${view}">+ Add an expense</button>${extraRows(view).length ? `<small>${esc(local(extraSum(view).toFixed(2), cur))} in ${extraRows(view).length} ${extraRows(view).length === 1 ? 'row' : 'rows'}, counted in Spent today</small>` : '<small>Snacks, souvenirs, tips, anything not listed above</small>'}</div>
+    </div>
     <p class="note" id="sum-trip">Whole trip: ${esc(rm(actTotal))} spent of ~${esc(rm(estTotal))}.</p>
     <h3>All days</h3>${bars}${notes}`;
 }
@@ -901,6 +912,12 @@ function bind() {
     } else if (el.dataset.other) {
       const v = parseFloat(el.value);
       if (v >= 0) S.other[el.dataset.other] = v; else delete S.other[el.dataset.other];
+    } else if (el.dataset.xlabel || el.dataset.xamt) {
+      const [d, k] = (el.dataset.xlabel || el.dataset.xamt).split(':').map(Number), row = extraRows(d)[k];
+      if (!row) return;
+      if (el.dataset.xlabel) { row.label = el.value.trim(); writeStore(STORE, S); return; }   // totals unchanged
+      const v = parseFloat(el.value);
+      row.amt = v >= 0 ? v : '';
     } else if (el.dataset.include) {
       if (el.checked) S.include[el.dataset.include] = true; else delete S.include[el.dataset.include];
       redrawMap = true;   // route, numbers, budget and bookings all change
@@ -920,6 +937,23 @@ function bind() {
     if (r) { showRoute(r.dataset.route, r.dataset.prof); return; }
     const go = e.target.closest('[data-sec-go]');
     if (go) { setPanel(true, go.dataset.secGo); return; }
+    const xa = e.target.closest('[data-xadd]');
+    if (xa) {
+      const d = Number(xa.dataset.xadd);
+      S.extra[d] = [...extraRows(d), { label: '', amt: '' }];
+      writeStore(STORE, S); renderPanel(true);
+      const box = document.getElementById(`xl-${d}-${S.extra[d].length - 1}`);
+      if (box) box.focus();
+      return;
+    }
+    const xd = e.target.closest('[data-xdel]');
+    if (xd) {
+      const [d, k] = xd.dataset.xdel.split(':').map(Number);
+      S.extra[d] = extraRows(d).filter((_, j) => j !== k);
+      if (!S.extra[d].length) delete S.extra[d];
+      writeStore(STORE, S); renderPanel(true);
+      return;
+    }
     const pb = e.target.closest('[data-plan]');
     if (pb) { S.plan[pb.dataset.planDay] = pb.dataset.plan; writeStore(STORE, S); applyPlans(); legIdx = 0; render(true); return; }
     const gd = e.target.closest('[data-goday]');
